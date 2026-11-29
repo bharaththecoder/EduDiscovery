@@ -151,16 +151,19 @@ export default function QuizPage() {
   };
 
   const handleSkip = async () => {
+    const defaultAnswers = { rank: '20000', budget: '₹75k – ₹1.5l (budget)' };
     if (currentUser?.id) {
       await updateUserDoc({
         quizResults: {
           skipped: true,
           completedAt: new Date().toISOString(),
-          answers: { rank: '20000', budget: '₹75k – ₹1.5l (budget)' },
+          answers: defaultAnswers,
           topMatches: [],
         },
       });
     }
+    localStorage.setItem('edudiscovery_quiz_completed', 'true');
+    localStorage.setItem('edudiscovery_quiz_answers', JSON.stringify(defaultAnswers));
     navigate('/home');
   };
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useDeferredValue } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Sparkles,
@@ -25,7 +25,7 @@ import {
   Info,
   X
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useUniversities } from '@/contexts/UniversityContext';
 import { useAuth } from '@/contexts/AuthContext';
@@ -438,10 +438,17 @@ export default function WebOptionsPage() {
 
 
   // Filtered display items
-  const displayItems = useMemo(() => {
+  const rawDisplayItems = useMemo(() => {
     if (tierFilter === 'ALL') return activeList;
     return activeList.filter(item => item.tier === tierFilter);
   }, [activeList, tierFilter]);
+  const displayItems = useDeferredValue(rawDisplayItems);
+
+  const optionIndexMap = useMemo(() => {
+    const map = new Map<string, number>();
+    activeList.forEach((o, i) => map.set(o.id, i));
+    return map;
+  }, [activeList]);
 
   const dreamCount = useMemo(() => activeList.filter(o => o.tier === 'Dream').length, [activeList]);
   const targetCount = useMemo(() => activeList.filter(o => o.tier === 'Target').length, [activeList]);
@@ -970,7 +977,7 @@ export default function WebOptionsPage() {
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {displayItems.map((item, idx) => {
-              const originalIndex = activeList.findIndex(o => o.id === item.id);
+              const originalIndex = optionIndexMap.get(item.id) ?? idx;
               const isDream = item.tier === 'Dream';
               const isTarget = item.tier === 'Target';
 

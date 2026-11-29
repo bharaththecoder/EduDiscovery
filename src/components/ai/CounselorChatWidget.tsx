@@ -214,13 +214,13 @@ export default function CounselorChatWidget({ universities }: CounselorChatWidge
           whileTap={{ scale: 0.96 }}
           aria-label="Open EduAI Counselor"
           style={{
-            background: 'var(--primary)',
+            background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.92) 0%, rgba(0, 135, 90, 0.95) 100%)',
             color: '#ffffff',
             padding: '12px 18px',
             borderRadius: '999px',
-            boxShadow: '0 10px 28px rgba(0,0,0,0.22)',
+            boxShadow: '0 12px 30px rgba(0, 135, 90, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.45)',
           }}
-          className="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-40 flex items-center gap-2 font-bold text-sm border border-white/20 cursor-pointer"
+          className="fixed bottom-[calc(94px+env(safe-area-inset-bottom,0px))] right-4 md:bottom-6 md:right-6 z-40 flex items-center gap-2 font-bold text-sm border border-white/20 cursor-pointer"
         >
           <Sparkles size={18} />
           <span>Ask EduAI</span>

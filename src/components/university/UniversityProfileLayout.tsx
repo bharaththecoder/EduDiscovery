@@ -28,7 +28,7 @@ export default function UniversityProfileLayout({
     <div className={`university-profile-layout ${className}`}>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         {/* Main Section Content Area */}
-        <div className="lg:col-span-2 order-1 lg:order-1 flex flex-col gap-6 min-w-0">
+        <div className="lg:col-span-2 order-1 lg:order-1 flex flex-col gap-2.5 md:gap-4 min-w-0">
           {/* Shared Sticky Floating Section Navigation aligned with Main Column */}
           <UniversityProfileNav
             activeTab={activeTab}

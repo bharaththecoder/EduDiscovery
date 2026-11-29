@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect, useRef, useDeferredValue } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, LayoutGrid, Map, GraduationCap, Coins } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -175,7 +175,7 @@ export default function SearchPage() {
     });
   }, [query, activeCities, activeBranches, universities]);
 
-  const displayResults = filtered;
+  const displayResults = useDeferredValue(filtered);
   const { budget: parsedBudget, branch: parsedBranch } = useMemo(() => parseIntent(query), [query]);
 
   const handleSubmit = (e: React.FormEvent) => {

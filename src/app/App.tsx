@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import Layout from '@/components/layout/Layout';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
 import ErrorBoundary from '@/components/ErrorBoundary';
+import { applyDeviceTierAttribute } from '@/utils/deviceTier';
 
 // Resilient lazy loader that retries cleanly if Vite HMR or browser chunk cache fails
 function lazyWithRetry<T extends React.ComponentType<any>>(
@@ -80,6 +81,8 @@ function App() {
   const { currentUser } = useAuth();
 
   useEffect(() => {
+    const tier = applyDeviceTierAttribute();
+    if (tier === 'low') return;
     // Preload core navigation chunks in the background so tab switches are instant
     const timer = setTimeout(() => {
       import('@/pages/HomePage');

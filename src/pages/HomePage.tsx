@@ -169,7 +169,7 @@ function SectionRow({ icon, title, action, onAction }: { icon: React.ReactNode; 
 // ─── Main Home Component ──────────────────────────────────────
 export default function Home() {
   const navigate = useNavigate();
-  const { currentUser } = useAuth();
+  const { currentUser, profileLoaded } = useAuth();
   const { universities, loading: loadingColleges } = useUniversities();
   const [activeNews, setActiveNews] = useState<NewsArticle | null>(null);
   const [liveNews, setLiveNews] = useState<NewsArticle[]>(newsArticles);
@@ -281,19 +281,22 @@ export default function Home() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Check if user has completed the quiz (checks both currentUser profile doc and local cache)
+  // Check if user has completed the quiz (wait for Firestore profileLoaded so cross-device logins don't redirect prematurely)
   useEffect(() => {
-    if (currentUser?.id) {
+    if (currentUser?.id && profileLoaded) {
       const answers = currentUser?.quizResults?.answers;
       const completedAt = currentUser?.quizResults?.completedAt;
+      const skipped = currentUser?.quizResults?.skipped;
       const cachedCompleted = localStorage.getItem('edudiscovery_quiz_completed') === 'true';
-      const hasCompleted = (completedAt && answers && Object.keys(answers).length > 0) || cachedCompleted;
+      const hasCompleted = Boolean(
+        (completedAt && (skipped || (answers && Object.keys(answers).length > 0))) || cachedCompleted
+      );
       
       if (!hasCompleted) {
         navigate('/quiz');
       }
     }
-  }, [currentUser, navigate]);
+  }, [currentUser, profileLoaded, navigate]);
 
   const firstName = currentUser?.name?.split(' ')[0] || 'Scholar';
 

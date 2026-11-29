@@ -28,6 +28,7 @@ export interface AppUser {
     answers: Record<string, string>;
     topMatches: { id: string; name: string; match: number }[];
     completedAt: string;
+    skipped?: boolean;
   };
   [key: string]: unknown;
 }
@@ -35,6 +36,7 @@ export interface AppUser {
 interface AuthContextType {
   currentUser: AppUser | null;
   loading: boolean;
+  profileLoaded: boolean;
   signup: (email: string, password: string, name: string) => Promise<unknown>;
   login: (email: string, password: string) => Promise<unknown>;
   logout: () => Promise<void>;
@@ -46,6 +48,7 @@ interface AuthContextType {
 const defaultAuthContext: AuthContextType = {
   currentUser: null,
   loading: false,
+  profileLoaded: false,
   signup: async () => {},
   login: async () => {},
   logout: async () => {},
@@ -69,6 +72,7 @@ export const useAuth = (): AuthContextType => {
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [currentUser, setCurrentUser] = useState<AppUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const [profileLoaded, setProfileLoaded] = useState(false);
 
   // Listen to Firebase auth state changes
   useEffect(() => {
@@ -94,6 +98,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         };
 
         // Immediately set base user so UI can start rendering if needed
+        setProfileLoaded(false);
         setCurrentUser(baseUser);
 
         if (isFirestoreReady(db)) {
@@ -103,10 +108,23 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             unsubscribeFirestore = onSnapshot(userDocRef, {
               next: (docSnap) => {
                 if (docSnap.exists()) {
+                  const docData = docSnap.data();
                   setCurrentUser({
                     ...baseUser,
-                    ...docSnap.data(),
+                    ...docData,
                   } as AppUser);
+
+                  // Sync Firestore quizResults down to localStorage for instant cross-device cache
+                  if (docData?.quizResults?.completedAt) {
+                    try {
+                      localStorage.setItem('edudiscovery_quiz_completed', 'true');
+                      if (docData.quizResults.answers && Object.keys(docData.quizResults.answers).length > 0) {
+                        localStorage.setItem('edudiscovery_quiz_answers', JSON.stringify(docData.quizResults.answers));
+                      }
+                    } catch {
+                      // Ignore localStorage quota/privacy mode errors
+                    }
+                  }
                 } else {
                   setCurrentUser(baseUser);
                   // Seed document asynchronously without blocking
@@ -121,19 +139,23 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                     console.warn("[Auth] Error seeding user doc:", err);
                   });
                 }
+                setProfileLoaded(true);
                 setLoading(false);
               },
               error: (err) => {
                 console.warn("[Auth] Firestore user doc error:", err);
+                setProfileLoaded(true);
                 setLoading(false);
               }
             });
           } catch (err) {
             console.warn("[Auth] Failed to attach firestore listener:", err);
+            setProfileLoaded(true);
             setLoading(false);
           }
         } else {
           // Firestore not available/ready: continue with authenticated baseUser
+          setProfileLoaded(true);
           setLoading(false);
         }
 
@@ -144,6 +166,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
       } else {
         setCurrentUser(null);
+        setProfileLoaded(false);
         setLoading(false);
       }
     });
@@ -266,8 +289,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const updateUserDoc = React.useCallback(async (data: Record<string, unknown>) => {
     if (!currentUser) return;
+    setCurrentUser(prev => prev ? ({ ...prev, ...data }) : null);
     if (!isFirestoreReady(db)) {
-      setCurrentUser(prev => prev ? ({ ...prev, ...data }) : null);
       return;
     }
     try {
@@ -293,13 +316,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const value: AuthContextType = React.useMemo(() => ({
     currentUser,
     loading,
+    profileLoaded,
     signup,
     login,
     logout,
     loginWithGoogle,
     updateUserDoc,
     profileStrength: calculateProfileStrength(currentUser),
-  }), [currentUser, loading, signup, login, logout, loginWithGoogle, updateUserDoc]);
+  }), [currentUser, loading, profileLoaded, signup, login, logout, loginWithGoogle, updateUserDoc]);
 
   return (
     <AuthContext.Provider value={value}>

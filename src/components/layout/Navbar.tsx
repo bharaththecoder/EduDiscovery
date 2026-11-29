@@ -21,13 +21,18 @@ export default function Navbar() {
   ];
 
   return (
-    <div style={{
-      position: 'sticky', top: 0, zIndex: 100,
-      background: 'var(--surface-glass)',
-      backdropFilter: 'blur(16px)',
-      WebkitBackdropFilter: 'blur(16px)',
-      borderBottom: '1px solid var(--border)',
-    }}>
+    <div
+      className="navbar-glass"
+      style={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 100,
+        background: 'var(--surface-glass)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
+        borderBottom: '1px solid var(--border)',
+      }}
+    >
       <div style={{
         maxWidth: '1200px', margin: '0 auto', padding: '16px 20px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between'

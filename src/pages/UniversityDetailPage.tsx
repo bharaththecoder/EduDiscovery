@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, Heart, ExternalLink, Users, Building2, BookOpen, Navigation, ChevronDown, ChevronUp, Trees, MapPin, GraduationCap, Briefcase } from 'lucide-react';
+import { ArrowLeft, Heart, ExternalLink, Users, Building2, BookOpen, Navigation, ChevronDown, ChevronUp, Trees, MapPin, GraduationCap, Briefcase, FlaskConical, Rocket, Trophy, Home, Cpu, Sparkles } from 'lucide-react';
 
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -19,7 +19,6 @@ import { UniversityDetailSkeleton } from '@/components/ui/UniversityDetailSkelet
 import { updatePageMetadata } from '@/services/metadataService';
 import FeeCutoffAnalytics from '@/components/analytics/FeeCutoffAnalytics';
 import OfficialCutoffsSection from '@/components/analytics/OfficialCutoffsSection';
-import BranchAdmissionGauge from '@/components/analytics/BranchAdmissionGauge';
 import { getUniversityFacilities, EnrichedFacility } from '@/data/facilitiesData';
 import { UniversityNavTabId } from '@/components/university/UniversityProfileNav';
 import UniversityProfileLayout from '@/components/university/UniversityProfileLayout';
@@ -394,7 +393,7 @@ export default function UniversityDetail() {
   const { universities, loading: loadingColleges, getUniversityById: getUniversityFromContext } = useUniversities();
   const { showToast } = useToast() as { showToast: (msg: string, type: string) => void };
   const { toggleWishlist, isWishlisted } = useWishlist() as { toggleWishlist: (u: University) => void, isWishlisted: (id: string) => boolean };
-  const [activeTab, setActiveTab] = useState<UniversityNavTabId>('overview');
+  const [activeTab, setActiveTab] = useState<UniversityNavTabId>('cutoffs');
   const [showApply, setShowApply] = useState(false);
   const [showApply2, setShowApply2] = useState(false);
   const [asyncUniversity, setAsyncUniversity] = useState<University | null>(null);
@@ -619,7 +618,10 @@ export default function UniversityDetail() {
         )}
 
         {/* Mobile Viewport Only: About College & Navigate to Campus placed above UniversityProfileNav */}
-        <div className="flex md:hidden flex-col gap-4 mb-9 pb-2">
+        <div
+          className="flex md:hidden flex-col gap-4"
+          style={{ marginBottom: '20px' }}
+        >
           {/* About the Institution (Mobile) */}
           <SpotlightCard style={{ background: 'var(--surface)', borderRadius: 'var(--radius-md)', padding: '20px', boxShadow: 'var(--shadow-sm)', border: '1.5px solid var(--border)' }}>
             <h2 style={{ fontSize: '17px', fontWeight: '800', marginBottom: '10px', color: 'var(--text-main)' }}>About {resolvedUniversity.shortName || resolvedUniversity.name}</h2>
@@ -771,24 +773,7 @@ export default function UniversityDetail() {
             </>
           }
         >
-          {/* TAB 1: OVERVIEW & ANALYTICS */}
-          {activeTab === 'overview' && (
-            <motion.div
-              key="tab-overview"
-              id="section-overview"
-              role="tabpanel"
-              aria-labelledby="tab-overview"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2 }}
-              className="flex flex-col gap-6"
-            >
-              {/* Personalized Branch Admission Probability Gauge */}
-              <BranchAdmissionGauge university={resolvedUniversity} />
-            </motion.div>
-          )}
-
-          {/* TAB 2: EAPCET CUTOFFS */}
+          {/* TAB 1: EAPCET CUTOFFS */}
           {activeTab === 'cutoffs' && (
             <motion.div
               key="tab-cutoffs"
@@ -928,9 +913,11 @@ function AcademicProgramsSection({ resolvedUniversity }: { resolvedUniversity: U
           <BookOpen size={18} className="text-primary" /> Academic Programs &amp; Fee Structure
         </h2>
 
-        <HolographicBadge style={{ textTransform: 'none' }}>
-          {resolvedUniversity.programs.length} Courses
-        </HolographicBadge>
+        <div className="hidden md:block">
+          <HolographicBadge style={{ textTransform: 'none' }}>
+            {resolvedUniversity.programs.length} Courses
+          </HolographicBadge>
+        </div>
       </div>
       <div className="horizontal-scroll-container scroll-fade-edge" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
         <table className="programs-table">
@@ -1007,6 +994,23 @@ function AcademicProgramsSection({ resolvedUniversity }: { resolvedUniversity: U
 }
 
 
+function renderFacilityIcon(facility: EnrichedFacility) {
+  const cat = facility.category || '';
+  const name = facility.name.toLowerCase();
+  if (cat === 'Research & AI') {
+    return name.includes('ai') || name.includes('comput') || name.includes('super') || name.includes('gpu')
+      ? <Cpu size={20} style={{ color: 'var(--primary)' }} />
+      : <FlaskConical size={20} style={{ color: 'var(--primary)' }} />;
+  }
+  if (cat === 'Knowledge Hub') return <BookOpen size={20} style={{ color: 'var(--primary)' }} />;
+  if (cat === 'Innovation & Incubation') return <Rocket size={20} style={{ color: 'var(--primary)' }} />;
+  if (cat === 'Sports Arena') return <Trophy size={20} style={{ color: 'var(--primary)' }} />;
+  if (cat === 'Residential Living') return <Home size={20} style={{ color: 'var(--primary)' }} />;
+  if (cat === 'Green Campus') return <Trees size={20} style={{ color: 'var(--primary)' }} />;
+  if (cat === 'Campus Life') return <Users size={20} style={{ color: 'var(--primary)' }} />;
+  return <Sparkles size={20} style={{ color: 'var(--primary)' }} />;
+}
+
 function FacilitiesSection({ resolvedUniversity }: { resolvedUniversity: University }) {
   const facilities: EnrichedFacility[] = React.useMemo(() => {
     return getUniversityFacilities(resolvedUniversity);
@@ -1024,9 +1028,11 @@ function FacilitiesSection({ resolvedUniversity }: { resolvedUniversity: Univers
             Verified campus infrastructure, research laboratories, and student facilities
           </p>
         </div>
-        <HolographicBadge style={{ textTransform: 'none' }}>
-          {facilities.length} Verified Facilities
-        </HolographicBadge>
+        <div className="hidden md:block">
+          <HolographicBadge style={{ textTransform: 'none' }}>
+            {facilities.length} Verified Facilities
+          </HolographicBadge>
+        </div>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '14px' }}>
@@ -1057,12 +1063,12 @@ function FacilitiesSection({ resolvedUniversity }: { resolvedUniversity: Univers
                   height: '42px',
                   borderRadius: '12px',
                   background: 'var(--primary-light)',
+                  border: '1px solid rgba(16, 185, 129, 0.22)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontSize: '22px'
                 }}>
-                  {f.icon}
+                  {renderFacilityIcon(f)}
                 </div>
                 {f.category && (
                   <span style={{

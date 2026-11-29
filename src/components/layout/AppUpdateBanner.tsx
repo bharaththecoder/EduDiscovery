@@ -75,14 +75,14 @@ export default function AppUpdateBanner() {
             background: 'var(--surface)',
             border: '1.5px solid var(--border)',
             boxShadow: 'var(--shadow-lg), 0 16px 36px rgba(0, 0, 0, 0.12)',
-            borderRadius: '20px',
+            borderRadius: '24px',
             padding: '12px 14px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: '12px',
           }}
-          className="md:left-8 md:right-auto md:margin-0 md:bottom-8"
+          className="liquid-glass-chrome md:left-8 md:right-auto md:margin-0 md:bottom-8"
         >
           {/* Left: Icon & Description */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
