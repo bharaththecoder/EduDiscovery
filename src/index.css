@@ -2267,6 +2267,12 @@ html[data-device-tier="medium"] .modal-sheet {
   -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
 }
 
+html[data-device-tier="medium"] .card,
+html[data-device-tier="medium"] .glow-up,
+html[data-device-tier="medium"] .compact-card {
+  box-shadow: var(--shadow-sm) !important;
+}
+
 html[data-device-tier="low"] .bottom-nav-glass-shell,
 html[data-device-tier="low"] .navbar-glass,
 html[data-device-tier="low"] .university-nav-container,
@@ -2297,4 +2303,25 @@ html[data-device-tier="low"] .animate-pulse,
 html[data-device-tier="low"] .animate-bounce,
 html[data-device-tier="low"] .ambient-orb {
   animation: none !important;
+}
+
+/* -------------------------------------------------------------
+   120FPS SCROLLING PIPELINE OPTIMIZATION
+------------------------------------------------------------- */
+html.is-scrolling .card,
+html.is-scrolling .glow-up,
+html.is-scrolling .compact-card,
+html.is-scrolling .web-option-card {
+  pointer-events: none;
+}
+
+.web-option-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 118px;
+}
+
+.university-grid > .card,
+.university-grid > .glow-up {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 280px;
 }

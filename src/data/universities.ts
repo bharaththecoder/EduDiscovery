@@ -11,7 +11,7 @@ export const universities: University[] = [
     "shortName": "SRM AP",
     "code": "SRMAP",
     "category": "Deemed / Private",
-    "convenerFee": 70000,
+    "convenerFee": 102000,
     "mgmtFee": 350000,
     "topRecruiters": [
       {
@@ -65,43 +65,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,02,000 / yr",
         "mgmtFees": "₹3,50,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,02,000 / yr",
         "mgmtFees": "₹3,50,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,02,000 / yr",
         "mgmtFees": "₹3,50,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,02,000 / yr",
         "mgmtFees": "₹3,50,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,02,000 / yr",
         "mgmtFees": "₹3,50,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,02,000 / yr",
         "mgmtFees": "₹3,50,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,02,000 / yr",
         "mgmtFees": "₹3,50,000 / yr"
       }
     ],
@@ -310,7 +310,7 @@ export const universities: University[] = [
     "shortName": "VIT-AP",
     "code": "VITAP",
     "category": "Deemed / Private",
-    "convenerFee": 70000,
+    "convenerFee": 103000,
     "mgmtFee": 300000,
     "topRecruiters": [
       {
@@ -364,43 +364,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹3,00,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹3,00,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹3,00,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹3,00,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹3,00,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹3,00,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹3,00,000 / yr"
       }
     ],
@@ -1709,7 +1709,7 @@ export const universities: University[] = [
     "shortName": "NRIU",
     "code": "NRIU",
     "category": "Deemed / Private",
-    "convenerFee": 70000,
+    "convenerFee": 55000,
     "mgmtFee": 180000,
     "topRecruiters": [
       {
@@ -1763,43 +1763,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹55,000 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹55,000 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹55,000 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹55,000 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹55,000 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹55,000 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹55,000 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       }
     ],
@@ -2232,7 +2232,7 @@ export const universities: University[] = [
     "shortName": "CUTM AP",
     "code": "CUTMAP",
     "category": "Deemed / Private",
-    "convenerFee": 70000,
+    "convenerFee": 60000,
     "mgmtFee": 210000,
     "topRecruiters": [
       {
@@ -2286,43 +2286,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech Aerospace",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       }
     ],
@@ -2507,7 +2507,7 @@ export const universities: University[] = [
     "shortName": "Annamacharya",
     "code": "AETR",
     "category": "Deemed / Private",
-    "convenerFee": 70000,
+    "convenerFee": 60000,
     "mgmtFee": 225000,
     "topRecruiters": [
       {
@@ -2561,43 +2561,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       }
     ],
@@ -3465,7 +3465,7 @@ export const universities: University[] = [
     "shortName": "GVPCE",
     "code": "GVPE",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 79000,
+    "convenerFee": 105000,
     "mgmtFee": 237000,
     "topRecruiters": [
       {
@@ -3519,43 +3519,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹79,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,37,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹79,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,37,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹79,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,37,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹79,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,37,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹79,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,37,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹79,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,37,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹79,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,37,000 / yr"
       }
     ],
@@ -3900,7 +3900,7 @@ export const universities: University[] = [
     "shortName": "RVR&JC",
     "code": "RVRJ",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 72000,
+    "convenerFee": 105000,
     "mgmtFee": 216000,
     "topRecruiters": [
       {
@@ -3954,43 +3954,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹72,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,16,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹72,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,16,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹72,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,16,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹72,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,16,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹72,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,16,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹72,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,16,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹72,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,16,000 / yr"
       }
     ],
@@ -4234,7 +4234,7 @@ export const universities: University[] = [
     "shortName": "GMRIT",
     "code": "GMRV",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 76600,
+    "convenerFee": 77800,
     "mgmtFee": 229800,
     "topRecruiters": [
       {
@@ -4288,43 +4288,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹76,600 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹2,29,800 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹76,600 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹2,29,800 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹76,600 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹2,29,800 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹76,600 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹2,29,800 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹76,600 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹2,29,800 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹76,600 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹2,29,800 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹76,600 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹2,29,800 / yr"
       }
     ],
@@ -4498,7 +4498,7 @@ export const universities: University[] = [
     "shortName": "LBRCE",
     "code": "LBRC",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 74700,
+    "convenerFee": 78600,
     "mgmtFee": 224100,
     "topRecruiters": [
       {
@@ -4552,43 +4552,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹74,700 / yr",
+        "fees": "₹78,600 / yr",
         "mgmtFees": "₹2,24,100 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹74,700 / yr",
+        "fees": "₹78,600 / yr",
         "mgmtFees": "₹2,24,100 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹74,700 / yr",
+        "fees": "₹78,600 / yr",
         "mgmtFees": "₹2,24,100 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹74,700 / yr",
+        "fees": "₹78,600 / yr",
         "mgmtFees": "₹2,24,100 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹74,700 / yr",
+        "fees": "₹78,600 / yr",
         "mgmtFees": "₹2,24,100 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹74,700 / yr",
+        "fees": "₹78,600 / yr",
         "mgmtFees": "₹2,24,100 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹74,700 / yr",
+        "fees": "₹78,600 / yr",
         "mgmtFees": "₹2,24,100 / yr"
       }
     ],
@@ -4729,7 +4729,7 @@ export const universities: University[] = [
     "shortName": "BEC",
     "code": "BECB",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 68000,
+    "convenerFee": 84900,
     "mgmtFee": 204000,
     "topRecruiters": [
       {
@@ -4783,43 +4783,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹84,900 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹84,900 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹84,900 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹84,900 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹84,900 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹84,900 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹84,900 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       }
     ],
@@ -5004,7 +5004,7 @@ export const universities: University[] = [
     "shortName": "VITB",
     "code": "VITB",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 70000,
+    "convenerFee": 103000,
     "mgmtFee": 210000,
     "topRecruiters": [
       {
@@ -5058,43 +5058,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,03,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       }
     ],
@@ -5279,7 +5279,7 @@ export const universities: University[] = [
     "shortName": "VVIT",
     "code": "VVIT",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 65000,
+    "convenerFee": 65200,
     "mgmtFee": 195000,
     "topRecruiters": [
       {
@@ -5333,43 +5333,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹65,200 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹65,200 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹65,200 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹65,200 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹65,200 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹65,200 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹65,200 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       }
     ],
@@ -5554,7 +5554,7 @@ export const universities: University[] = [
     "shortName": "GEC",
     "code": "GDLV",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 73000,
+    "convenerFee": 74600,
     "mgmtFee": 219000,
     "topRecruiters": [
       {
@@ -5608,43 +5608,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹73,000 / yr",
+        "fees": "₹74,600 / yr",
         "mgmtFees": "₹2,19,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹73,000 / yr",
+        "fees": "₹74,600 / yr",
         "mgmtFees": "₹2,19,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹73,000 / yr",
+        "fees": "₹74,600 / yr",
         "mgmtFees": "₹2,19,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹73,000 / yr",
+        "fees": "₹74,600 / yr",
         "mgmtFees": "₹2,19,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹73,000 / yr",
+        "fees": "₹74,600 / yr",
         "mgmtFees": "₹2,19,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹73,000 / yr",
+        "fees": "₹74,600 / yr",
         "mgmtFees": "₹2,19,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹73,000 / yr",
+        "fees": "₹74,600 / yr",
         "mgmtFees": "₹2,19,000 / yr"
       }
     ],
@@ -5829,7 +5829,7 @@ export const universities: University[] = [
     "shortName": "SRKR",
     "code": "SRKR",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 75000,
+    "convenerFee": 105000,
     "mgmtFee": 225000,
     "topRecruiters": [
       {
@@ -5883,43 +5883,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       }
     ],
@@ -6094,7 +6094,7 @@ export const universities: University[] = [
     "shortName": "AITAM",
     "code": "AITM",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 68000,
+    "convenerFee": 79600,
     "mgmtFee": 204000,
     "topRecruiters": [
       {
@@ -6148,43 +6148,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹79,600 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹79,600 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹79,600 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹79,600 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹79,600 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹79,600 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹68,000 / yr",
+        "fees": "₹79,600 / yr",
         "mgmtFees": "₹2,04,000 / yr"
       }
     ],
@@ -6369,7 +6369,7 @@ export const universities: University[] = [
     "shortName": "SVECW",
     "code": "BVMW",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 70000,
+    "convenerFee": 105000,
     "mgmtFee": 210000,
     "topRecruiters": [
       {
@@ -6423,43 +6423,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹1,05,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       }
     ],
@@ -6644,7 +6644,7 @@ export const universities: University[] = [
     "shortName": "NEC",
     "code": "NRTE",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 62000,
+    "convenerFee": 73800,
     "mgmtFee": 186000,
     "topRecruiters": [
       {
@@ -6698,43 +6698,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹73,800 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹73,800 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹73,800 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹73,800 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹73,800 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹73,800 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹73,800 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       }
     ],
@@ -6919,7 +6919,7 @@ export const universities: University[] = [
     "shortName": "PEC",
     "code": "PRAG",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 65000,
+    "convenerFee": 77800,
     "mgmtFee": 195000,
     "topRecruiters": [
       {
@@ -6973,43 +6973,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹65,000 / yr",
+        "fees": "₹77,800 / yr",
         "mgmtFees": "₹1,95,000 / yr"
       }
     ],
@@ -7194,7 +7194,7 @@ export const universities: University[] = [
     "shortName": "ALIET",
     "code": "ALIE",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 60000,
+    "convenerFee": 50700,
     "mgmtFee": 180000,
     "topRecruiters": [
       {
@@ -7248,43 +7248,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹50,700 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹50,700 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹50,700 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹50,700 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹50,700 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹50,700 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹50,700 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       }
     ],
@@ -7975,7 +7975,7 @@ export const universities: University[] = [
     "shortName": "QISCET",
     "code": "QISC",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 62000,
+    "convenerFee": 87600,
     "mgmtFee": 186000,
     "topRecruiters": [
       {
@@ -8029,43 +8029,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹87,600 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹87,600 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹87,600 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹87,600 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹87,600 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹87,600 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹62,000 / yr",
+        "fees": "₹87,600 / yr",
         "mgmtFees": "₹1,86,000 / yr"
       }
     ],
@@ -8250,7 +8250,7 @@ export const universities: University[] = [
     "shortName": "KIET",
     "code": "KIET",
     "category": "Affiliated / APHERMC",
-    "convenerFee": 60000,
+    "convenerFee": 52400,
     "mgmtFee": 180000,
     "topRecruiters": [
       {
@@ -8304,43 +8304,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹52,400 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹52,400 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹52,400 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹52,400 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹52,400 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹52,400 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
+        "fees": "₹52,400 / yr",
         "mgmtFees": "₹1,80,000 / yr"
       }
     ],
@@ -8800,7 +8800,7 @@ export const universities: University[] = [
     "shortName": "REC",
     "code": "RAGH",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 85000,
+    "convenerFee": 80800,
     "mgmtFee": 255000,
     "topRecruiters": [
       {
@@ -8854,43 +8854,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹85,000 / yr",
+        "fees": "₹80,800 / yr",
         "mgmtFees": "₹2,55,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹85,000 / yr",
+        "fees": "₹80,800 / yr",
         "mgmtFees": "₹2,55,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹85,000 / yr",
+        "fees": "₹80,800 / yr",
         "mgmtFees": "₹2,55,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹85,000 / yr",
+        "fees": "₹80,800 / yr",
         "mgmtFees": "₹2,55,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹85,000 / yr",
+        "fees": "₹80,800 / yr",
         "mgmtFees": "₹2,55,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹85,000 / yr",
+        "fees": "₹80,800 / yr",
         "mgmtFees": "₹2,55,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹85,000 / yr",
+        "fees": "₹80,800 / yr",
         "mgmtFees": "₹2,55,000 / yr"
       }
     ],
@@ -9075,7 +9075,7 @@ export const universities: University[] = [
     "shortName": "SIETK",
     "code": "SIET",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 75000,
+    "convenerFee": 65400,
     "mgmtFee": 225000,
     "topRecruiters": [
       {
@@ -9129,43 +9129,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹65,400 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹65,400 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹65,400 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹65,400 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹65,400 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹65,400 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹75,000 / yr",
+        "fees": "₹65,400 / yr",
         "mgmtFees": "₹2,25,000 / yr"
       }
     ],
@@ -9625,7 +9625,7 @@ export const universities: University[] = [
     "shortName": "SVCE",
     "code": "SVCT",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 58000,
+    "convenerFee": 71200,
     "mgmtFee": 250000,
     "topRecruiters": [
       {
@@ -9679,43 +9679,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹58,000 / yr",
+        "fees": "₹71,200 / yr",
         "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹58,000 / yr",
+        "fees": "₹71,200 / yr",
         "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹58,000 / yr",
+        "fees": "₹71,200 / yr",
         "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹58,000 / yr",
+        "fees": "₹71,200 / yr",
         "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹58,000 / yr",
+        "fees": "₹71,200 / yr",
         "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹58,000 / yr",
+        "fees": "₹71,200 / yr",
         "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹58,000 / yr",
+        "fees": "₹71,200 / yr",
         "mgmtFees": "₹2,50,000 / yr"
       }
     ],
@@ -9900,7 +9900,7 @@ export const universities: University[] = [
     "shortName": "AEC",
     "code": "ADTP",
     "category": "Autonomous / APHERMC",
-    "convenerFee": 70000,
+    "convenerFee": 60000,
     "mgmtFee": 210000,
     "topRecruiters": [
       {
@@ -9954,43 +9954,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "₹2,10,000 / yr"
       }
     ],
@@ -10131,7 +10131,7 @@ export const universities: University[] = [
     "shortName": "AU",
     "code": "AUCE",
     "category": "State Govt University",
-    "convenerFee": 35000,
+    "convenerFee": 44500,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -10185,43 +10185,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹44,500 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹44,500 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹44,500 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹44,500 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹44,500 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹44,500 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹44,500 / yr",
         "mgmtFees": "N/A"
       }
     ],
@@ -10568,7 +10568,7 @@ export const universities: University[] = [
     "shortName": "SVU",
     "code": "SVUC",
     "category": "State Govt University",
-    "convenerFee": 30000,
+    "convenerFee": 40000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -10622,43 +10622,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       }
     ],
@@ -10971,7 +10971,7 @@ export const universities: University[] = [
     "shortName": "JNTUK",
     "code": "JNUK",
     "category": "State Technical Univ",
-    "convenerFee": 35000,
+    "convenerFee": 10000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -11025,43 +11025,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       }
     ],
@@ -11408,7 +11408,7 @@ export const universities: University[] = [
     "shortName": "JNTUA",
     "code": "JNTA",
     "category": "State Technical Univ",
-    "convenerFee": 35000,
+    "convenerFee": 10000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -11462,43 +11462,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹35,000 / yr",
+        "fees": "₹10,000 / yr",
         "mgmtFees": "N/A"
       }
     ],
@@ -11775,7 +11775,7 @@ export const universities: University[] = [
     "shortName": "ANU",
     "code": "ANUC",
     "category": "State Govt University",
-    "convenerFee": 25000,
+    "convenerFee": 40000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -11829,43 +11829,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
+        "fees": "₹40,000 / yr",
         "mgmtFees": "N/A"
       }
     ],
@@ -12050,7 +12050,7 @@ export const universities: University[] = [
     "shortName": "AKNU",
     "code": "AKNU",
     "category": "State Govt University",
-    "convenerFee": 20000,
+    "convenerFee": 35000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -12104,43 +12104,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹20,000 / yr",
+        "fees": "₹35,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹20,000 / yr",
+        "fees": "₹35,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹20,000 / yr",
+        "fees": "₹35,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹20,000 / yr",
+        "fees": "₹35,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹20,000 / yr",
+        "fees": "₹35,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹20,000 / yr",
+        "fees": "₹35,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹20,000 / yr",
+        "fees": "₹35,000 / yr",
         "mgmtFees": "N/A"
       }
     ],
@@ -12325,7 +12325,7 @@ export const universities: University[] = [
     "shortName": "SKU",
     "code": "SKUC",
     "category": "State Govt University",
-    "convenerFee": 22000,
+    "convenerFee": 70000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -12379,43 +12379,43 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹22,000 / yr",
+        "fees": "₹70,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹22,000 / yr",
+        "fees": "₹70,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹22,000 / yr",
+        "fees": "₹70,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹22,000 / yr",
+        "fees": "₹70,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹22,000 / yr",
+        "fees": "₹70,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹22,000 / yr",
+        "fees": "₹70,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹22,000 / yr",
+        "fees": "₹70,000 / yr",
         "mgmtFees": "N/A"
       }
     ],
@@ -13096,7 +13096,7 @@ export const universities: University[] = [
     "shortName": "RU",
     "code": "RAYU",
     "category": "State Govt University",
-    "convenerFee": 18000,
+    "convenerFee": 60000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -13144,25 +13144,25 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹18,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹18,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Sciences",
         "duration": "4 Years",
-        "fees": "₹18,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Arts",
         "duration": "4 Years",
-        "fees": "₹18,000 / yr",
+        "fees": "₹60,000 / yr",
         "mgmtFees": "N/A"
       }
     ],
@@ -13344,7 +13344,7 @@ export const universities: University[] = [
     "shortName": "SPMVV",
     "code": "SPMV",
     "category": "State Women's Univ",
-    "convenerFee": 30000,
+    "convenerFee": 45000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -13394,31 +13394,31 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
+        "fees": "₹45,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
+        "fees": "₹45,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
+        "fees": "₹45,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Pharmacy",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
+        "fees": "₹45,000 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Nursing",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
+        "fees": "₹45,000 / yr",
         "mgmtFees": "N/A"
       }
     ],
@@ -13858,7 +13858,7 @@ export const universities: University[] = [
     "shortName": "KRU",
     "code": "KRUN",
     "category": "State Govt University",
-    "convenerFee": 15000,
+    "convenerFee": 40500,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -13906,25 +13906,25 @@ export const universities: University[] = [
       {
         "name": "B.Tech B.Sc",
         "duration": "4 Years",
-        "fees": "₹15,000 / yr",
+        "fees": "₹40,500 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech B.Com",
         "duration": "4 Years",
-        "fees": "₹15,000 / yr",
+        "fees": "₹40,500 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech MBA",
         "duration": "4 Years",
-        "fees": "₹15,000 / yr",
+        "fees": "₹40,500 / yr",
         "mgmtFees": "N/A"
       },
       {
         "name": "B.Tech Pharmacy",
         "duration": "4 Years",
-        "fees": "₹15,000 / yr",
+        "fees": "₹40,500 / yr",
         "mgmtFees": "N/A"
       }
     ],

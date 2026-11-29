@@ -3,11 +3,13 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Home, Search, ListOrdered, Scale, Heart } from 'lucide-react';
 import { motion, useMotionValue, useSpring, useVelocity, useTransform, AnimatePresence } from 'framer-motion';
 import { useWishlist } from '@/contexts/WishlistContext';
+import { useDeviceTier } from '@/utils/deviceTier';
 
 export default function BottomNav() {
   const navigate = useNavigate();
   const location = useLocation();
   const { wishlist } = useWishlist();
+  const deviceTier = useDeviceTier();
   const pathname = location.pathname;
 
   const navRef = useRef<HTMLElement>(null);
@@ -199,12 +201,12 @@ export default function BottomNav() {
             transition={{ type: 'spring', stiffness: 480, damping: 28 }}
             style={{
               position: 'absolute',
-              top: '-4px',
-              bottom: '-4px',
+              top: deviceTier === 'high' ? '-4px' : '2px',
+              bottom: deviceTier === 'high' ? '-4px' : '2px',
               left: 0,
               width: `${lensWidth}px`,
               x: smoothScrubX,
-              scaleX: scrubStretchX,
+              scaleX: deviceTier === 'high' ? scrubStretchX : 1,
               borderRadius: '30px',
               background: 'var(--liquid-pill-bg, var(--primary-light))',
               border: '1px solid var(--liquid-pill-border, rgba(16, 185, 129, 0.44))',
@@ -273,7 +275,11 @@ export default function BottomNav() {
                     boxShadow: 'var(--liquid-pill-shadow)',
                     zIndex: 0,
                   }}
-                  transition={{ type: 'spring', stiffness: 500, damping: 34, mass: 0.7 }}
+                  transition={
+                  deviceTier === 'low'
+                    ? { duration: 0.08 }
+                    : { type: 'spring', stiffness: 500, damping: 34, mass: 0.7 }
+                }
                 />
               )
             )}

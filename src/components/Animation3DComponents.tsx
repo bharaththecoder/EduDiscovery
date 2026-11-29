@@ -67,6 +67,8 @@ export function MagneticButton({
 }
 
 // ── SPOTLIGHT CARD ──────────────────────────────────────────────
+import { useDeviceTier } from '@/utils/deviceTier';
+
 /** Card with a spotlight effect that follows the mouse */
 export function SpotlightCard({
   children,
@@ -80,9 +82,11 @@ export function SpotlightCard({
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
+  const deviceTier = useDeviceTier();
+  const enableSpotlight = deviceTier === 'high';
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (!ref.current) return;
+    if (!enableSpotlight || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     setPosition({
       x: e.clientX - rect.left,
@@ -93,28 +97,30 @@ export function SpotlightCard({
   return (
     <div
       ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
+      onMouseMove={enableSpotlight ? handleMouseMove : undefined}
+      onMouseEnter={enableSpotlight ? () => setIsHovering(true) : undefined}
+      onMouseLeave={enableSpotlight ? () => setIsHovering(false) : undefined}
       className={`spotlight-card ${className}`}
       style={{ position: 'relative', overflow: 'hidden', ...style }}
     >
-      <div
-        className="spotlight-glow"
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          background: isHovering
-            ? `radial-gradient(600px circle at ${position.x}px ${position.y}px, rgba(16,185,129,0.15), transparent 40%)`
-            : 'none',
-          pointerEvents: 'none',
-          transition: 'opacity 0.3s',
-          zIndex: 0,
-        }}
-      />
+      {enableSpotlight && (
+        <div
+          className="spotlight-glow"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            background: isHovering
+              ? `radial-gradient(600px circle at ${position.x}px ${position.y}px, rgba(16,185,129,0.15), transparent 40%)`
+              : 'none',
+            pointerEvents: 'none',
+            transition: 'opacity 0.3s',
+            zIndex: 0,
+          }}
+        />
+      )}
       <div style={{ position: 'relative', zIndex: 1 }}>{children}</div>
     </div>
   );

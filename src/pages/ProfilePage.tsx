@@ -6,9 +6,9 @@ import { useWishlist } from '@/contexts/WishlistContext';
 import { useToast } from '@/contexts/ToastContext';
 import { useCounselingPreferences } from '@/hooks/useCounselingPreferences';
 import { useVerificationChecklist } from '@/hooks/useVerificationChecklist';
-import { 
-  ChevronDown, ChevronUp, Bell, Shield, HelpCircle, Edit3, Camera, FileText, Heart, 
-  CheckCircle2, ShieldCheck, Megaphone, GraduationCap, FolderHeart, Sun, Moon, 
+import {
+  ChevronDown, ChevronUp, Bell, Shield, HelpCircle, Edit3, Camera, FileText, Heart,
+  CheckCircle2, ShieldCheck, Megaphone, GraduationCap, FolderHeart, Sun, Moon,
   LogOut, Smartphone, RefreshCw, SlidersHorizontal, Award, Sparkles, Target, ArrowRight,
   ExternalLink, Layers, CheckSquare, Square, RotateCcw, User, Phone, MapPin, BookOpen,
   Briefcase, Plus, X
@@ -20,6 +20,16 @@ import { getFirebaseStorage } from '@/services/firebase';
 import { universities } from '@/data/universities';
 import { motion } from 'framer-motion';
 import { SpotlightCard } from '@/components/Animation3DComponents';
+import {
+  useDeviceTier,
+  getDeviceTierOverride,
+  setDeviceTierOverride,
+  getDeviceTelemetry,
+  useFpsTarget,
+  setFpsTarget,
+  type DeviceTierMode,
+  type FpsTarget,
+} from '@/utils/deviceTier';
 
 const FAQS = [
   { q: 'How does the Candidate Counseling Vault synchronize?', a: 'Any changes to your rank, category, region, budget, or preferred branches are saved immediately to local storage and your cloud profile. They immediately power your personalized Homepage recommendations, Web-Options priority choices, and University Detail admission probabilities.' },
@@ -30,7 +40,7 @@ const FAQS = [
 ];
 
 const AVAILABLE_TAGS = [
-  'Early Action', 'Stem Scholar', 'Sports Quota', 'First Gen', 
+  'Early Action', 'Stem Scholar', 'Sports Quota', 'First Gen',
   'Merit Student', 'Research Focused', 'Entrepreneurial', 'AP EAPCET 2026'
 ];
 
@@ -58,10 +68,10 @@ const BRANCH_OPTIONS = [
 ];
 
 const AP_CITIES = [
-  'Amaravati', 'Anantapur', 'Bapatla', 'Bhimavaram', 'Gudlavalleru', 'Guntur', 
-  'Kadapa', 'Kakinada', 'Kuppam', 'Kurnool', 'Machilipatnam', 'Mylavaram', 
-  'Narasaraopeta', 'Nellore', 'Nuzvid', 'Ongole', 'Prasanthi Nilayam', 'Puttur', 
-  'Rajam', 'Rajamahendravaram', 'Rajampet', 'Sri City', 'Surampalem', 
+  'Amaravati', 'Anantapur', 'Bapatla', 'Bhimavaram', 'Gudlavalleru', 'Guntur',
+  'Kadapa', 'Kakinada', 'Kuppam', 'Kurnool', 'Machilipatnam', 'Mylavaram',
+  'Narasaraopeta', 'Nellore', 'Nuzvid', 'Ongole', 'Prasanthi Nilayam', 'Puttur',
+  'Rajam', 'Rajamahendravaram', 'Rajampet', 'Sri City', 'Surampalem',
   'Tadepalligudem', 'Tekkali', 'Tirupati', 'Vijayawada', 'Visakhapatnam', 'Vizianagaram'
 ];
 
@@ -80,11 +90,11 @@ function EditModal({ currentUser, onClose }: { currentUser: any; onClose: () => 
   });
   const [selectedTags, setSelectedTags] = useState<string[]>(currentUser?.tags || []);
   const [customTagInput, setCustomTagInput] = useState('');
-  
+
   const { showToast } = useToast();
 
   const toggleTag = (tag: string) => {
-    setSelectedTags((prev: string[]) => 
+    setSelectedTags((prev: string[]) =>
       prev.includes(tag) ? prev.filter((t: string) => t !== tag) : [...prev, tag]
     );
   };
@@ -131,9 +141,9 @@ function EditModal({ currentUser, onClose }: { currentUser: any; onClose: () => 
         <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '20px' }}>
           Personalize your candidate identity, academic records, and professional interest tags.
         </p>
-        
+
         <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          
+
           {/* Section 1: Candidate Identity */}
           <div>
             <label style={{ fontSize: '13px', fontWeight: '800', color: 'var(--text-main)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -143,10 +153,10 @@ function EditModal({ currentUser, onClose }: { currentUser: any; onClose: () => 
               <div>
                 <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', marginBottom: '4px', display: 'block' }}>Display Name</span>
                 <div className="input-wrap">
-                  <input 
-                    type="text" 
-                    placeholder="e.g. Bharath Raavi" 
-                    value={form.name} 
+                  <input
+                    type="text"
+                    placeholder="e.g. Bharath Raavi"
+                    value={form.name}
                     onChange={e => setForm({ ...form, name: e.target.value })}
                     required
                   />
@@ -156,10 +166,10 @@ function EditModal({ currentUser, onClose }: { currentUser: any; onClose: () => 
               <div>
                 <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', marginBottom: '4px', display: 'block' }}>Student Bio</span>
                 <div className="input-wrap">
-                  <input 
-                    type="text" 
-                    placeholder="e.g. Aspiring AI & Data Engineer • AP Student" 
-                    value={form.bio} 
+                  <input
+                    type="text"
+                    placeholder="e.g. Aspiring AI & Data Engineer • AP Student"
+                    value={form.bio}
                     onChange={e => setForm({ ...form, bio: e.target.value })}
                   />
                 </div>
@@ -187,10 +197,10 @@ function EditModal({ currentUser, onClose }: { currentUser: any; onClose: () => 
                 <div>
                   <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', marginBottom: '4px', display: 'block' }}>Contact Phone (Optional)</span>
                   <div className="input-wrap">
-                    <input 
-                      type="tel" 
-                      placeholder="e.g. 9876543210" 
-                      value={form.phone} 
+                    <input
+                      type="tel"
+                      placeholder="e.g. 9876543210"
+                      value={form.phone}
                       onChange={e => setForm({ ...form, phone: e.target.value.replace(/[^0-9]/g, '') })}
                     />
                   </div>
@@ -208,10 +218,10 @@ function EditModal({ currentUser, onClose }: { currentUser: any; onClose: () => 
               <div>
                 <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', marginBottom: '4px', display: 'block' }}>AP EAPCET Hall Ticket Number</span>
                 <div className="input-wrap">
-                  <input 
-                    type="text" 
-                    placeholder="e.g. 2650123456" 
-                    value={form.hallTicketNumber} 
+                  <input
+                    type="text"
+                    placeholder="e.g. 2650123456"
+                    value={form.hallTicketNumber}
                     onChange={e => setForm({ ...form, hallTicketNumber: e.target.value.toUpperCase() })}
                   />
                 </div>
@@ -286,7 +296,7 @@ function EditModal({ currentUser, onClose }: { currentUser: any; onClose: () => 
             <p style={{ fontSize: '11px', color: 'var(--text-muted)', margin: '0 0 10px 0' }}>
               Select badges or add custom keywords that reflect your candidate profile.
             </p>
-            
+
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
               {AVAILABLE_TAGS.map(tag => {
                 const isSelected = selectedTags.includes(tag);
@@ -463,6 +473,8 @@ export default function Profile() {
   const { wishlist } = useWishlist();
   const { showToast } = useToast();
   const { theme, setTheme } = useTheme();
+  const deviceTier = useDeviceTier();
+  const fpsTarget = useFpsTarget();
 
   // Integrated Candidate Counseling State
   const {
@@ -488,7 +500,7 @@ export default function Profile() {
 
   const [modal, setModal] = useState<string | null>(null); // 'edit' | 'notifications' | 'privacy' | 'help'
   const [uploading, setUploading] = useState(false);
-  
+
   const profile = {
     name: currentUser?.name || 'Scholar',
     bio: currentUser?.bio || 'Aspiring Engineer • AP Student',
@@ -498,7 +510,7 @@ export default function Profile() {
   };
 
   const appliedCount = (currentUser?.appliedCount as number) || 0;
-  
+
   // Calculate Statutory JVD Fee Reimbursement Eligibility
   const isJvdEligible = React.useMemo(() => {
     const cat = preferences.category.toUpperCase();
@@ -509,7 +521,7 @@ export default function Profile() {
       cat.includes('EWS')
     );
   }, [preferences.category]);
-  
+
   const handleAvatarClick = () => fileInputRef.current?.click();
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -557,17 +569,17 @@ export default function Profile() {
 
   return (
     <div style={{ background: 'transparent', minHeight: '100vh', paddingBottom: '40px' }}>
-      <input 
-        type="file" 
-        ref={fileInputRef} 
-        style={{ display: 'none' }} 
-        accept="image/*" 
-        onChange={handleFileChange} 
+      <input
+        type="file"
+        ref={fileInputRef}
+        style={{ display: 'none' }}
+        accept="image/*"
+        onChange={handleFileChange}
       />
 
       {/* Profile Header */}
       <div style={{ background: 'var(--gradient)', padding: '48px 24px 32px', textAlign: 'center', position: 'relative' }}>
-        <motion.div 
+        <motion.div
           onClick={handleAvatarClick}
           whileHover={{ scale: 1.05, rotateY: 10 }}
           whileTap={{ scale: 0.95 }}
@@ -598,17 +610,17 @@ export default function Profile() {
             <div className="spinner" style={{ position: 'absolute', width: '20px', height: '20px', border: '2px solid #fff', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
           )}
         </motion.div>
-        
+
         <h1 style={{ color: '#fff', fontSize: '24px', fontWeight: '900', marginBottom: '6px' }}>{profile.name}</h1>
         <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '14px', marginBottom: '20px', maxWidth: '320px', margin: '0 auto 20px' }}>
           {profile.bio}
         </p>
-        
+
         <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
           {profile.tags.map(tag => (
-            <span key={tag} style={{ 
-              background: 'rgba(255,255,255,0.15)', color: '#fff', fontSize: '10px', 
-              fontWeight: '800', padding: '5px 12px', borderRadius: '999px', 
+            <span key={tag} style={{
+              background: 'rgba(255,255,255,0.15)', color: '#fff', fontSize: '10px',
+              fontWeight: '800', padding: '5px 12px', borderRadius: '999px',
               border: '1px solid rgba(255,255,255,0.3)', textTransform: 'uppercase',
               letterSpacing: '0.5px'
             }}>
@@ -620,10 +632,10 @@ export default function Profile() {
 
       <div className="page" style={{ paddingTop: '24px' }}>
         <div className="grid grid-cols-1 md:grid-cols-[1fr_360px] gap-8">
-          
+
           {/* Left Column: Interactive Counseling Vault & Cockpit Panels */}
           <div>
-            
+
             {/* Quick Stats Grid */}
             <div className="stats-grid" style={{ marginBottom: '24px' }}>
               {[
@@ -669,7 +681,7 @@ export default function Profile() {
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', marginBottom: '16px' }}>
-                
+
                 {/* AP EAPCET Rank */}
                 <div>
                   <label htmlFor="vault-rank-input" style={{ display: 'block', fontSize: '12px', fontWeight: '800', color: 'var(--text-main)', marginBottom: '6px' }}>
@@ -963,7 +975,7 @@ export default function Profile() {
               </div>
 
               <div style={{ background: 'var(--surface)', borderRadius: 'var(--radius-lg)', padding: '20px', boxShadow: 'var(--shadow-sm)', border: '1px solid var(--border)' }}>
-                
+
                 {/* Readiness Progress Bar */}
                 <div style={{ marginBottom: '18px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
@@ -1143,15 +1155,15 @@ export default function Profile() {
                 </button>
               ))}
             </div>
-     
+
             {/* Visual Customization Card */}
             <h2 style={{ fontSize: '18px', fontWeight: '900', marginBottom: '14px', marginTop: '24px' }}>Theme Style</h2>
-            <div style={{ 
-              background: 'var(--surface)', 
-              borderRadius: 'var(--radius-lg)', 
-              padding: '20px 24px', 
-              boxShadow: 'var(--shadow-sm)', 
-              marginBottom: '24px', 
+            <div style={{
+              background: 'var(--surface)',
+              borderRadius: 'var(--radius-lg)',
+              padding: '20px 24px',
+              boxShadow: 'var(--shadow-sm)',
+              marginBottom: '24px',
               border: '1px solid var(--border)',
               display: 'flex',
               flexDirection: 'column',
@@ -1160,7 +1172,7 @@ export default function Profile() {
               <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                 Personalise your EduDiscovery interface style. Toggle between light and dark themes.
               </p>
-              
+
               <div style={{ display: 'flex', gap: '12px' }}>
                 <button
                   onClick={() => setTheme('light')}
@@ -1183,7 +1195,7 @@ export default function Profile() {
                 >
                   <Sun size={16} /> Light
                 </button>
-                
+
                 <button
                   onClick={() => setTheme('dark')}
                   style={{
@@ -1205,6 +1217,105 @@ export default function Profile() {
                 >
                   <Moon size={16} /> Dark
                 </button>
+              </div>
+
+              {/* Performance & Visual Quality Mode */}
+              <div style={{ borderTop: '1px solid var(--border)', paddingTop: '14px', marginTop: '2px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '13px', fontWeight: '800', color: 'var(--text-main)' }}>
+                    Performance &amp; Visual Quality
+                  </span>
+                  <span style={{
+                    fontSize: '11px', fontWeight: '700', padding: '3px 9px', borderRadius: '999px',
+                    background: 'var(--primary-light)', color: 'var(--primary)'
+                  }}>
+                    Active: {deviceTier.toUpperCase()}
+                    {getDeviceTelemetry().cores ? ` · ${getDeviceTelemetry().cores} cores` : ''}
+                  </span>
+                </div>
+                <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '10px', lineHeight: 1.45 }}>
+                  Auto adapts Liquid Glass blur, transitions, and GPU effects to your device hardware, battery, and live frame rate.
+                </p>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px' }}>
+                  {(['auto', 'high', 'medium', 'low'] as DeviceTierMode[]).map((mode) => {
+                    const currentMode = getDeviceTierOverride();
+                    const active = currentMode === mode;
+                    return (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => {
+                          const next = setDeviceTierOverride(mode);
+                          showToast(`Performance mode: ${mode.toUpperCase()} (${next})`, 'success');
+                        }}
+                        style={{
+                          padding: '9px 6px',
+                          borderRadius: 'var(--radius-sm)',
+                          border: `1.5px solid ${active ? 'var(--primary)' : 'var(--border)'}`,
+                          background: active ? 'var(--primary-light)' : 'transparent',
+                          color: active ? 'var(--primary)' : 'var(--text-muted)',
+                          fontWeight: active ? '800' : '600',
+                          fontSize: '12px',
+                          textTransform: 'capitalize',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {mode}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Frame Rate (FPS) Target */}
+              <div style={{ borderTop: '1px solid var(--border)', paddingTop: '14px', marginTop: '4px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', gap: '8px', flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '13px', fontWeight: '800', color: 'var(--text-main)' }}>
+                    Frame Rate Target (FPS)
+                  </span>
+                  <span style={{
+                    fontSize: '11px',
+                    fontWeight: '700',
+                    color: 'var(--primary)',
+                    background: 'var(--primary-light)',
+                    padding: '3px 9px',
+                    borderRadius: '999px',
+                  }}>
+                    {fpsTarget === 'auto' ? 'Auto (Display Sync)' : `${fpsTarget} FPS`}
+                  </span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '8px' }}>
+                  {(['auto', 60, 90, 120] as FpsTarget[]).map((fpsOption) => {
+                    const isSelected = fpsTarget === fpsOption;
+                    return (
+                      <button
+                        key={String(fpsOption)}
+                        type="button"
+                        onClick={() => {
+                          setFpsTarget(fpsOption);
+                          showToast(
+                            fpsOption === 'auto'
+                              ? 'Frame rate set to Auto (Display Sync)'
+                              : `Frame rate target set to ${fpsOption} FPS`,
+                            'success'
+                          );
+                        }}
+                        style={{
+                          padding: '9px 6px',
+                          borderRadius: 'var(--radius-sm)',
+                          border: `1.5px solid ${isSelected ? 'var(--primary)' : 'var(--border)'}`,
+                          background: isSelected ? 'var(--primary-light)' : 'transparent',
+                          color: isSelected ? 'var(--primary)' : 'var(--text-muted)',
+                          fontWeight: '700',
+                          fontSize: '12px',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {fpsOption === 'auto' ? 'Auto' : `${fpsOption} FPS`}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
