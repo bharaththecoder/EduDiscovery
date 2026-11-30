@@ -125,8 +125,18 @@ export interface University {
     eligibleForJvdReimbursement: boolean;
     gazetteRef?: string;
     quotaNotes?: string;
+    mgmtFeeBasis?: MgmtFeeBasis;
+    selfFinanceNote?: string;
+    sourceUrl?: string;
+    verifiedAt?: string;
   };
 }
+
+export type MgmtFeeBasis =
+  | 'Published Official'
+  | 'APHERMC 3x Ceiling'
+  | 'Direct / Entrance Tier'
+  | 'No Mgmt Quota';
 
 export interface FeeIntelligence {
   category: string;

@@ -524,15 +524,16 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.3px; }
 
 /* Global Glow-up utility - GPU-friendly, no forced 3D contexts on mobile */
 .glow-up {
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.08s ease-out, box-shadow 0.08s ease-out;
   border: 1.5px solid var(--card-border);
   background: var(--surface);
-  contain: content;
 }
 
 @media (min-width: 768px) and (hover: hover) {
   .glow-up {
-    transition: all 0.22s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 0.08s cubic-bezier(0.2, 0.8, 0.2, 1),
+                border-color 0.08s ease-out;
   }
   .glow-up:hover {
     transform: translateY(-4px);

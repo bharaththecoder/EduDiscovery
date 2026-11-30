@@ -18,6 +18,14 @@ export interface CounselorResponse {
 const HF_SPACE_URL = (import.meta.env.VITE_HF_SPACE_URL as string | undefined)?.replace(/\/+$/, '') || '';
 const REQUEST_TIMEOUT_MS = 35000;
 
+function formatUniFeeNote(uni: University): string {
+  const cf = uni.convenerFee ?? 0;
+  const mf = uni.mgmtFee ?? 0;
+  if (cf === 0 && mf === 0) return 'Tuition: ₹0 (Free Education)';
+  if (cf === 0 && mf > 0) return `Direct Fee: ₹${mf.toLocaleString('en-IN')}/yr`;
+  return `Convenor Fee: ₹${cf.toLocaleString('en-IN')}/yr`;
+}
+
 /**
  * Builds a compact, verified context string from the candidate's preferences
  * and top matching colleges so the LLM gives grounded AP EAPCET answers.
@@ -43,7 +51,7 @@ export function buildCandidateContext(
   const collegeLines = scored
     .map(
       ({ uni, fit }) =>
-        `- ${uni.name} (${uni.code || uni.shortName}, ${uni.city}, NAAC ${uni.naac}, Convenor Fee: ₹${(uni.convenerFee || 70000).toLocaleString('en-IN')}/yr, Fit: ${fit.probability}% ${fit.label})`
+        `- ${uni.name} (${uni.code || uni.shortName}, ${uni.city}, NAAC ${uni.naac}, ${formatUniFeeNote(uni)}, Fit: ${fit.probability}% ${fit.label})`
     )
     .join('\n');
 
@@ -136,7 +144,7 @@ export function generateLocalCounselorReply(
   const list = scored
     .map(
       ({ uni, fit }, idx) =>
-        `${idx + 1}. **${uni.name}** (${uni.city}) — *${fit.probability}% ${fit.label} Fit* · Convenor Fee: ₹${(uni.convenerFee || 70000).toLocaleString('en-IN')}/yr`
+        `${idx + 1}. **${uni.name}** (${uni.city}) — *${fit.probability}% ${fit.label} Fit* · ${formatUniFeeNote(uni)}`
     )
     .join('\n');
 

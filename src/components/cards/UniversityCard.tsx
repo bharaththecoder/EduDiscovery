@@ -5,6 +5,7 @@ import { useWishlist } from '@/contexts/WishlistContext';
 import { useToast } from '@/contexts/ToastContext';
 import { AnimatedCounter3D } from '@/components/Animation3DComponents';
 import { CAMPUS_FALLBACK_IMAGE as FALLBACK, normalizeCampusImageUrl } from '@/constants/assets';
+import { getCollegeCategory } from '@/utils/collegeCategory';
 
 interface Props {
   university: any;
@@ -48,7 +49,7 @@ const UniversityCard = React.memo(({ university, compact = false, reasons = [], 
     return (
       <div
         onClick={handleClick}
-        className="compact-card glow-up group cursor-pointer transition-transform duration-150 active:scale-[0.98]"
+        className="compact-card glow-up group cursor-pointer active:scale-[0.98]"
         style={{}}
       >
         <div style={{ position: 'relative', height: '120px', flexShrink: 0, overflow: 'hidden', borderTopLeftRadius: 'var(--radius-md)', borderTopRightRadius: 'var(--radius-md)' }}>
@@ -110,7 +111,7 @@ const UniversityCard = React.memo(({ university, compact = false, reasons = [], 
   return (
     <div
       onClick={handleClick}
-      className="glow-up group cursor-pointer transition-transform duration-150 active:scale-[0.98]"
+      className="glow-up group cursor-pointer active:scale-[0.98]"
       style={{
         borderRadius: 'var(--radius-lg)',
         background: 'var(--surface)',
@@ -173,8 +174,25 @@ const UniversityCard = React.memo(({ university, compact = false, reasons = [], 
 
       {/* Body */}
       <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '6px', flex: 1 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--text-muted)', fontSize: '11px' }}>
-          <MapPin size={11} /> {university.city}, {university.state}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'nowrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--text-muted)', fontSize: '11px', minWidth: 0, flex: 1 }}>
+            <MapPin size={11} style={{ flexShrink: 0 }} />
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {university.city}, {university.state}
+            </span>
+          </div>
+          <span style={{
+            fontSize: '10px',
+            fontWeight: '700',
+            padding: '2px 7px',
+            borderRadius: '999px',
+            background: 'var(--primary-light)',
+            color: 'var(--primary)',
+            flexShrink: 0,
+            whiteSpace: 'nowrap',
+          }}>
+            {getCollegeCategory(university)}
+          </span>
         </div>
 
         {university.nirf && university.nirf !== '—' && (

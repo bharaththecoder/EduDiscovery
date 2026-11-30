@@ -880,15 +880,27 @@ function AcademicProgramsSection({ resolvedUniversity }: { resolvedUniversity: U
               <th>Program</th>
               <th>Duration</th>
               <th style={{ color: 'var(--primary)' }}>
-                Convenor Fee
+                {(resolvedUniversity.convenerFee ?? 0) > 0
+                  ? 'Convenor Fee'
+                  : (resolvedUniversity.mgmtFee ?? 0) === 0
+                    ? 'Tuition Fee'
+                    : 'Direct / Merit Fee'}
                 <span style={{ display: 'block', fontSize: '10.5px', fontWeight: '600', color: 'var(--text-muted)', textTransform: 'none' }}>
-                  {catAPct}% Quota via EAPCET
+                  {(resolvedUniversity.convenerFee ?? 0) > 0
+                    ? `${catAPct}% Quota via EAPCET`
+                    : (resolvedUniversity.mgmtFee ?? 0) === 0
+                      ? '100% Free Education'
+                      : 'University Entrance / Direct'}
                 </span>
               </th>
               <th style={{ color: 'var(--accent)' }}>
-                Management Fee
+                {(resolvedUniversity.convenerFee ?? 0) > 0 ? 'Management Fee' : 'EAPCET / Quota'}
                 <span style={{ display: 'block', fontSize: '10.5px', fontWeight: '600', color: 'var(--text-muted)', textTransform: 'none' }}>
-                  {catBPct > 0 ? `${catBPct}% Quota Merit` : 'Govt (No Mgmt Quota)'}
+                  {(resolvedUniversity.convenerFee ?? 0) > 0
+                    ? (catBPct > 0 ? `${catBPct}% Quota Merit` : 'Govt (No Mgmt Quota)')
+                    : (resolvedUniversity.mgmtFee ?? 0) === 0
+                      ? 'Merit Residential'
+                      : 'No AP EAPCET Category-A'}
                 </span>
               </th>
             </tr>
@@ -906,13 +918,34 @@ function AcademicProgramsSection({ resolvedUniversity }: { resolvedUniversity: U
                   <td style={{ fontWeight: '600' }}>{p.name}</td>
                   <td style={{ color: 'var(--text-muted)' }}>{p.duration}</td>
                   <td style={{ color: 'var(--primary)', fontWeight: '700' }}>{addSuffix(p.fees)}</td>
-                  <td style={{ color: 'var(--accent)', fontWeight: '700' }}>{addSuffix(p.mgmtFees)}</td>
+                  <td style={{ color: 'var(--accent)', fontWeight: '700' }}>
+                    {(resolvedUniversity.convenerFee ?? 0) === 0 && (resolvedUniversity.mgmtFee ?? 0) > 0
+                      ? 'Direct / Entrance Only'
+                      : addSuffix(p.mgmtFees)}
+                  </td>
                 </motion.tr>
               ))}
             </AnimatePresence>
           </tbody>
         </table>
       </div>
+      {(resolvedUniversity.feeAttribution?.selfFinanceNote || resolvedUniversity.feeAttribution?.quotaNotes || resolvedUniversity.feeAttribution?.sourceUrl) && (
+        <div style={{ padding: '10px 20px', borderTop: '1px solid var(--border)', background: 'var(--bg)', fontSize: '11.5px', color: 'var(--text-muted)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+          <span>
+            {resolvedUniversity.feeAttribution.selfFinanceNote || resolvedUniversity.feeAttribution.quotaNotes || `${resolvedUniversity.feeAttribution.authority} · ${resolvedUniversity.feeAttribution.orderNumber}`}
+          </span>
+          {resolvedUniversity.feeAttribution.sourceUrl && (
+            <a
+              href={resolvedUniversity.feeAttribution.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--primary)', fontWeight: '700', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+            >
+              Official Fee Source <ExternalLink size={11} />
+            </a>
+          )}
+        </div>
+      )}
       {resolvedUniversity.programs.length > 3 && (
         <div style={{ padding: '12px 20px', borderTop: '1px solid var(--border)', textAlign: 'center', background: 'var(--bg)' }}>
           <button

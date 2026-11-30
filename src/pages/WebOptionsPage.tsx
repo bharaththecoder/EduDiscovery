@@ -22,6 +22,8 @@ import {
   Check,
   SlidersHorizontal,
   Info,
+  Calculator,
+  PlayCircle,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -39,6 +41,8 @@ import {
 import { parseRankToNumber } from '@/utils/intelligenceEngine';
 import { updatePageMetadata } from '@/services/metadataService';
 import ModalSheet from '@/components/ui/ModalSheet';
+import MarksToRankModal from '@/components/counseling/MarksToRankModal';
+import { simulateCounselingRounds } from '@/utils/allotmentSimulator';
 import { STORAGE_KEYS } from '@/constants/storageKeys';
 import {
   EAPCET_CATEGORIES as CATEGORIES,
@@ -92,13 +96,38 @@ export default function WebOptionsPage() {
   const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [showSourceModal, setShowSourceModal] = useState<boolean>(false);
   const [showExportModal, setShowExportModal] = useState<boolean>(false);
+  const [showMarksEstimator, setShowMarksEstimator] = useState<boolean>(false);
+  const [showSimulatorModal, setShowSimulatorModal] = useState<boolean>(false);
 
   // Tab & display filters
   const [tierFilter, setTierFilter] = useState<'ALL' | 'Dream' | 'Target' | 'Safe'>('ALL');
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
-  // Dynamic user-customized options list (null when untouched, populated when user modifies)
-  const [customList, setCustomList] = useState<WebOptionItem[] | null>(null);
+  // Dynamic user-customized options list (persisted locally when modified)
+  const [customList, setCustomList] = useState<WebOptionItem[] | null>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.WEB_OPTIONS_LIST);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return null;
+  });
+
+  useEffect(() => {
+    try {
+      if (customList) {
+        localStorage.setItem(STORAGE_KEYS.WEB_OPTIONS_LIST, JSON.stringify(customList));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.WEB_OPTIONS_LIST);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [customList]);
 
   // SEO metadata
   useEffect(() => {
@@ -562,9 +591,23 @@ export default function WebOptionsPage() {
           
           {/* Rank Input */}
           <div>
-            <label htmlFor="rank-input-field" style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-main)', marginBottom: '6px' }}>
-              Your AP EAPCET Rank
-            </label>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '6px' }}>
+              <label htmlFor="rank-input-field" style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-main)', margin: 0 }}>
+                Your AP EAPCET Rank
+              </label>
+              <button
+                type="button"
+                onClick={() => setShowMarksEstimator(true)}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '4px',
+                  fontSize: '11px', fontWeight: '800', color: 'var(--primary)',
+                  background: 'var(--primary-light)', border: 'none',
+                  padding: '3px 9px', borderRadius: '999px', cursor: 'pointer',
+                }}
+              >
+                <Calculator size={12} /> Estimate from Marks
+              </button>
+            </div>
             <input
               id="rank-input-field"
               type="text"
@@ -892,6 +935,20 @@ export default function WebOptionsPage() {
             </button>
           )}
 
+
+          <button
+            type="button"
+            onClick={() => setShowSimulatorModal(true)}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '6px',
+              padding: '8px 14px', borderRadius: '10px', fontSize: '13px', fontWeight: '800',
+              background: 'var(--primary-light)', border: '1.5px solid var(--primary)',
+              color: 'var(--primary)', cursor: 'pointer', boxShadow: 'var(--shadow-sm)'
+            }}
+          >
+            <PlayCircle size={15} />
+            Simulate 3 Rounds
+          </button>
 
           <button
             type="button"
@@ -1337,6 +1394,72 @@ export default function WebOptionsPage() {
                 Cancel
               </button>
             </div>
+      </ModalSheet>
+
+      <MarksToRankModal
+        isOpen={showMarksEstimator}
+        onClose={() => setShowMarksEstimator(false)}
+        onApplyRank={(rank) => {
+          handleRankInputChange(String(rank));
+          addToast(`Estimated rank #${rank.toLocaleString('en-IN')} applied`, 'success');
+        }}
+      />
+
+      <ModalSheet
+        isOpen={showSimulatorModal}
+        onClose={() => setShowSimulatorModal(false)}
+        portal
+        animated
+        maxWidth={560}
+        title="Multi-Phase Allotment Simulation"
+        subtitle={`Simulated top-to-bottom for Rank #${parsedRank.toLocaleString('en-IN')} (${activeList.length} choices)`}
+        icon={<PlayCircle size={20} color="var(--primary)" />}
+        contentStyle={{ maxHeight: '90vh', overflowY: 'auto' }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          {simulateCounselingRounds(activeList, parsedRank).map((round) => (
+            <div
+              key={round.phase}
+              style={{
+                background: 'var(--bg)',
+                border: `1.5px solid ${round.allotted ? 'rgba(16, 185, 129, 0.35)' : 'var(--border)'}`,
+                borderRadius: '14px',
+                padding: '14px',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                <span style={{ fontSize: '13.5px', fontWeight: '900', color: 'var(--text-main)' }}>
+                  {round.phase}
+                </span>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: '800',
+                    padding: '3px 9px',
+                    borderRadius: '999px',
+                    background: round.allotted ? 'rgba(16, 185, 129, 0.14)' : 'rgba(239, 68, 68, 0.12)',
+                    color: round.allotted ? '#059669' : '#EF4444',
+                  }}
+                >
+                  {round.status}
+                  {round.status === 'Upgraded' && round.previousPriority ? ` (from #${round.previousPriority})` : ''}
+                </span>
+              </div>
+              {round.allotted ? (
+                <div style={{ fontSize: '12.5px', color: 'var(--text-main)', lineHeight: 1.45 }}>
+                  <strong>Option #{round.allotted.priority}:</strong> [{round.allotted.collegeCode}] {round.allotted.collegeShortName} · <strong>{round.allotted.branchCode}</strong>
+                  <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '3px' }}>
+                    Cutoff ~{round.allotted.closingRank.toLocaleString('en-IN')} · Fee ₹{round.allotted.aphermcFee.toLocaleString('en-IN')}/yr
+                  </div>
+                </div>
+              ) : (
+                <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                  No seat allotted in {round.phase}. Add more Safe options below your current list.
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </ModalSheet>
     </div>
   );

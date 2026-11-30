@@ -10,7 +10,7 @@ export const universities: University[] = [
     "name": "SRM University AP",
     "shortName": "SRM AP",
     "code": "SRMAP",
-    "category": "Deemed / Private",
+    "category": "Private University",
     "convenerFee": 102000,
     "mgmtFee": 350000,
     "topRecruiters": [
@@ -162,13 +162,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 350000,
-      "AI/ML/DS": 350000,
-      "IT": 300000,
-      "ECE": 280000,
-      "EEE": 250000,
-      "Mechanical": 250000,
-      "Civil": 250000
+      "CSE": 102000,
+      "AI/ML/DS": 102000,
+      "IT": 102000,
+      "ECE": 102000,
+      "EEE": 102000,
+      "Mechanical": 102000,
+      "Civil": 102000
     },
     "cutoffs": [
       {
@@ -279,16 +279,16 @@ export const universities: University[] = [
     "avgPackage": 1200000,
     "placementRate": 91,
     "feeIntelligence": {
-      "category": "Deemed / Private",
-      "convenerQuotaFee": 70000,
+      "category": "Private University",
+      "convenerQuotaFee": 102000,
       "mgmtQuotaFee": 350000,
-      "mgmtMultiple": 5,
+      "mgmtMultiple": 3.43,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 65800,
         "2024": 70000,
-        "2025": 70000,
-        "2026": 70000
+        "2025": 102000,
+        "2026": 102000
       },
       "hiddenDonationNotes": "Zero capitation fee permitted under APHERMC statutory rules. JVD 100% fee reimbursement applies under Govt criteria.",
       "sources": [
@@ -301,7 +301,10 @@ export const universities: University[] = [
       "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Direct / Entrance Tier",
+      "sourceUrl": "https://srmap.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -309,7 +312,7 @@ export const universities: University[] = [
     "name": "VIT-AP University",
     "shortName": "VIT-AP",
     "code": "VITAP",
-    "category": "Deemed / Private",
+    "category": "Private University",
     "convenerFee": 103000,
     "mgmtFee": 300000,
     "topRecruiters": [
@@ -461,13 +464,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 295000,
-      "AI/ML/DS": 295000,
-      "IT": 245000,
-      "ECE": 195000,
-      "EEE": 195000,
-      "Mechanical": 195000,
-      "Civil": 195000
+      "CSE": 103000,
+      "AI/ML/DS": 103000,
+      "IT": 103000,
+      "ECE": 103000,
+      "EEE": 103000,
+      "Mechanical": 103000,
+      "Civil": 103000
     },
     "cutoffs": [
       {
@@ -578,16 +581,16 @@ export const universities: University[] = [
     "avgPackage": 900000,
     "placementRate": 86,
     "feeIntelligence": {
-      "category": "Deemed / Private",
-      "convenerQuotaFee": 70000,
+      "category": "Private University",
+      "convenerQuotaFee": 103000,
       "mgmtQuotaFee": 300000,
-      "mgmtMultiple": 4.3,
+      "mgmtMultiple": 2.91,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 65800,
         "2024": 70000,
-        "2025": 70000,
-        "2026": 70000
+        "2025": 103000,
+        "2026": 103000
       },
       "hiddenDonationNotes": "Zero capitation fee permitted under APHERMC statutory rules. JVD 100% fee reimbursement applies under Govt criteria.",
       "sources": [
@@ -600,7 +603,10 @@ export const universities: University[] = [
       "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Direct / Entrance Tier",
+      "sourceUrl": "https://vitap.ac.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -608,9 +614,9 @@ export const universities: University[] = [
     "name": "GITAM University",
     "shortName": "GITAM",
     "code": "GITAM",
-    "category": "Deemed / Private",
-    "convenerFee": 70000,
-    "mgmtFee": 380000,
+    "category": "Deemed to be University",
+    "convenerFee": 0,
+    "mgmtFee": 405000,
     "topRecruiters": [
       {
         "company": "Adobe",
@@ -663,44 +669,44 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,80,000 / yr"
+        "fees": "₹4,05,000 / yr",
+        "mgmtFees": "₹4,05,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,80,000 / yr"
+        "fees": "₹4,05,000 / yr",
+        "mgmtFees": "₹4,05,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,80,000 / yr"
+        "fees": "₹4,05,000 / yr",
+        "mgmtFees": "₹4,05,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,80,000 / yr"
+        "fees": "₹4,05,000 / yr",
+        "mgmtFees": "₹4,05,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,80,000 / yr"
+        "fees": "₹4,05,000 / yr",
+        "mgmtFees": "₹4,05,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,80,000 / yr"
+        "fees": "₹4,05,000 / yr",
+        "mgmtFees": "₹4,05,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,80,000 / yr"
+        "fees": "₹4,05,000 / yr",
+        "mgmtFees": "₹4,05,000 / yr"
       }
     ],
     "placements": [
@@ -760,13 +766,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 380000,
-      "AI/ML/DS": 380000,
-      "IT": 320000,
-      "ECE": 280000,
-      "EEE": 220000,
-      "Mechanical": 220000,
-      "Civil": 220000
+      "CSE": 405000,
+      "AI/ML/DS": 405000,
+      "IT": 405000,
+      "ECE": 405000,
+      "EEE": 405000,
+      "Mechanical": 405000,
+      "Civil": 405000
     },
     "cutoffs": [
       {
@@ -859,16 +865,16 @@ export const universities: University[] = [
     "avgPackage": 900000,
     "placementRate": 84,
     "feeIntelligence": {
-      "category": "Deemed Private",
-      "convenerQuotaFee": 70000,
-      "mgmtQuotaFee": 380000,
-      "mgmtMultiple": 5.4,
-      "isMgmtAbove2x": true,
+      "category": "Deemed to be University",
+      "convenerQuotaFee": 0,
+      "mgmtQuotaFee": 405000,
+      "mgmtMultiple": 0,
+      "isMgmtAbove2x": false,
       "trends": {
         "2023": 63000,
         "2024": 66500,
-        "2025": 70000,
-        "2026": 73500
+        "2025": 405000,
+        "2026": 405000
       },
       "hiddenDonationNotes": "Category-A seats are strictly merit-based via AP EAPCET counseling (35% quota at ₹70k/yr). Category-B seats (65% quota) via institutional merit.",
       "sources": [
@@ -876,6 +882,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": false,
+      "mgmtFeeBasis": "Direct / Entrance Tier",
+      "sourceUrl": "https://www.gitam.edu",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -883,9 +899,9 @@ export const universities: University[] = [
     "name": "KL University (KLEF)",
     "shortName": "KLU",
     "code": "KLEF",
-    "category": "Deemed / Private",
-    "convenerFee": 70000,
-    "mgmtFee": 360000,
+    "category": "Deemed to be University",
+    "convenerFee": 0,
+    "mgmtFee": 295000,
     "topRecruiters": [
       {
         "company": "Cisco",
@@ -938,44 +954,44 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,60,000 / yr"
+        "fees": "₹2,95,000 / yr",
+        "mgmtFees": "₹2,95,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,60,000 / yr"
+        "fees": "₹2,95,000 / yr",
+        "mgmtFees": "₹2,95,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,60,000 / yr"
+        "fees": "₹2,95,000 / yr",
+        "mgmtFees": "₹2,95,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,60,000 / yr"
+        "fees": "₹2,95,000 / yr",
+        "mgmtFees": "₹2,95,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,60,000 / yr"
+        "fees": "₹2,95,000 / yr",
+        "mgmtFees": "₹2,95,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,60,000 / yr"
+        "fees": "₹2,95,000 / yr",
+        "mgmtFees": "₹2,95,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,60,000 / yr"
+        "fees": "₹2,95,000 / yr",
+        "mgmtFees": "₹2,95,000 / yr"
       }
     ],
     "placements": [
@@ -1035,13 +1051,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 360000,
-      "AI/ML/DS": 360000,
-      "IT": 310000,
-      "ECE": 270000,
-      "EEE": 240000,
-      "Mechanical": 240000,
-      "Civil": 240000
+      "CSE": 295000,
+      "AI/ML/DS": 280000,
+      "IT": 275000,
+      "ECE": 250000,
+      "EEE": 220000,
+      "Mechanical": 220000,
+      "Civil": 220000
     },
     "cutoffs": [
       {
@@ -1134,16 +1150,16 @@ export const universities: University[] = [
     "avgPackage": 850000,
     "placementRate": 87,
     "feeIntelligence": {
-      "category": "Deemed Private",
-      "convenerQuotaFee": 70000,
-      "mgmtQuotaFee": 360000,
-      "mgmtMultiple": 5.1,
-      "isMgmtAbove2x": true,
+      "category": "Deemed to be University",
+      "convenerQuotaFee": 0,
+      "mgmtQuotaFee": 295000,
+      "mgmtMultiple": 0,
+      "isMgmtAbove2x": false,
       "trends": {
         "2023": 63000,
         "2024": 66500,
-        "2025": 70000,
-        "2026": 73500
+        "2025": 295000,
+        "2026": 295000
       },
       "hiddenDonationNotes": "Category-A seats are strictly merit-based via AP EAPCET counseling (35% quota at ₹70k/yr). Category-B seats (65% quota) via institutional merit.",
       "sources": [
@@ -1151,6 +1167,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": false,
+      "mgmtFeeBasis": "Direct / Entrance Tier",
+      "sourceUrl": "https://www.kluniversity.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -1158,9 +1184,9 @@ export const universities: University[] = [
     "name": "Vignan University",
     "shortName": "Vignan",
     "code": "VFSTR",
-    "category": "Deemed / Private",
-    "convenerFee": 70000,
-    "mgmtFee": 240000,
+    "category": "Deemed to be University",
+    "convenerFee": 0,
+    "mgmtFee": 280000,
     "topRecruiters": [
       {
         "company": "TCS Digital",
@@ -1213,44 +1239,44 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹2,40,000 / yr"
+        "fees": "₹2,80,000 / yr",
+        "mgmtFees": "₹2,80,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹2,40,000 / yr"
+        "fees": "₹2,80,000 / yr",
+        "mgmtFees": "₹2,80,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹2,40,000 / yr"
+        "fees": "₹2,80,000 / yr",
+        "mgmtFees": "₹2,80,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹2,40,000 / yr"
+        "fees": "₹2,80,000 / yr",
+        "mgmtFees": "₹2,80,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹2,40,000 / yr"
+        "fees": "₹2,80,000 / yr",
+        "mgmtFees": "₹2,80,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹2,40,000 / yr"
+        "fees": "₹2,80,000 / yr",
+        "mgmtFees": "₹2,80,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹2,40,000 / yr"
+        "fees": "₹2,80,000 / yr",
+        "mgmtFees": "₹2,80,000 / yr"
       }
     ],
     "placements": [
@@ -1310,13 +1336,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 240000,
-      "AI/ML/DS": 240000,
-      "IT": 200000,
-      "ECE": 180000,
-      "EEE": 160000,
-      "Mechanical": 160000,
-      "Civil": 160000
+      "CSE": 280000,
+      "AI/ML/DS": 280000,
+      "IT": 280000,
+      "ECE": 200000,
+      "EEE": 140000,
+      "Mechanical": 140000,
+      "Civil": 140000
     },
     "cutoffs": [
       {
@@ -1409,16 +1435,16 @@ export const universities: University[] = [
     "avgPackage": 650000,
     "placementRate": 75,
     "feeIntelligence": {
-      "category": "Deemed Private",
-      "convenerQuotaFee": 70000,
-      "mgmtQuotaFee": 240000,
-      "mgmtMultiple": 3.4,
-      "isMgmtAbove2x": true,
+      "category": "Deemed to be University",
+      "convenerQuotaFee": 0,
+      "mgmtQuotaFee": 280000,
+      "mgmtMultiple": 0,
+      "isMgmtAbove2x": false,
       "trends": {
         "2023": 63000,
         "2024": 66500,
-        "2025": 70000,
-        "2026": 73500
+        "2025": 280000,
+        "2026": 280000
       },
       "hiddenDonationNotes": "Category-A seats are strictly merit-based via AP EAPCET counseling (35% quota at ₹70k/yr). Category-B seats (65% quota) via institutional merit.",
       "sources": [
@@ -1426,6 +1452,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": false,
+      "mgmtFeeBasis": "Direct / Entrance Tier",
+      "sourceUrl": "https://vignan.ac.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -1433,9 +1469,9 @@ export const universities: University[] = [
     "name": "Amrita Vishwa Vidyapeetham – AP",
     "shortName": "Amrita AP",
     "code": "AMRITA",
-    "category": "Deemed / Private",
-    "convenerFee": 70000,
-    "mgmtFee": 320000,
+    "category": "Deemed to be University",
+    "convenerFee": 0,
+    "mgmtFee": 350000,
     "topRecruiters": [
       {
         "company": "Cisco",
@@ -1488,44 +1524,44 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,20,000 / yr"
+        "fees": "₹3,50,000 / yr",
+        "mgmtFees": "₹3,50,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,20,000 / yr"
+        "fees": "₹3,50,000 / yr",
+        "mgmtFees": "₹3,50,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,20,000 / yr"
+        "fees": "₹3,50,000 / yr",
+        "mgmtFees": "₹3,50,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,20,000 / yr"
+        "fees": "₹3,50,000 / yr",
+        "mgmtFees": "₹3,50,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,20,000 / yr"
+        "fees": "₹3,50,000 / yr",
+        "mgmtFees": "₹3,50,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,20,000 / yr"
+        "fees": "₹3,50,000 / yr",
+        "mgmtFees": "₹3,50,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹3,20,000 / yr"
+        "fees": "₹3,50,000 / yr",
+        "mgmtFees": "₹3,50,000 / yr"
       }
     ],
     "placements": [
@@ -1585,13 +1621,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 320000,
-      "AI/ML/DS": 320000,
-      "IT": 280000,
-      "ECE": 250000,
-      "EEE": 200000,
-      "Mechanical": 200000,
-      "Civil": 200000
+      "CSE": 350000,
+      "AI/ML/DS": 350000,
+      "IT": 350000,
+      "ECE": 350000,
+      "EEE": 350000,
+      "Mechanical": 350000,
+      "Civil": 350000
     },
     "cutoffs": [
       {
@@ -1684,16 +1720,16 @@ export const universities: University[] = [
     "avgPackage": 1100000,
     "placementRate": 89,
     "feeIntelligence": {
-      "category": "Deemed Private",
-      "convenerQuotaFee": 70000,
-      "mgmtQuotaFee": 320000,
-      "mgmtMultiple": 4.6,
-      "isMgmtAbove2x": true,
+      "category": "Deemed to be University",
+      "convenerQuotaFee": 0,
+      "mgmtQuotaFee": 350000,
+      "mgmtMultiple": 0,
+      "isMgmtAbove2x": false,
       "trends": {
         "2023": 63000,
         "2024": 66500,
-        "2025": 70000,
-        "2026": 73500
+        "2025": 350000,
+        "2026": 350000
       },
       "hiddenDonationNotes": "Category-A seats are strictly merit-based via AP EAPCET counseling (35% quota at ₹70k/yr). Category-B seats (65% quota) via institutional merit.",
       "sources": [
@@ -1701,6 +1737,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": false,
+      "mgmtFeeBasis": "Direct / Entrance Tier",
+      "sourceUrl": "https://www.amrita.edu",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -1708,9 +1754,9 @@ export const universities: University[] = [
     "name": "Dr. RVR NRI University",
     "shortName": "NRIU",
     "code": "NRIU",
-    "category": "Deemed / Private",
+    "category": "Deemed to be University",
     "convenerFee": 55000,
-    "mgmtFee": 180000,
+    "mgmtFee": 200000,
     "topRecruiters": [
       {
         "company": "TCS Digital",
@@ -1764,43 +1810,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹55,000 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹55,000 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹55,000 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹55,000 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹55,000 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹55,000 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹55,000 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       }
     ],
     "placements": [
@@ -1860,13 +1906,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 180000,
-      "AI/ML/DS": 180000,
-      "IT": 180000,
-      "ECE": 180000,
-      "EEE": 150000,
-      "Mechanical": 150000,
-      "Civil": 150000
+      "CSE": 55000,
+      "AI/ML/DS": 55000,
+      "IT": 55000,
+      "ECE": 55000,
+      "EEE": 55000,
+      "Mechanical": 55000,
+      "Civil": 55000
     },
     "cutoffs": [
       {
@@ -1959,16 +2005,16 @@ export const universities: University[] = [
     "avgPackage": 600000,
     "placementRate": 72,
     "feeIntelligence": {
-      "category": "Deemed Private",
-      "convenerQuotaFee": 70000,
-      "mgmtQuotaFee": 180000,
-      "mgmtMultiple": 2.6,
+      "category": "Deemed to be University",
+      "convenerQuotaFee": 55000,
+      "mgmtQuotaFee": 200000,
+      "mgmtMultiple": 3.64,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 63000,
         "2024": 66500,
-        "2025": 70000,
-        "2026": 73500
+        "2025": 55000,
+        "2026": 55000
       },
       "hiddenDonationNotes": "Category-A seats are strictly merit-based via AP EAPCET counseling (35% quota at ₹70k/yr). Category-B seats (65% quota) via institutional merit.",
       "sources": [
@@ -1976,6 +2022,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Published Official",
+      "sourceUrl": "https://www.nriit.edu.in",
+      "verifiedAt": "2026-12-01",
+      "quotaNotes": "Cat-B published: ₹1.65L–₹2.00L CSE/AIML/IT, ₹55,000 Core"
     }
   },
   {
@@ -1983,9 +2040,9 @@ export const universities: University[] = [
     "name": "Krea University",
     "shortName": "Krea",
     "code": "KREA",
-    "category": "Deemed / Private",
-    "convenerFee": 70000,
-    "mgmtFee": 1200000,
+    "category": "Private University",
+    "convenerFee": 0,
+    "mgmtFee": 875000,
     "topRecruiters": [
       {
         "company": "Amazon",
@@ -2032,26 +2089,26 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹12,00,000 / yr"
+        "fees": "₹8,75,000 / yr",
+        "mgmtFees": "₹8,75,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹12,00,000 / yr"
+        "fees": "₹8,75,000 / yr",
+        "mgmtFees": "₹8,75,000 / yr"
       },
       {
         "name": "B.Tech Economics",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹12,00,000 / yr"
+        "fees": "₹8,75,000 / yr",
+        "mgmtFees": "₹8,75,000 / yr"
       },
       {
         "name": "B.Tech Data Science",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹12,00,000 / yr"
+        "fees": "₹8,75,000 / yr",
+        "mgmtFees": "₹8,75,000 / yr"
       }
     ],
     "placements": [
@@ -2111,10 +2168,10 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 1200000,
-      "AI/ML/DS": 1200000,
+      "CSE": 875000,
+      "AI/ML/DS": 875000,
       "Economics": 875000,
-      "Data Science": 1000000
+      "Data Science": 875000
     },
     "cutoffs": [
       {
@@ -2207,16 +2264,16 @@ export const universities: University[] = [
     "avgPackage": 1000000,
     "placementRate": 88,
     "feeIntelligence": {
-      "category": "Deemed Private",
-      "convenerQuotaFee": 70000,
-      "mgmtQuotaFee": 1200000,
-      "mgmtMultiple": 17.1,
-      "isMgmtAbove2x": true,
+      "category": "Private University",
+      "convenerQuotaFee": 0,
+      "mgmtQuotaFee": 875000,
+      "mgmtMultiple": 0,
+      "isMgmtAbove2x": false,
       "trends": {
         "2023": 63000,
         "2024": 66500,
-        "2025": 70000,
-        "2026": 73500
+        "2025": 875000,
+        "2026": 875000
       },
       "hiddenDonationNotes": "Category-A seats are strictly merit-based via AP EAPCET counseling (35% quota at ₹70k/yr). Category-B seats (65% quota) via institutional merit.",
       "sources": [
@@ -2224,6 +2281,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": false,
+      "mgmtFeeBasis": "Direct / Entrance Tier",
+      "sourceUrl": "https://krea.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -2231,9 +2298,9 @@ export const universities: University[] = [
     "name": "Centurion University (CUTM)",
     "shortName": "CUTM AP",
     "code": "CUTMAP",
-    "category": "Deemed / Private",
-    "convenerFee": 60000,
-    "mgmtFee": 210000,
+    "category": "Private University",
+    "convenerFee": 0,
+    "mgmtFee": 135000,
     "topRecruiters": [
       {
         "company": "Infosys",
@@ -2286,44 +2353,44 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹1,35,000 / yr",
+        "mgmtFees": "₹1,35,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹1,35,000 / yr",
+        "mgmtFees": "₹1,35,000 / yr"
       },
       {
         "name": "B.Tech Aerospace",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹1,35,000 / yr",
+        "mgmtFees": "₹1,35,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹1,35,000 / yr",
+        "mgmtFees": "₹1,35,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹1,35,000 / yr",
+        "mgmtFees": "₹1,35,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹1,35,000 / yr",
+        "mgmtFees": "₹1,35,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹1,35,000 / yr",
+        "mgmtFees": "₹1,35,000 / yr"
       }
     ],
     "placements": [
@@ -2383,13 +2450,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 210000,
-      "AI/ML/DS": 210000,
-      "Aerospace": 180000,
-      "ECE": 150000,
-      "EEE": 120000,
-      "Mechanical": 120000,
-      "Civil": 120000
+      "CSE": 135000,
+      "AI/ML/DS": 135000,
+      "Aerospace": 135000,
+      "ECE": 135000,
+      "EEE": 135000,
+      "Mechanical": 135000,
+      "Civil": 135000
     },
     "cutoffs": [
       {
@@ -2482,16 +2549,16 @@ export const universities: University[] = [
     "avgPackage": 500000,
     "placementRate": 70,
     "feeIntelligence": {
-      "category": "Deemed Private",
-      "convenerQuotaFee": 70000,
-      "mgmtQuotaFee": 210000,
-      "mgmtMultiple": 3,
-      "isMgmtAbove2x": true,
+      "category": "Private University",
+      "convenerQuotaFee": 0,
+      "mgmtQuotaFee": 135000,
+      "mgmtMultiple": 0,
+      "isMgmtAbove2x": false,
       "trends": {
         "2023": 63000,
         "2024": 66500,
-        "2025": 70000,
-        "2026": 73500
+        "2025": 135000,
+        "2026": 135000
       },
       "hiddenDonationNotes": "Category-A seats are strictly merit-based via AP EAPCET counseling (35% quota at ₹70k/yr). Category-B seats (65% quota) via institutional merit.",
       "sources": [
@@ -2499,6 +2566,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": false,
+      "mgmtFeeBasis": "Direct / Entrance Tier",
+      "sourceUrl": "https://cutmap.ac.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -2506,9 +2583,9 @@ export const universities: University[] = [
     "name": "Annamacharya University",
     "shortName": "Annamacharya",
     "code": "AETR",
-    "category": "Deemed / Private",
+    "category": "Private University",
     "convenerFee": 60000,
-    "mgmtFee": 225000,
+    "mgmtFee": 180000,
     "topRecruiters": [
       {
         "company": "Infosys",
@@ -2562,43 +2639,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹1,80,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹1,80,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹1,80,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹1,80,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹1,80,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹1,80,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹1,80,000 / yr"
       }
     ],
     "placements": [
@@ -2658,13 +2735,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 225000,
-      "AI/ML/DS": 225000,
-      "IT": 180000,
-      "ECE": 160000,
-      "EEE": 140000,
-      "Mechanical": 140000,
-      "Civil": 140000
+      "CSE": 60000,
+      "AI/ML/DS": 60000,
+      "IT": 60000,
+      "ECE": 60000,
+      "EEE": 60000,
+      "Mechanical": 60000,
+      "Civil": 60000
     },
     "cutoffs": [
       {
@@ -2757,16 +2834,16 @@ export const universities: University[] = [
     "avgPackage": 400000,
     "placementRate": 60,
     "feeIntelligence": {
-      "category": "Deemed Private",
-      "convenerQuotaFee": 70000,
-      "mgmtQuotaFee": 225000,
-      "mgmtMultiple": 3.2,
+      "category": "Private University",
+      "convenerQuotaFee": 60000,
+      "mgmtQuotaFee": 180000,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 63000,
         "2024": 66500,
-        "2025": 70000,
-        "2026": 73500
+        "2025": 60000,
+        "2026": 60000
       },
       "hiddenDonationNotes": "Category-A seats are strictly merit-based via AP EAPCET counseling (35% quota at ₹70k/yr). Category-B seats (65% quota) via institutional merit.",
       "sources": [
@@ -2774,6 +2851,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "APHERMC 3x Ceiling",
+      "sourceUrl": "https://annamacharyauniversity.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -2781,9 +2868,9 @@ export const universities: University[] = [
     "name": "Sri Sathya Sai Institute (SSSIHL)",
     "shortName": "SSSIHL",
     "code": "SSSIHL",
-    "category": "Deemed / Free Trust",
-    "convenerFee": 70000,
-    "mgmtFee": 175000,
+    "category": "Deemed to be University",
+    "convenerFee": 0,
+    "mgmtFee": 0,
     "topRecruiters": [
       {
         "company": "TCS",
@@ -2830,26 +2917,26 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹1,75,000 / yr"
+        "fees": "₹0 (Free Education)",
+        "mgmtFees": "₹0 (No Fee)"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹1,75,000 / yr"
+        "fees": "₹0 (Free Education)",
+        "mgmtFees": "₹0 (No Fee)"
       },
       {
         "name": "B.Tech Sciences",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹1,75,000 / yr"
+        "fees": "₹0 (Free Education)",
+        "mgmtFees": "₹0 (No Fee)"
       },
       {
         "name": "B.Tech Management",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "₹1,75,000 / yr"
+        "fees": "₹0 (Free Education)",
+        "mgmtFees": "₹0 (No Fee)"
       }
     ],
     "placements": [
@@ -3005,16 +3092,16 @@ export const universities: University[] = [
     "avgPackage": 700000,
     "placementRate": 75,
     "feeIntelligence": {
-      "category": "Deemed Private",
-      "convenerQuotaFee": 70000,
-      "mgmtQuotaFee": 175000,
-      "mgmtMultiple": 2.5,
-      "isMgmtAbove2x": true,
+      "category": "Deemed to be University",
+      "convenerQuotaFee": 0,
+      "mgmtQuotaFee": 0,
+      "mgmtMultiple": 0,
+      "isMgmtAbove2x": false,
       "trends": {
-        "2023": 63000,
-        "2024": 66500,
-        "2025": 70000,
-        "2026": 73500
+        "2023": 0,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
       },
       "hiddenDonationNotes": "Category-A seats are strictly merit-based via AP EAPCET counseling (35% quota at ₹70k/yr). Category-B seats (65% quota) via institutional merit.",
       "sources": [
@@ -3022,6 +3109,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": false,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.sssihl.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -3029,9 +3126,9 @@ export const universities: University[] = [
     "name": "V.R. Siddhartha Engineering College",
     "shortName": "VRSEC",
     "code": "VRSE",
-    "category": "Autonomous / APHERMC",
-    "convenerFee": 77000,
-    "mgmtFee": 231000,
+    "category": "Deemed to be University",
+    "convenerFee": 0,
+    "mgmtFee": 250000,
     "topRecruiters": [
       {
         "company": "Amazon",
@@ -3084,44 +3181,44 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹77,000 / yr",
-        "mgmtFees": "₹2,31,000 / yr"
+        "fees": "₹2,50,000 / yr",
+        "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹77,000 / yr",
-        "mgmtFees": "₹2,31,000 / yr"
+        "fees": "₹2,50,000 / yr",
+        "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹77,000 / yr",
-        "mgmtFees": "₹2,31,000 / yr"
+        "fees": "₹2,50,000 / yr",
+        "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹77,000 / yr",
-        "mgmtFees": "₹2,31,000 / yr"
+        "fees": "₹2,50,000 / yr",
+        "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹77,000 / yr",
-        "mgmtFees": "₹2,31,000 / yr"
+        "fees": "₹2,50,000 / yr",
+        "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹77,000 / yr",
-        "mgmtFees": "₹2,31,000 / yr"
+        "fees": "₹2,50,000 / yr",
+        "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹77,000 / yr",
-        "mgmtFees": "₹2,31,000 / yr"
+        "fees": "₹2,50,000 / yr",
+        "mgmtFees": "₹2,50,000 / yr"
       }
     ],
     "placements": [
@@ -3181,13 +3278,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 77000,
-      "AI/ML/DS": 77000,
-      "IT": 77000,
-      "ECE": 77000,
-      "EEE": 77000,
-      "Mechanical": 77000,
-      "Civil": 77000
+      "CSE": 250000,
+      "AI/ML/DS": 250000,
+      "IT": 165000,
+      "ECE": 165000,
+      "EEE": 100000,
+      "Mechanical": 100000,
+      "Civil": 100000
     },
     "cutoffs": [
       {
@@ -3434,16 +3531,16 @@ export const universities: University[] = [
     "avgPackage": 550000,
     "placementRate": 70,
     "feeIntelligence": {
-      "category": "Autonomous / APHERMC",
-      "convenerQuotaFee": 77000,
-      "mgmtQuotaFee": 231000,
-      "mgmtMultiple": 3,
-      "isMgmtAbove2x": true,
+      "category": "Deemed to be University",
+      "convenerQuotaFee": 0,
+      "mgmtQuotaFee": 250000,
+      "mgmtMultiple": 0,
+      "isMgmtAbove2x": false,
       "trends": {
         "2023": 72380,
         "2024": 77000,
-        "2025": 77000,
-        "2026": 77000
+        "2025": 250000,
+        "2026": 250000
       },
       "hiddenDonationNotes": "Zero capitation fee permitted under APHERMC statutory rules. JVD 100% fee reimbursement applies under Govt criteria.",
       "sources": [
@@ -3452,11 +3549,14 @@ export const universities: University[] = [
       ]
     },
     "feeAttribution": {
-      "authority": "APHERMC",
-      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "authority": "SAHE Deemed University Fee Schedule",
+      "orderNumber": "UGC Deemed University Status 2024-26",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": false,
+      "mgmtFeeBasis": "Direct / Entrance Tier",
+      "sourceUrl": "https://www.vrsiddhartha.ac.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -3464,9 +3564,9 @@ export const universities: University[] = [
     "name": "Gayatri Vidya Parishad (GVPCE)",
     "shortName": "GVPCE",
     "code": "GVPE",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 105000,
-    "mgmtFee": 237000,
+    "mgmtFee": 207000,
     "topRecruiters": [
       {
         "company": "Amazon",
@@ -3520,43 +3620,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,37,000 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,37,000 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,37,000 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,37,000 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,37,000 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,37,000 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,37,000 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       }
     ],
     "placements": [
@@ -3616,13 +3716,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 79000,
-      "AI/ML/DS": 79000,
-      "IT": 79000,
-      "ECE": 79000,
-      "EEE": 79000,
-      "Mechanical": 79000,
-      "Civil": 79000
+      "CSE": 105000,
+      "AI/ML/DS": 105000,
+      "IT": 105000,
+      "ECE": 105000,
+      "EEE": 105000,
+      "Mechanical": 105000,
+      "Civil": 105000
     },
     "cutoffs": [
       {
@@ -3869,16 +3969,16 @@ export const universities: University[] = [
     "avgPackage": 550000,
     "placementRate": 70,
     "feeIntelligence": {
-      "category": "Autonomous / APHERMC",
-      "convenerQuotaFee": 79000,
-      "mgmtQuotaFee": 237000,
-      "mgmtMultiple": 3,
-      "isMgmtAbove2x": true,
+      "category": "Autonomous",
+      "convenerQuotaFee": 105000,
+      "mgmtQuotaFee": 207000,
+      "mgmtMultiple": 1.97,
+      "isMgmtAbove2x": false,
       "trends": {
         "2023": 74260,
         "2024": 79000,
-        "2025": 79000,
-        "2026": 79000
+        "2025": 105000,
+        "2026": 105000
       },
       "hiddenDonationNotes": "Zero capitation fee permitted under APHERMC statutory rules. JVD 100% fee reimbursement applies under Govt criteria.",
       "sources": [
@@ -3891,7 +3991,11 @@ export const universities: University[] = [
       "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Published Official",
+      "sourceUrl": "https://www.gvpce.ac.in",
+      "verifiedAt": "2026-12-01",
+      "quotaNotes": "Cat-B Non-NRI published: ₹2.07L CSE/IT/ECE, ₹1.38L Core, ₹1.08L Chem"
     }
   },
   {
@@ -3899,9 +4003,9 @@ export const universities: University[] = [
     "name": "RVR & JC College of Engineering",
     "shortName": "RVR&JC",
     "code": "RVRJ",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 105000,
-    "mgmtFee": 216000,
+    "mgmtFee": 250000,
     "topRecruiters": [
       {
         "company": "TCS Digital",
@@ -3955,43 +4059,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,16,000 / yr"
+        "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,16,000 / yr"
+        "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,16,000 / yr"
+        "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,16,000 / yr"
+        "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,16,000 / yr"
+        "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,16,000 / yr"
+        "mgmtFees": "₹2,50,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,16,000 / yr"
+        "mgmtFees": "₹2,50,000 / yr"
       }
     ],
     "placements": [
@@ -4051,13 +4155,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 72000,
-      "AI/ML/DS": 72000,
-      "IT": 72000,
-      "ECE": 72000,
-      "EEE": 72000,
-      "Mechanical": 72000,
-      "Civil": 72000
+      "CSE": 105000,
+      "AI/ML/DS": 105000,
+      "IT": 105000,
+      "ECE": 105000,
+      "EEE": 105000,
+      "Mechanical": 105000,
+      "Civil": 105000
     },
     "cutoffs": [
       {
@@ -4203,16 +4307,16 @@ export const universities: University[] = [
     "avgPackage": 500000,
     "placementRate": 69,
     "feeIntelligence": {
-      "category": "Autonomous / APHERMC",
-      "convenerQuotaFee": 72000,
-      "mgmtQuotaFee": 216000,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 105000,
+      "mgmtQuotaFee": 250000,
+      "mgmtMultiple": 2.38,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 67680,
         "2024": 72000,
-        "2025": 72000,
-        "2026": 72000
+        "2025": 105000,
+        "2026": 105000
       },
       "hiddenDonationNotes": "Zero capitation fee permitted under APHERMC statutory rules. JVD 100% fee reimbursement applies under Govt criteria.",
       "sources": [
@@ -4225,7 +4329,11 @@ export const universities: University[] = [
       "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Published Official",
+      "sourceUrl": "https://rvrjcce.ac.in",
+      "verifiedAt": "2026-12-01",
+      "quotaNotes": "Cat-B published: ₹1.50L–₹2.50L CSE/AI/IT, ₹75k–₹1.05L Core"
     }
   },
   {
@@ -4233,9 +4341,9 @@ export const universities: University[] = [
     "name": "GMR Institute of Technology",
     "shortName": "GMRIT",
     "code": "GMRV",
-    "category": "Autonomous / APHERMC",
+    "category": "Deemed to be University",
     "convenerFee": 77800,
-    "mgmtFee": 229800,
+    "mgmtFee": 233400,
     "topRecruiters": [
       {
         "company": "TCS Digital",
@@ -4289,43 +4397,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹2,29,800 / yr"
+        "mgmtFees": "₹2,33,400 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹2,29,800 / yr"
+        "mgmtFees": "₹2,33,400 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹2,29,800 / yr"
+        "mgmtFees": "₹2,33,400 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹2,29,800 / yr"
+        "mgmtFees": "₹2,33,400 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹2,29,800 / yr"
+        "mgmtFees": "₹2,33,400 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹2,29,800 / yr"
+        "mgmtFees": "₹2,33,400 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹2,29,800 / yr"
+        "mgmtFees": "₹2,33,400 / yr"
       }
     ],
     "placements": [
@@ -4385,13 +4493,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 76600,
-      "AI/ML/DS": 76600,
-      "IT": 76600,
-      "ECE": 76600,
-      "EEE": 76600,
-      "Mechanical": 76600,
-      "Civil": 76600
+      "CSE": 77800,
+      "AI/ML/DS": 77800,
+      "IT": 77800,
+      "ECE": 77800,
+      "EEE": 77800,
+      "Mechanical": 77800,
+      "Civil": 77800
     },
     "cutoffs": [
       {
@@ -4467,16 +4575,16 @@ export const universities: University[] = [
     "avgPackage": 480000,
     "placementRate": 68,
     "feeIntelligence": {
-      "category": "Autonomous / APHERMC",
-      "convenerQuotaFee": 76600,
-      "mgmtQuotaFee": 229800,
-      "mgmtMultiple": 3,
+      "category": "Deemed to be University",
+      "convenerQuotaFee": 77800,
+      "mgmtQuotaFee": 233400,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 72004,
         "2024": 76600,
-        "2025": 76600,
-        "2026": 76600
+        "2025": 77800,
+        "2026": 77800
       },
       "hiddenDonationNotes": "Zero capitation fee permitted under APHERMC statutory rules. JVD 100% fee reimbursement applies under Govt criteria.",
       "sources": [
@@ -4485,11 +4593,14 @@ export const universities: University[] = [
       ]
     },
     "feeAttribution": {
-      "authority": "APHERMC",
-      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "authority": "APHERMC & GMRIT Fee Schedule",
+      "orderNumber": "G.O.Ms.No.17 / Deemed Transition",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Published Official",
+      "sourceUrl": "https://www.gmrit.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -4497,9 +4608,9 @@ export const universities: University[] = [
     "name": "Lakireddy Bali Reddy College of Engg.",
     "shortName": "LBRCE",
     "code": "LBRC",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 78600,
-    "mgmtFee": 224100,
+    "mgmtFee": 200000,
     "topRecruiters": [
       {
         "company": "Infosys",
@@ -4553,43 +4664,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹78,600 / yr",
-        "mgmtFees": "₹2,24,100 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹78,600 / yr",
-        "mgmtFees": "₹2,24,100 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹78,600 / yr",
-        "mgmtFees": "₹2,24,100 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹78,600 / yr",
-        "mgmtFees": "₹2,24,100 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹78,600 / yr",
-        "mgmtFees": "₹2,24,100 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹78,600 / yr",
-        "mgmtFees": "₹2,24,100 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹78,600 / yr",
-        "mgmtFees": "₹2,24,100 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       }
     ],
     "placements": [
@@ -4649,13 +4760,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 74700,
-      "AI/ML/DS": 74700,
-      "IT": 74700,
-      "ECE": 74700,
-      "EEE": 74700,
-      "Mechanical": 74700,
-      "Civil": 74700
+      "CSE": 78600,
+      "AI/ML/DS": 78600,
+      "IT": 78600,
+      "ECE": 78600,
+      "EEE": 78600,
+      "Mechanical": 78600,
+      "Civil": 78600
     },
     "cutoffs": [
       {
@@ -4698,16 +4809,16 @@ export const universities: University[] = [
     "avgPackage": 420000,
     "placementRate": 63,
     "feeIntelligence": {
-      "category": "Autonomous / APHERMC",
-      "convenerQuotaFee": 74700,
-      "mgmtQuotaFee": 224100,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 78600,
+      "mgmtQuotaFee": 200000,
+      "mgmtMultiple": 2.54,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 70218,
         "2024": 74700,
-        "2025": 74700,
-        "2026": 74700
+        "2025": 78600,
+        "2026": 78600
       },
       "hiddenDonationNotes": "Zero capitation fee permitted under APHERMC statutory rules. JVD 100% fee reimbursement applies under Govt criteria.",
       "sources": [
@@ -4720,7 +4831,11 @@ export const universities: University[] = [
       "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Published Official",
+      "sourceUrl": "https://www.lbrce.ac.in",
+      "verifiedAt": "2026-12-01",
+      "quotaNotes": "Cat-B published: ₹2.00L CSE/AI/IT, ₹1.75L ECE, ₹80k–₹90k Core"
     }
   },
   {
@@ -4728,9 +4843,9 @@ export const universities: University[] = [
     "name": "Bapatla Engineering College",
     "shortName": "BEC",
     "code": "BECB",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 84900,
-    "mgmtFee": 204000,
+    "mgmtFee": 84900,
     "topRecruiters": [
       {
         "company": "TCS",
@@ -4784,43 +4899,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹84,900 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹84,900 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹84,900 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹84,900 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹84,900 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹84,900 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹84,900 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹84,900 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹84,900 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹84,900 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹84,900 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹84,900 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹84,900 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹84,900 / yr"
       }
     ],
     "placements": [
@@ -4880,13 +4995,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 68000,
-      "AI/ML/DS": 68000,
-      "IT": 68000,
-      "ECE": 68000,
-      "EEE": 68000,
-      "Mechanical": 68000,
-      "Civil": 68000
+      "CSE": 84900,
+      "AI/ML/DS": 84900,
+      "IT": 84900,
+      "ECE": 84900,
+      "EEE": 84900,
+      "Mechanical": 84900,
+      "Civil": 84900
     },
     "cutoffs": [
       {
@@ -4979,16 +5094,16 @@ export const universities: University[] = [
     "avgPackage": 430000,
     "placementRate": 64,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 68000,
-      "mgmtQuotaFee": 204000,
-      "mgmtMultiple": 3,
-      "isMgmtAbove2x": true,
+      "category": "Autonomous",
+      "convenerQuotaFee": 84900,
+      "mgmtQuotaFee": 84900,
+      "mgmtMultiple": 1.0,
+      "isMgmtAbove2x": false,
       "trends": {
         "2023": 61200,
         "2024": 64600,
-        "2025": 68000,
-        "2026": 71400
+        "2025": 84900,
+        "2026": 84900
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -4996,6 +5111,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Published Official",
+      "sourceUrl": "https://www.becbapatla.ac.in",
+      "verifiedAt": "2026-12-01",
+      "quotaNotes": "Published standard Cat-A & Cat-B fee ₹84,900/yr"
     }
   },
   {
@@ -5003,9 +5129,9 @@ export const universities: University[] = [
     "name": "Vishnu Institute of Technology",
     "shortName": "VITB",
     "code": "VITB",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 103000,
-    "mgmtFee": 210000,
+    "mgmtFee": 309000,
     "topRecruiters": [
       {
         "company": "TCS Digital",
@@ -5059,43 +5185,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹1,03,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,09,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹1,03,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,09,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹1,03,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,09,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹1,03,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,09,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹1,03,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,09,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹1,03,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,09,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹1,03,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,09,000 / yr"
       }
     ],
     "placements": [
@@ -5155,13 +5281,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 70000,
-      "AI/ML/DS": 70000,
-      "IT": 70000,
-      "ECE": 70000,
-      "EEE": 70000,
-      "Mechanical": 70000,
-      "Civil": 70000
+      "CSE": 103000,
+      "AI/ML/DS": 103000,
+      "IT": 103000,
+      "ECE": 103000,
+      "EEE": 103000,
+      "Mechanical": 103000,
+      "Civil": 103000
     },
     "cutoffs": [
       {
@@ -5254,16 +5380,16 @@ export const universities: University[] = [
     "avgPackage": 430000,
     "placementRate": 63,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 70000,
-      "mgmtQuotaFee": 210000,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 103000,
+      "mgmtQuotaFee": 309000,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 63000,
         "2024": 66500,
-        "2025": 70000,
-        "2026": 73500
+        "2025": 103000,
+        "2026": 103000
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -5271,6 +5397,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "APHERMC 3x Ceiling",
+      "sourceUrl": "https://vishnu.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -5278,9 +5414,9 @@ export const universities: University[] = [
     "name": "Vasireddy Venkatadri Inst. of Tech.",
     "shortName": "VVIT",
     "code": "VVIT",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 65200,
-    "mgmtFee": 195000,
+    "mgmtFee": 195600,
     "topRecruiters": [
       {
         "company": "TCS",
@@ -5334,43 +5470,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹65,200 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "₹1,95,600 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹65,200 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "₹1,95,600 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹65,200 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "₹1,95,600 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹65,200 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "₹1,95,600 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹65,200 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "₹1,95,600 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹65,200 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "₹1,95,600 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹65,200 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "₹1,95,600 / yr"
       }
     ],
     "placements": [
@@ -5430,13 +5566,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 65000,
-      "AI/ML/DS": 65000,
-      "IT": 65000,
-      "ECE": 65000,
-      "EEE": 65000,
-      "Mechanical": 65000,
-      "Civil": 65000
+      "CSE": 65200,
+      "AI/ML/DS": 65200,
+      "IT": 65200,
+      "ECE": 65200,
+      "EEE": 65200,
+      "Mechanical": 65200,
+      "Civil": 65200
     },
     "cutoffs": [
       {
@@ -5529,16 +5665,16 @@ export const universities: University[] = [
     "avgPackage": 410000,
     "placementRate": 61,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 65000,
-      "mgmtQuotaFee": 195000,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 65200,
+      "mgmtQuotaFee": 195600,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 58500,
         "2024": 61750,
-        "2025": 65000,
-        "2026": 68250
+        "2025": 65200,
+        "2026": 65200
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -5546,6 +5682,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Published Official",
+      "sourceUrl": "https://www.vvitguntur.com",
+      "verifiedAt": "2026-12-01",
+      "quotaNotes": "Cat-B Non-NRI published: ₹1,95,600/yr"
     }
   },
   {
@@ -5553,9 +5700,9 @@ export const universities: University[] = [
     "name": "Seshadri Rao Gudlavalleru Engg. College",
     "shortName": "GEC",
     "code": "GDLV",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 74600,
-    "mgmtFee": 219000,
+    "mgmtFee": 200000,
     "topRecruiters": [
       {
         "company": "Infosys",
@@ -5609,43 +5756,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹74,600 / yr",
-        "mgmtFees": "₹2,19,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹74,600 / yr",
-        "mgmtFees": "₹2,19,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹74,600 / yr",
-        "mgmtFees": "₹2,19,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹74,600 / yr",
-        "mgmtFees": "₹2,19,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹74,600 / yr",
-        "mgmtFees": "₹2,19,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹74,600 / yr",
-        "mgmtFees": "₹2,19,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹74,600 / yr",
-        "mgmtFees": "₹2,19,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       }
     ],
     "placements": [
@@ -5705,13 +5852,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 73000,
-      "AI/ML/DS": 73000,
-      "IT": 73000,
-      "ECE": 73000,
-      "EEE": 73000,
-      "Mechanical": 73000,
-      "Civil": 73000
+      "CSE": 74600,
+      "AI/ML/DS": 74600,
+      "IT": 74600,
+      "ECE": 74600,
+      "EEE": 74600,
+      "Mechanical": 74600,
+      "Civil": 74600
     },
     "cutoffs": [
       {
@@ -5804,16 +5951,16 @@ export const universities: University[] = [
     "avgPackage": 450000,
     "placementRate": 65,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 73000,
-      "mgmtQuotaFee": 219000,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 74600,
+      "mgmtQuotaFee": 200000,
+      "mgmtMultiple": 2.68,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 65700,
         "2024": 69350,
-        "2025": 73000,
-        "2026": 76650
+        "2025": 74600,
+        "2026": 74600
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -5821,6 +5968,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Published Official",
+      "sourceUrl": "https://www.gecgudlavalleru.ac.in",
+      "verifiedAt": "2026-12-01",
+      "quotaNotes": "Cat-B published: ₹2.00L CSE, ₹1.75L AIML, ₹1.50L IT, ₹1.25L ECE, ₹80,005 Core"
     }
   },
   {
@@ -5828,9 +5986,9 @@ export const universities: University[] = [
     "name": "Sagi Ramakrishnam Raju Engg. College",
     "shortName": "SRKR",
     "code": "SRKR",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 105000,
-    "mgmtFee": 225000,
+    "mgmtFee": 315000,
     "topRecruiters": [
       {
         "company": "TCS Digital",
@@ -5884,43 +6042,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       }
     ],
     "placements": [
@@ -5980,13 +6138,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 75000,
-      "AI/ML/DS": 75000,
-      "IT": 75000,
-      "ECE": 75000,
-      "EEE": 75000,
-      "Mechanical": 75000,
-      "Civil": 75000
+      "CSE": 105000,
+      "AI/ML/DS": 105000,
+      "IT": 105000,
+      "ECE": 105000,
+      "EEE": 105000,
+      "Mechanical": 105000,
+      "Civil": 105000
     },
     "cutoffs": [
       {
@@ -6063,16 +6221,16 @@ export const universities: University[] = [
     "avgPackage": 420000,
     "placementRate": 63,
     "feeIntelligence": {
-      "category": "Autonomous / APHERMC",
-      "convenerQuotaFee": 75000,
-      "mgmtQuotaFee": 225000,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 105000,
+      "mgmtQuotaFee": 315000,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 70500,
         "2024": 75000,
-        "2025": 75000,
-        "2026": 75000
+        "2025": 105000,
+        "2026": 105000
       },
       "hiddenDonationNotes": "Zero capitation fee permitted under APHERMC statutory rules. JVD 100% fee reimbursement applies under Govt criteria.",
       "sources": [
@@ -6085,7 +6243,10 @@ export const universities: University[] = [
       "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "APHERMC 3x Ceiling",
+      "sourceUrl": "https://srkrec.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -6093,9 +6254,9 @@ export const universities: University[] = [
     "name": "Aditya Inst. of Tech. and Mgmt.",
     "shortName": "AITAM",
     "code": "AITM",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 79600,
-    "mgmtFee": 204000,
+    "mgmtFee": 200000,
     "topRecruiters": [
       {
         "company": "TCS",
@@ -6149,43 +6310,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹79,600 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹79,600 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹79,600 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹79,600 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹79,600 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹79,600 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹79,600 / yr",
-        "mgmtFees": "₹2,04,000 / yr"
+        "mgmtFees": "₹2,00,000 / yr"
       }
     ],
     "placements": [
@@ -6245,13 +6406,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 68000,
-      "AI/ML/DS": 68000,
-      "IT": 68000,
-      "ECE": 68000,
-      "EEE": 68000,
-      "Mechanical": 68000,
-      "Civil": 68000
+      "CSE": 79600,
+      "AI/ML/DS": 79600,
+      "IT": 79600,
+      "ECE": 79600,
+      "EEE": 79600,
+      "Mechanical": 79600,
+      "Civil": 79600
     },
     "cutoffs": [
       {
@@ -6344,16 +6505,16 @@ export const universities: University[] = [
     "avgPackage": 410000,
     "placementRate": 61,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 68000,
-      "mgmtQuotaFee": 204000,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 79600,
+      "mgmtQuotaFee": 200000,
+      "mgmtMultiple": 2.51,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 61200,
         "2024": 64600,
-        "2025": 68000,
-        "2026": 71400
+        "2025": 79600,
+        "2026": 79600
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -6361,6 +6522,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Published Official",
+      "sourceUrl": "https://www.adityatekkali.edu.in",
+      "verifiedAt": "2026-12-01",
+      "quotaNotes": "Cat-B published: ₹2.00L CSE/AIML, ₹1.75L DS/ECE, ₹94,600 Core"
     }
   },
   {
@@ -6368,9 +6540,9 @@ export const universities: University[] = [
     "name": "Shri Vishnu Engg. College for Women",
     "shortName": "SVECW",
     "code": "BVMW",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 105000,
-    "mgmtFee": 210000,
+    "mgmtFee": 315000,
     "topRecruiters": [
       {
         "company": "Infosys",
@@ -6424,43 +6596,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       }
     ],
     "placements": [
@@ -6520,13 +6692,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 70000,
-      "AI/ML/DS": 70000,
-      "IT": 70000,
-      "ECE": 70000,
-      "EEE": 70000,
-      "Mechanical": 70000,
-      "Civil": 70000
+      "CSE": 105000,
+      "AI/ML/DS": 105000,
+      "IT": 105000,
+      "ECE": 105000,
+      "EEE": 105000,
+      "Mechanical": 105000,
+      "Civil": 105000
     },
     "cutoffs": [
       {
@@ -6619,16 +6791,16 @@ export const universities: University[] = [
     "avgPackage": 400000,
     "placementRate": 60,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 70000,
-      "mgmtQuotaFee": 210000,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 105000,
+      "mgmtQuotaFee": 315000,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 63000,
         "2024": 66500,
-        "2025": 70000,
-        "2026": 73500
+        "2025": 105000,
+        "2026": 105000
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -6636,6 +6808,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "APHERMC 3x Ceiling",
+      "sourceUrl": "https://www.svecw.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -6643,9 +6825,9 @@ export const universities: University[] = [
     "name": "Narasaraopeta Engineering College",
     "shortName": "NEC",
     "code": "NRTE",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 73800,
-    "mgmtFee": 186000,
+    "mgmtFee": 221400,
     "topRecruiters": [
       {
         "company": "TCS",
@@ -6699,43 +6881,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹73,800 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,21,400 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹73,800 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,21,400 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹73,800 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,21,400 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹73,800 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,21,400 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹73,800 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,21,400 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹73,800 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,21,400 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹73,800 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,21,400 / yr"
       }
     ],
     "placements": [
@@ -6795,13 +6977,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 62000,
-      "AI/ML/DS": 62000,
-      "IT": 62000,
-      "ECE": 62000,
-      "EEE": 62000,
-      "Mechanical": 62000,
-      "Civil": 62000
+      "CSE": 73800,
+      "AI/ML/DS": 73800,
+      "IT": 73800,
+      "ECE": 73800,
+      "EEE": 73800,
+      "Mechanical": 73800,
+      "Civil": 73800
     },
     "cutoffs": [
       {
@@ -6894,16 +7076,16 @@ export const universities: University[] = [
     "avgPackage": 380000,
     "placementRate": 58,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 62000,
-      "mgmtQuotaFee": 186000,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 73800,
+      "mgmtQuotaFee": 221400,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 55800,
         "2024": 58900,
-        "2025": 62000,
-        "2026": 65100
+        "2025": 73800,
+        "2026": 73800
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -6911,6 +7093,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "APHERMC 3x Ceiling",
+      "sourceUrl": "https://www.nrtec.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -6918,9 +7110,9 @@ export const universities: University[] = [
     "name": "Pragati Engineering College",
     "shortName": "PEC",
     "code": "PRAG",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 77800,
-    "mgmtFee": 195000,
+    "mgmtFee": 233400,
     "topRecruiters": [
       {
         "company": "Infosys",
@@ -6974,43 +7166,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "Up to ₹2,33,400 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "Up to ₹2,33,400 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "Up to ₹2,33,400 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "Up to ₹2,33,400 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "Up to ₹2,33,400 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "Up to ₹2,33,400 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹77,800 / yr",
-        "mgmtFees": "₹1,95,000 / yr"
+        "mgmtFees": "Up to ₹2,33,400 / yr"
       }
     ],
     "placements": [
@@ -7070,13 +7262,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 65000,
-      "AI/ML/DS": 65000,
-      "IT": 65000,
-      "ECE": 65000,
-      "EEE": 65000,
-      "Mechanical": 65000,
-      "Civil": 65000
+      "CSE": 77800,
+      "AI/ML/DS": 77800,
+      "IT": 77800,
+      "ECE": 77800,
+      "EEE": 77800,
+      "Mechanical": 77800,
+      "Civil": 77800
     },
     "cutoffs": [
       {
@@ -7169,16 +7361,16 @@ export const universities: University[] = [
     "avgPackage": 360000,
     "placementRate": 55,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 65000,
-      "mgmtQuotaFee": 195000,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 77800,
+      "mgmtQuotaFee": 233400,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 58500,
         "2024": 61750,
-        "2025": 65000,
-        "2026": 68250
+        "2025": 77800,
+        "2026": 77800
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -7186,6 +7378,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "APHERMC 3x Ceiling",
+      "sourceUrl": "https://pragati.ac.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -7193,9 +7395,9 @@ export const universities: University[] = [
     "name": "Andhra Loyola Inst. of Engg. & Tech.",
     "shortName": "ALIET",
     "code": "ALIE",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 50700,
-    "mgmtFee": 180000,
+    "mgmtFee": 152100,
     "topRecruiters": [
       {
         "company": "TCS",
@@ -7249,43 +7451,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹50,700 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "Up to ₹1,52,100 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹50,700 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "Up to ₹1,52,100 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹50,700 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "Up to ₹1,52,100 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹50,700 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "Up to ₹1,52,100 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹50,700 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "Up to ₹1,52,100 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹50,700 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "Up to ₹1,52,100 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹50,700 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "Up to ₹1,52,100 / yr"
       }
     ],
     "placements": [
@@ -7345,13 +7547,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 60000,
-      "AI/ML/DS": 60000,
-      "IT": 60000,
-      "ECE": 60000,
-      "EEE": 60000,
-      "Mechanical": 60000,
-      "Civil": 60000
+      "CSE": 50700,
+      "AI/ML/DS": 50700,
+      "IT": 50700,
+      "ECE": 50700,
+      "EEE": 50700,
+      "Mechanical": 50700,
+      "Civil": 50700
     },
     "cutoffs": [
       {
@@ -7444,16 +7646,16 @@ export const universities: University[] = [
     "avgPackage": 450000,
     "placementRate": 64,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 60000,
-      "mgmtQuotaFee": 180000,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 50700,
+      "mgmtQuotaFee": 152100,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 54000,
         "2024": 57000,
-        "2025": 60000,
-        "2026": 63000
+        "2025": 50700,
+        "2026": 50700
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -7461,6 +7663,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "APHERMC 3x Ceiling",
+      "sourceUrl": "https://www.aliet.ac.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -7468,9 +7680,9 @@ export const universities: University[] = [
     "name": "MVGR College of Engineering",
     "shortName": "MVGRCE",
     "code": "MVGR",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 76900,
-    "mgmtFee": 230700,
+    "mgmtFee": 207000,
     "topRecruiters": [
       {
         "company": "TCS",
@@ -7524,43 +7736,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹76,900 / yr",
-        "mgmtFees": "₹2,30,700 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹76,900 / yr",
-        "mgmtFees": "₹2,30,700 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹76,900 / yr",
-        "mgmtFees": "₹2,30,700 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹76,900 / yr",
-        "mgmtFees": "₹2,30,700 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹76,900 / yr",
-        "mgmtFees": "₹2,30,700 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹76,900 / yr",
-        "mgmtFees": "₹2,30,700 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹76,900 / yr",
-        "mgmtFees": "₹2,30,700 / yr"
+        "mgmtFees": "₹2,07,000 / yr"
       }
     ],
     "placements": [
@@ -7669,10 +7881,10 @@ export const universities: University[] = [
     "avgPackage": 380000,
     "placementRate": 58,
     "feeIntelligence": {
-      "category": "Autonomous / APHERMC",
+      "category": "Autonomous",
       "convenerQuotaFee": 76900,
-      "mgmtQuotaFee": 230700,
-      "mgmtMultiple": 3,
+      "mgmtQuotaFee": 207000,
+      "mgmtMultiple": 2.69,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 72286,
@@ -7691,7 +7903,11 @@ export const universities: University[] = [
       "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Published Official",
+      "sourceUrl": "https://www.mvgrce.com",
+      "verifiedAt": "2026-12-01",
+      "quotaNotes": "Cat-B published: ₹2.07L AIML, ₹1.98L CSE, ₹1.80L DS, ₹1.53L ECE, ₹89k–₹96k Core"
     }
   },
   {
@@ -7699,7 +7915,7 @@ export const universities: University[] = [
     "name": "Lendi Inst. of Engg. and Technology",
     "shortName": "LIET",
     "code": "LEND",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 62300,
     "mgmtFee": 186900,
     "topRecruiters": [
@@ -7755,43 +7971,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹62,300 / yr",
-        "mgmtFees": "₹1,86,900 / yr"
+        "mgmtFees": "Up to ₹1,86,900 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹62,300 / yr",
-        "mgmtFees": "₹1,86,900 / yr"
+        "mgmtFees": "Up to ₹1,86,900 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹62,300 / yr",
-        "mgmtFees": "₹1,86,900 / yr"
+        "mgmtFees": "Up to ₹1,86,900 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹62,300 / yr",
-        "mgmtFees": "₹1,86,900 / yr"
+        "mgmtFees": "Up to ₹1,86,900 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹62,300 / yr",
-        "mgmtFees": "₹1,86,900 / yr"
+        "mgmtFees": "Up to ₹1,86,900 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹62,300 / yr",
-        "mgmtFees": "₹1,86,900 / yr"
+        "mgmtFees": "Up to ₹1,86,900 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹62,300 / yr",
-        "mgmtFees": "₹1,86,900 / yr"
+        "mgmtFees": "Up to ₹1,86,900 / yr"
       }
     ],
     "placements": [
@@ -7950,16 +8166,16 @@ export const universities: University[] = [
     "avgPackage": 370000,
     "placementRate": 56,
     "feeIntelligence": {
-      "category": "Moderate",
+      "category": "Autonomous",
       "convenerQuotaFee": 62300,
       "mgmtQuotaFee": 186900,
-      "mgmtMultiple": 3,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 56070,
         "2024": 59185,
         "2025": 62300,
-        "2026": 65415
+        "2026": 62300
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -7967,6 +8183,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "APHERMC 3x Ceiling",
+      "sourceUrl": "https://lendi.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -7974,9 +8200,9 @@ export const universities: University[] = [
     "name": "QIS College of Engg. and Tech.",
     "shortName": "QISCET",
     "code": "QISC",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 87600,
-    "mgmtFee": 186000,
+    "mgmtFee": 262800,
     "topRecruiters": [
       {
         "company": "TCS",
@@ -8030,43 +8256,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹87,600 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,62,800 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹87,600 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,62,800 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹87,600 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,62,800 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹87,600 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,62,800 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹87,600 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,62,800 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹87,600 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,62,800 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹87,600 / yr",
-        "mgmtFees": "₹1,86,000 / yr"
+        "mgmtFees": "Up to ₹2,62,800 / yr"
       }
     ],
     "placements": [
@@ -8126,13 +8352,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 62000,
-      "AI/ML/DS": 62000,
-      "IT": 62000,
-      "ECE": 62000,
-      "EEE": 62000,
-      "Mechanical": 62000,
-      "Civil": 62000
+      "CSE": 87600,
+      "AI/ML/DS": 87600,
+      "IT": 87600,
+      "ECE": 87600,
+      "EEE": 87600,
+      "Mechanical": 87600,
+      "Civil": 87600
     },
     "cutoffs": [
       {
@@ -8225,16 +8451,16 @@ export const universities: University[] = [
     "avgPackage": 380000,
     "placementRate": 57,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 62000,
-      "mgmtQuotaFee": 186000,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 87600,
+      "mgmtQuotaFee": 262800,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 55800,
         "2024": 58900,
-        "2025": 62000,
-        "2026": 65100
+        "2025": 87600,
+        "2026": 87600
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -8242,6 +8468,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "APHERMC 3x Ceiling",
+      "sourceUrl": "https://www.qiscet.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -8249,9 +8485,9 @@ export const universities: University[] = [
     "name": "Kakinada Inst. of Engg. and Tech.",
     "shortName": "KIET",
     "code": "KIET",
-    "category": "Affiliated / APHERMC",
+    "category": "Affiliated with JNTU",
     "convenerFee": 52400,
-    "mgmtFee": 180000,
+    "mgmtFee": 129000,
     "topRecruiters": [
       {
         "company": "Infosys",
@@ -8305,43 +8541,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹52,400 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹1,29,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹52,400 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹1,29,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹52,400 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹1,29,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹52,400 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹1,29,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹52,400 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹1,29,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹52,400 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹1,29,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹52,400 / yr",
-        "mgmtFees": "₹1,80,000 / yr"
+        "mgmtFees": "₹1,29,000 / yr"
       }
     ],
     "placements": [
@@ -8401,13 +8637,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 60000,
-      "AI/ML/DS": 60000,
-      "IT": 60000,
-      "ECE": 60000,
-      "EEE": 60000,
-      "Mechanical": 60000,
-      "Civil": 60000
+      "CSE": 52400,
+      "AI/ML/DS": 52400,
+      "IT": 52400,
+      "ECE": 52400,
+      "EEE": 52400,
+      "Mechanical": 52400,
+      "Civil": 52400
     },
     "cutoffs": [
       {
@@ -8500,16 +8736,16 @@ export const universities: University[] = [
     "avgPackage": 420000,
     "placementRate": 62,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 60000,
-      "mgmtQuotaFee": 180000,
-      "mgmtMultiple": 3,
+      "category": "Affiliated with JNTU",
+      "convenerQuotaFee": 52400,
+      "mgmtQuotaFee": 129000,
+      "mgmtMultiple": 2.46,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 54000,
         "2024": 57000,
-        "2025": 60000,
-        "2026": 63000
+        "2025": 52400,
+        "2026": 52400
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -8517,6 +8753,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Published Official",
+      "sourceUrl": "https://www.kietgroup.com",
+      "verifiedAt": "2026-12-01",
+      "quotaNotes": "Cat-A ₹43k–₹52.4k; Cat-B from ₹1,29,000/yr"
     }
   },
   {
@@ -8524,7 +8771,7 @@ export const universities: University[] = [
     "name": "Prasad V Potluri Siddhartha Inst. of Tech.",
     "shortName": "PVPSIT",
     "code": "PVPS",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 105000,
     "mgmtFee": 315000,
     "topRecruiters": [
@@ -8580,43 +8827,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹3,15,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹3,15,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹3,15,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹3,15,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹3,15,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹3,15,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹1,05,000 / yr",
-        "mgmtFees": "₹3,15,000 / yr"
+        "mgmtFees": "Up to ₹3,15,000 / yr"
       }
     ],
     "placements": [
@@ -8775,16 +9022,16 @@ export const universities: University[] = [
     "avgPackage": 600000,
     "placementRate": 75,
     "feeIntelligence": {
-      "category": "Premium",
+      "category": "Autonomous",
       "convenerQuotaFee": 105000,
       "mgmtQuotaFee": 315000,
-      "mgmtMultiple": 3,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 94500,
         "2024": 99750,
         "2025": 105000,
-        "2026": 110250
+        "2026": 105000
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -8792,6 +9039,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "APHERMC 3x Ceiling",
+      "sourceUrl": "https://www.pvpsiddhartha.ac.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -8799,9 +9056,9 @@ export const universities: University[] = [
     "name": "Raghu Engineering College",
     "shortName": "REC",
     "code": "RAGH",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 80800,
-    "mgmtFee": 255000,
+    "mgmtFee": 242400,
     "topRecruiters": [
       {
         "company": "TCS Digital",
@@ -8855,43 +9112,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹80,800 / yr",
-        "mgmtFees": "₹2,55,000 / yr"
+        "mgmtFees": "₹2,42,400 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹80,800 / yr",
-        "mgmtFees": "₹2,55,000 / yr"
+        "mgmtFees": "₹2,42,400 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹80,800 / yr",
-        "mgmtFees": "₹2,55,000 / yr"
+        "mgmtFees": "₹2,42,400 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹80,800 / yr",
-        "mgmtFees": "₹2,55,000 / yr"
+        "mgmtFees": "₹2,42,400 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹80,800 / yr",
-        "mgmtFees": "₹2,55,000 / yr"
+        "mgmtFees": "₹2,42,400 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹80,800 / yr",
-        "mgmtFees": "₹2,55,000 / yr"
+        "mgmtFees": "₹2,42,400 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹80,800 / yr",
-        "mgmtFees": "₹2,55,000 / yr"
+        "mgmtFees": "₹2,42,400 / yr"
       }
     ],
     "placements": [
@@ -8951,13 +9208,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 85000,
-      "AI/ML/DS": 85000,
-      "IT": 85000,
-      "ECE": 85000,
-      "EEE": 85000,
-      "Mechanical": 85000,
-      "Civil": 85000
+      "CSE": 80800,
+      "AI/ML/DS": 80800,
+      "IT": 80800,
+      "ECE": 80800,
+      "EEE": 80800,
+      "Mechanical": 80800,
+      "Civil": 80800
     },
     "cutoffs": [
       {
@@ -9050,16 +9307,16 @@ export const universities: University[] = [
     "avgPackage": 550000,
     "placementRate": 70,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 85000,
-      "mgmtQuotaFee": 255000,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 80800,
+      "mgmtQuotaFee": 242400,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 76500,
         "2024": 80750,
-        "2025": 85000,
-        "2026": 89250
+        "2025": 80800,
+        "2026": 80800
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -9067,6 +9324,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Published Official",
+      "sourceUrl": "https://www.raghuenggcollege.com",
+      "verifiedAt": "2026-12-01",
+      "quotaNotes": "Cat-B published: ₹2.424L CSE/AIML, ₹1.80L CS/IoT, ₹1.50L ECE, ₹81k–₹1.00L Core"
     }
   },
   {
@@ -9074,9 +9342,9 @@ export const universities: University[] = [
     "name": "Siddharth Inst. of Engg. & Tech.",
     "shortName": "SIETK",
     "code": "SIET",
-    "category": "Autonomous / APHERMC",
-    "convenerFee": 65400,
-    "mgmtFee": 225000,
+    "category": "Autonomous",
+    "convenerFee": 68000,
+    "mgmtFee": 204000,
     "topRecruiters": [
       {
         "company": "Infosys",
@@ -9129,44 +9397,44 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹65,400 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "fees": "₹68,000 / yr",
+        "mgmtFees": "Up to ₹2,04,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹65,400 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "fees": "₹68,000 / yr",
+        "mgmtFees": "Up to ₹2,04,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹65,400 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "fees": "₹68,000 / yr",
+        "mgmtFees": "Up to ₹2,04,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹65,400 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "fees": "₹68,000 / yr",
+        "mgmtFees": "Up to ₹2,04,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹65,400 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "fees": "₹68,000 / yr",
+        "mgmtFees": "Up to ₹2,04,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹65,400 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "fees": "₹68,000 / yr",
+        "mgmtFees": "Up to ₹2,04,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹65,400 / yr",
-        "mgmtFees": "₹2,25,000 / yr"
+        "fees": "₹68,000 / yr",
+        "mgmtFees": "Up to ₹2,04,000 / yr"
       }
     ],
     "placements": [
@@ -9226,13 +9494,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 75000,
-      "AI/ML/DS": 75000,
-      "IT": 75000,
-      "ECE": 75000,
-      "EEE": 75000,
-      "Mechanical": 75000,
-      "Civil": 75000
+      "CSE": 68000,
+      "AI/ML/DS": 68000,
+      "IT": 68000,
+      "ECE": 68000,
+      "EEE": 68000,
+      "Mechanical": 68000,
+      "Civil": 68000
     },
     "cutoffs": [
       {
@@ -9325,16 +9593,16 @@ export const universities: University[] = [
     "avgPackage": 500000,
     "placementRate": 68,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 75000,
-      "mgmtQuotaFee": 225000,
-      "mgmtMultiple": 3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 68000,
+      "mgmtQuotaFee": 204000,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 67500,
         "2024": 71250,
-        "2025": 75000,
-        "2026": 78750
+        "2025": 68000,
+        "2026": 68000
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -9342,6 +9610,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "APHERMC 3x Ceiling",
+      "sourceUrl": "https://www.siddhartha.ac.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -9349,7 +9627,7 @@ export const universities: University[] = [
     "name": "Sri Vasavi Engineering College",
     "shortName": "SVEC",
     "code": "VASV",
-    "category": "Autonomous / APHERMC",
+    "category": "Autonomous",
     "convenerFee": 77200,
     "mgmtFee": 231600,
     "topRecruiters": [
@@ -9405,43 +9683,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹77,200 / yr",
-        "mgmtFees": "₹2,31,600 / yr"
+        "mgmtFees": "Up to ₹2,31,600 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹77,200 / yr",
-        "mgmtFees": "₹2,31,600 / yr"
+        "mgmtFees": "Up to ₹2,31,600 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹77,200 / yr",
-        "mgmtFees": "₹2,31,600 / yr"
+        "mgmtFees": "Up to ₹2,31,600 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹77,200 / yr",
-        "mgmtFees": "₹2,31,600 / yr"
+        "mgmtFees": "Up to ₹2,31,600 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹77,200 / yr",
-        "mgmtFees": "₹2,31,600 / yr"
+        "mgmtFees": "Up to ₹2,31,600 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹77,200 / yr",
-        "mgmtFees": "₹2,31,600 / yr"
+        "mgmtFees": "Up to ₹2,31,600 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹77,200 / yr",
-        "mgmtFees": "₹2,31,600 / yr"
+        "mgmtFees": "Up to ₹2,31,600 / yr"
       }
     ],
     "placements": [
@@ -9600,16 +9878,16 @@ export const universities: University[] = [
     "avgPackage": 450000,
     "placementRate": 68,
     "feeIntelligence": {
-      "category": "Moderate",
+      "category": "Autonomous",
       "convenerQuotaFee": 77200,
       "mgmtQuotaFee": 231600,
-      "mgmtMultiple": 3,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 69480,
         "2024": 73340,
         "2025": 77200,
-        "2026": 81060
+        "2026": 77200
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -9617,6 +9895,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "APHERMC 3x Ceiling",
+      "sourceUrl": "https://srivasaviengg.ac.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -9624,9 +9912,9 @@ export const universities: University[] = [
     "name": "Sri Venkateswara College of Engg.",
     "shortName": "SVCE",
     "code": "SVCT",
-    "category": "Autonomous / APHERMC",
-    "convenerFee": 71200,
-    "mgmtFee": 250000,
+    "category": "Autonomous",
+    "convenerFee": 74500,
+    "mgmtFee": 223500,
     "topRecruiters": [
       {
         "company": "Wipro",
@@ -9679,44 +9967,44 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹71,200 / yr",
-        "mgmtFees": "₹2,50,000 / yr"
+        "fees": "₹74,500 / yr",
+        "mgmtFees": "Up to ₹2,23,500 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹71,200 / yr",
-        "mgmtFees": "₹2,50,000 / yr"
+        "fees": "₹74,500 / yr",
+        "mgmtFees": "Up to ₹2,23,500 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹71,200 / yr",
-        "mgmtFees": "₹2,50,000 / yr"
+        "fees": "₹74,500 / yr",
+        "mgmtFees": "Up to ₹2,23,500 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹71,200 / yr",
-        "mgmtFees": "₹2,50,000 / yr"
+        "fees": "₹74,500 / yr",
+        "mgmtFees": "Up to ₹2,23,500 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹71,200 / yr",
-        "mgmtFees": "₹2,50,000 / yr"
+        "fees": "₹74,500 / yr",
+        "mgmtFees": "Up to ₹2,23,500 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹71,200 / yr",
-        "mgmtFees": "₹2,50,000 / yr"
+        "fees": "₹74,500 / yr",
+        "mgmtFees": "Up to ₹2,23,500 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹71,200 / yr",
-        "mgmtFees": "₹2,50,000 / yr"
+        "fees": "₹74,500 / yr",
+        "mgmtFees": "Up to ₹2,23,500 / yr"
       }
     ],
     "placements": [
@@ -9776,13 +10064,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 58000,
-      "AI/ML/DS": 58000,
-      "IT": 58000,
-      "ECE": 58000,
-      "EEE": 58000,
-      "Mechanical": 58000,
-      "Civil": 58000
+      "CSE": 74500,
+      "AI/ML/DS": 74500,
+      "IT": 74500,
+      "ECE": 74500,
+      "EEE": 74500,
+      "Mechanical": 74500,
+      "Civil": 74500
     },
     "cutoffs": [
       {
@@ -9875,16 +10163,16 @@ export const universities: University[] = [
     "avgPackage": 550000,
     "placementRate": 78,
     "feeIntelligence": {
-      "category": "Moderate",
-      "convenerQuotaFee": 58000,
-      "mgmtQuotaFee": 250000,
-      "mgmtMultiple": 4.3,
+      "category": "Autonomous",
+      "convenerQuotaFee": 74500,
+      "mgmtQuotaFee": 223500,
+      "mgmtMultiple": 3.0,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 52200,
         "2024": 55100,
-        "2025": 58000,
-        "2026": 60900
+        "2025": 74500,
+        "2026": 74500
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -9892,6 +10180,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "APHERMC 3x Ceiling",
+      "sourceUrl": "https://svce.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -9899,9 +10197,9 @@ export const universities: University[] = [
     "name": "Aditya Engineering College",
     "shortName": "AEC",
     "code": "ADTP",
-    "category": "Autonomous / APHERMC",
-    "convenerFee": 60000,
-    "mgmtFee": 210000,
+    "category": "Private University",
+    "convenerFee": 93700,
+    "mgmtFee": 275000,
     "topRecruiters": [
       {
         "company": "Infosys",
@@ -9954,44 +10252,44 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹93,700 / yr",
+        "mgmtFees": "₹2,75,000 / yr"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹93,700 / yr",
+        "mgmtFees": "₹2,75,000 / yr"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹93,700 / yr",
+        "mgmtFees": "₹2,75,000 / yr"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹93,700 / yr",
+        "mgmtFees": "₹2,75,000 / yr"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹93,700 / yr",
+        "mgmtFees": "₹2,75,000 / yr"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹93,700 / yr",
+        "mgmtFees": "₹2,75,000 / yr"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "₹2,10,000 / yr"
+        "fees": "₹93,700 / yr",
+        "mgmtFees": "₹2,75,000 / yr"
       }
     ],
     "placements": [
@@ -10051,13 +10349,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 70000,
-      "AI/ML/DS": 70000,
-      "IT": 70000,
-      "ECE": 70000,
-      "EEE": 70000,
-      "Mechanical": 70000,
-      "Civil": 70000
+      "CSE": 93700,
+      "AI/ML/DS": 93700,
+      "IT": 93700,
+      "ECE": 93700,
+      "EEE": 93700,
+      "Mechanical": 93700,
+      "Civil": 93700
     },
     "cutoffs": [
       {
@@ -10100,16 +10398,16 @@ export const universities: University[] = [
     "avgPackage": 400000,
     "placementRate": 62,
     "feeIntelligence": {
-      "category": "Autonomous / APHERMC",
-      "convenerQuotaFee": 70000,
-      "mgmtQuotaFee": 210000,
-      "mgmtMultiple": 3,
+      "category": "Private University",
+      "convenerQuotaFee": 93700,
+      "mgmtQuotaFee": 275000,
+      "mgmtMultiple": 2.93,
       "isMgmtAbove2x": true,
       "trends": {
         "2023": 65800,
         "2024": 70000,
-        "2025": 70000,
-        "2026": 70000
+        "2025": 93700,
+        "2026": 93700
       },
       "hiddenDonationNotes": "Zero capitation fee permitted under APHERMC statutory rules. JVD 100% fee reimbursement applies under Govt criteria.",
       "sources": [
@@ -10118,11 +10416,14 @@ export const universities: University[] = [
       ]
     },
     "feeAttribution": {
-      "authority": "APHERMC",
-      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "authority": "APHERMC / Aditya University",
+      "orderNumber": "AP Act No. 2 of 2024 & APHERMC Convenor",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "Direct / Entrance Tier",
+      "sourceUrl": "https://aec.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -10130,7 +10431,7 @@ export const universities: University[] = [
     "name": "Andhra University",
     "shortName": "AU",
     "code": "AUCE",
-    "category": "State Govt University",
+    "category": "Autonomous",
     "convenerFee": 44500,
     "mgmtFee": 0,
     "topRecruiters": [
@@ -10186,43 +10487,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹44,500 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹44,500 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹44,500 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹44,500 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹44,500 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹44,500 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹44,500 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -10282,13 +10583,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 35000,
-      "AI/ML/DS": 35000,
-      "IT": 35000,
-      "ECE": 35000,
-      "EEE": 35000,
-      "Mechanical": 35000,
-      "Civil": 35000
+      "CSE": 44500,
+      "AI/ML/DS": 44500,
+      "IT": 44500,
+      "ECE": 44500,
+      "EEE": 44500,
+      "Mechanical": 44500,
+      "Civil": 44500
     },
     "cutoffs": [
       {
@@ -10537,16 +10838,16 @@ export const universities: University[] = [
     "avgPackage": 600000,
     "placementRate": 68,
     "feeIntelligence": {
-      "category": "State Govt University",
-      "convenerQuotaFee": 35000,
-      "mgmtQuotaFee": 35000,
-      "mgmtMultiple": 1,
+      "category": "Autonomous",
+      "convenerQuotaFee": 44500,
+      "mgmtQuotaFee": 0,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 32900,
         "2024": 35000,
-        "2025": 35000,
-        "2026": 35000
+        "2025": 44500,
+        "2026": 44500
       },
       "hiddenDonationNotes": "Zero capitation fee permitted under APHERMC statutory rules. JVD 100% fee reimbursement applies under Govt criteria.",
       "sources": [
@@ -10559,7 +10860,11 @@ export const universities: University[] = [
       "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.andhrauniversity.edu.in",
+      "verifiedAt": "2026-12-01",
+      "selfFinanceNote": "Self-supported B.Tech streams: ₹1,05,000 – ₹2,05,000/yr"
     }
   },
   {
@@ -10567,7 +10872,7 @@ export const universities: University[] = [
     "name": "Sri Venkateswara University",
     "shortName": "SVU",
     "code": "SVUC",
-    "category": "State Govt University",
+    "category": "Autonomous",
     "convenerFee": 40000,
     "mgmtFee": 0,
     "topRecruiters": [
@@ -10623,43 +10928,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -10719,13 +11024,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 30000,
-      "AI/ML/DS": 30000,
-      "IT": 30000,
-      "ECE": 30000,
-      "EEE": 30000,
-      "Mechanical": 30000,
-      "Civil": 30000
+      "CSE": 40000,
+      "AI/ML/DS": 40000,
+      "IT": 40000,
+      "ECE": 40000,
+      "EEE": 40000,
+      "Mechanical": 40000,
+      "Civil": 40000
     },
     "cutoffs": [
       {
@@ -10940,16 +11245,16 @@ export const universities: University[] = [
     "avgPackage": 500000,
     "placementRate": 64,
     "feeIntelligence": {
-      "category": "State Govt University",
-      "convenerQuotaFee": 30000,
-      "mgmtQuotaFee": 30000,
-      "mgmtMultiple": 1,
+      "category": "Autonomous",
+      "convenerQuotaFee": 40000,
+      "mgmtQuotaFee": 0,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 28200,
         "2024": 30000,
-        "2025": 30000,
-        "2026": 30000
+        "2025": 40000,
+        "2026": 40000
       },
       "hiddenDonationNotes": "Zero capitation fee permitted under APHERMC statutory rules. JVD 100% fee reimbursement applies under Govt criteria.",
       "sources": [
@@ -10962,7 +11267,11 @@ export const universities: University[] = [
       "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://svuniversity.edu.in",
+      "verifiedAt": "2026-12-01",
+      "selfFinanceNote": "Self-supported B.Tech CSE tracks up to ₹1,62,120/yr"
     }
   },
   {
@@ -10970,7 +11279,7 @@ export const universities: University[] = [
     "name": "JNTU Kakinada",
     "shortName": "JNTUK",
     "code": "JNUK",
-    "category": "State Technical Univ",
+    "category": "Affiliated with JNTU",
     "convenerFee": 10000,
     "mgmtFee": 0,
     "topRecruiters": [
@@ -11026,43 +11335,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -11122,13 +11431,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 35000,
-      "AI/ML/DS": 35000,
-      "IT": 35000,
-      "ECE": 35000,
-      "EEE": 35000,
-      "Mechanical": 35000,
-      "Civil": 35000
+      "CSE": 10000,
+      "AI/ML/DS": 10000,
+      "IT": 10000,
+      "ECE": 10000,
+      "EEE": 10000,
+      "Mechanical": 10000,
+      "Civil": 10000
     },
     "cutoffs": [
       {
@@ -11377,16 +11686,16 @@ export const universities: University[] = [
     "avgPackage": 500000,
     "placementRate": 65,
     "feeIntelligence": {
-      "category": "State Technical Univ",
-      "convenerQuotaFee": 35000,
-      "mgmtQuotaFee": 35000,
-      "mgmtMultiple": 1,
+      "category": "Affiliated with JNTU",
+      "convenerQuotaFee": 10000,
+      "mgmtQuotaFee": 0,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 32900,
         "2024": 35000,
-        "2025": 35000,
-        "2026": 35000
+        "2025": 10000,
+        "2026": 10000
       },
       "hiddenDonationNotes": "Zero capitation fee permitted under APHERMC statutory rules. JVD 100% fee reimbursement applies under Govt criteria.",
       "sources": [
@@ -11399,7 +11708,11 @@ export const universities: University[] = [
       "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.jntuk.edu.in",
+      "verifiedAt": "2026-12-01",
+      "selfFinanceNote": "Regular Govt seat ₹10,000/yr; self-finance/IDP streams ₹35,000–₹45,000/yr"
     }
   },
   {
@@ -11407,7 +11720,7 @@ export const universities: University[] = [
     "name": "JNTU Anantapur",
     "shortName": "JNTUA",
     "code": "JNTA",
-    "category": "State Technical Univ",
+    "category": "Affiliated with JNTU",
     "convenerFee": 10000,
     "mgmtFee": 0,
     "topRecruiters": [
@@ -11463,43 +11776,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹10,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -11559,13 +11872,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 35000,
-      "AI/ML/DS": 35000,
-      "IT": 35000,
-      "ECE": 35000,
-      "EEE": 35000,
-      "Mechanical": 35000,
-      "Civil": 35000
+      "CSE": 10000,
+      "AI/ML/DS": 10000,
+      "IT": 10000,
+      "ECE": 10000,
+      "EEE": 10000,
+      "Mechanical": 10000,
+      "Civil": 10000
     },
     "cutoffs": [
       {
@@ -11744,16 +12057,16 @@ export const universities: University[] = [
     "avgPackage": 450000,
     "placementRate": 62,
     "feeIntelligence": {
-      "category": "State Technical Univ",
-      "convenerQuotaFee": 35000,
-      "mgmtQuotaFee": 35000,
-      "mgmtMultiple": 1,
+      "category": "Affiliated with JNTU",
+      "convenerQuotaFee": 10000,
+      "mgmtQuotaFee": 0,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 32900,
         "2024": 35000,
-        "2025": 35000,
-        "2026": 35000
+        "2025": 10000,
+        "2026": 10000
       },
       "hiddenDonationNotes": "Zero capitation fee permitted under APHERMC statutory rules. JVD 100% fee reimbursement applies under Govt criteria.",
       "sources": [
@@ -11766,7 +12079,11 @@ export const universities: University[] = [
       "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
       "blockPeriod": "2023-2026",
       "statutoryMaxConvenorFee": 105000,
-      "eligibleForJvdReimbursement": true
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.jntua.ac.in",
+      "verifiedAt": "2026-12-01",
+      "selfFinanceNote": "Regular Govt seat ₹10,000/yr; self-finance streams ₹35,000–₹45,000/yr"
     }
   },
   {
@@ -11774,7 +12091,7 @@ export const universities: University[] = [
     "name": "Acharya Nagarjuna University",
     "shortName": "ANU",
     "code": "ANUC",
-    "category": "State Govt University",
+    "category": "Autonomous",
     "convenerFee": 40000,
     "mgmtFee": 0,
     "topRecruiters": [
@@ -11830,43 +12147,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹40,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -11926,13 +12243,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 25000,
-      "AI/ML/DS": 25000,
-      "IT": 25000,
-      "ECE": 25000,
-      "EEE": 25000,
-      "Mechanical": 25000,
-      "Civil": 25000
+      "CSE": 40000,
+      "AI/ML/DS": 40000,
+      "IT": 40000,
+      "ECE": 40000,
+      "EEE": 40000,
+      "Mechanical": 40000,
+      "Civil": 40000
     },
     "cutoffs": [
       {
@@ -12025,16 +12342,16 @@ export const universities: University[] = [
     "avgPackage": 450000,
     "placementRate": 60,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 25000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 40000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 22500,
         "2024": 23750,
-        "2025": 25000,
-        "2026": 26250
+        "2025": 40000,
+        "2026": 40000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -12042,6 +12359,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.nagarjunauniversity.ac.in",
+      "verifiedAt": "2026-12-01",
+      "selfFinanceNote": "Self-supported dual-degree AI/DS/CS tracks: ₹1,00,000–₹1,25,000/yr"
     }
   },
   {
@@ -12049,7 +12377,7 @@ export const universities: University[] = [
     "name": "Adikavi Nannaya University",
     "shortName": "AKNU",
     "code": "AKNU",
-    "category": "State Govt University",
+    "category": "Autonomous",
     "convenerFee": 35000,
     "mgmtFee": 0,
     "topRecruiters": [
@@ -12105,43 +12433,43 @@ export const universities: University[] = [
         "name": "B.Tech CSE",
         "duration": "4 Years",
         "fees": "₹35,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
         "fees": "₹35,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
         "fees": "₹35,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
         "fees": "₹35,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
         "fees": "₹35,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
         "fees": "₹35,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
         "fees": "₹35,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -12201,13 +12529,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 20000,
-      "AI/ML/DS": 20000,
-      "IT": 20000,
-      "ECE": 20000,
-      "EEE": 20000,
-      "Mechanical": 20000,
-      "Civil": 20000
+      "CSE": 35000,
+      "AI/ML/DS": 35000,
+      "IT": 35000,
+      "ECE": 35000,
+      "EEE": 35000,
+      "Mechanical": 35000,
+      "Civil": 35000
     },
     "cutoffs": [
       {
@@ -12300,16 +12628,16 @@ export const universities: University[] = [
     "avgPackage": 380000,
     "placementRate": 58,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 20000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 35000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 18000,
         "2024": 19000,
-        "2025": 20000,
-        "2026": 21000
+        "2025": 35000,
+        "2026": 35000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -12317,6 +12645,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.aknu.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -12324,8 +12662,8 @@ export const universities: University[] = [
     "name": "Sri Krishnadevaraya University",
     "shortName": "SKU",
     "code": "SKUC",
-    "category": "State Govt University",
-    "convenerFee": 70000,
+    "category": "Autonomous",
+    "convenerFee": 40500,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -12379,44 +12717,44 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹40,500 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹40,500 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech IT",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹40,500 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹40,500 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech EEE",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹40,500 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹40,500 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹70,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹40,500 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -12476,13 +12814,13 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 22000,
-      "AI/ML/DS": 22000,
-      "IT": 22000,
-      "ECE": 22000,
-      "EEE": 22000,
-      "Mechanical": 22000,
-      "Civil": 22000
+      "CSE": 40500,
+      "AI/ML/DS": 40500,
+      "IT": 40500,
+      "ECE": 40500,
+      "EEE": 40500,
+      "Mechanical": 40500,
+      "Civil": 40500
     },
     "cutoffs": [
       {
@@ -12575,16 +12913,16 @@ export const universities: University[] = [
     "avgPackage": 370000,
     "placementRate": 56,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 22000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 40500,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 19800,
         "2024": 20900,
-        "2025": 22000,
-        "2026": 23100
+        "2025": 40500,
+        "2026": 40500
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -12592,6 +12930,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.skuniversity.ac.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -12599,8 +12947,8 @@ export const universities: University[] = [
     "name": "Yogi Vemana University",
     "shortName": "YVU",
     "code": "YVUC",
-    "category": "State Govt University",
-    "convenerFee": 18000,
+    "category": "Autonomous",
+    "convenerFee": 16000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -12648,26 +12996,26 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹18,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹16,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹18,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹16,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Sciences",
         "duration": "4 Years",
-        "fees": "₹18,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹16,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Humanities",
         "duration": "4 Years",
-        "fees": "₹18,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹16,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -12727,10 +13075,10 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 18000,
-      "AI/ML/DS": 18000,
-      "Sciences": 18000,
-      "Humanities": 12000
+      "CSE": 16000,
+      "AI/ML/DS": 16000,
+      "Sciences": 16000,
+      "Humanities": 16000
     },
     "cutoffs": [
       {
@@ -12823,16 +13171,16 @@ export const universities: University[] = [
     "avgPackage": 350000,
     "placementRate": 52,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 18000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 16000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 16200,
         "2024": 17100,
-        "2025": 18000,
-        "2026": 18900
+        "2025": 16000,
+        "2026": 16000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -12840,6 +13188,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.yvu.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -12847,7 +13205,7 @@ export const universities: University[] = [
     "name": "Vikrama Simhapuri University",
     "shortName": "VSU",
     "code": "VSUN",
-    "category": "State Govt University",
+    "category": "Autonomous",
     "convenerFee": 20000,
     "mgmtFee": 0,
     "topRecruiters": [
@@ -12897,25 +13255,25 @@ export const universities: University[] = [
         "name": "B.Tech Marine Biology",
         "duration": "4 Years",
         "fees": "₹20,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Sciences",
         "duration": "4 Years",
         "fees": "₹20,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MBA",
         "duration": "4 Years",
         "fees": "₹20,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MCA",
         "duration": "4 Years",
         "fees": "₹20,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -12977,8 +13335,8 @@ export const universities: University[] = [
     "branchFees": {
       "Marine Biology": 20000,
       "Sciences": 20000,
-      "MBA": 25000,
-      "MCA": 25000
+      "MBA": 20000,
+      "MCA": 20000
     },
     "cutoffs": [
       {
@@ -13071,16 +13429,16 @@ export const universities: University[] = [
     "avgPackage": 360000,
     "placementRate": 54,
     "feeIntelligence": {
-      "category": "Subsidized",
+      "category": "Autonomous",
       "convenerQuotaFee": 20000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 18000,
         "2024": 19000,
         "2025": 20000,
-        "2026": 21000
+        "2026": 20000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -13088,6 +13446,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.vsu.ac.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -13095,8 +13463,8 @@ export const universities: University[] = [
     "name": "Rayalaseema University",
     "shortName": "RU",
     "code": "RAYU",
-    "category": "State Govt University",
-    "convenerFee": 60000,
+    "category": "Autonomous",
+    "convenerFee": 65000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -13144,26 +13512,26 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹65,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹65,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Sciences",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹65,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Arts",
         "duration": "4 Years",
-        "fees": "₹60,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹65,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -13223,10 +13591,10 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 18000,
-      "ECE": 18000,
-      "Sciences": 15000,
-      "Arts": 10000
+      "CSE": 65000,
+      "ECE": 65000,
+      "Sciences": 65000,
+      "Arts": 65000
     },
     "cutoffs": [
       {
@@ -13319,16 +13687,16 @@ export const universities: University[] = [
     "avgPackage": 340000,
     "placementRate": 50,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 18000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 65000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 16200,
         "2024": 17100,
-        "2025": 18000,
-        "2026": 18900
+        "2025": 65000,
+        "2026": 65000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -13336,6 +13704,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.rayalaseemauniversity.ac.in",
+      "verifiedAt": "2026-12-01",
+      "selfFinanceNote": "Self-financed university B.Tech engineering streams (~₹2.62L 4-yr total)"
     }
   },
   {
@@ -13343,8 +13722,8 @@ export const universities: University[] = [
     "name": "Sri Padmavati Mahila Visvavidyalayam",
     "shortName": "SPMVV",
     "code": "SPMV",
-    "category": "State Women's Univ",
-    "convenerFee": 45000,
+    "category": "Autonomous",
+    "convenerFee": 49500,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -13394,32 +13773,32 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹45,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹49,500 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹45,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹49,500 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹45,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹49,500 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Pharmacy",
         "duration": "4 Years",
-        "fees": "₹45,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹49,500 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Nursing",
         "duration": "4 Years",
-        "fees": "₹45,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹49,500 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -13479,11 +13858,11 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 30000,
-      "AI/ML/DS": 30000,
-      "ECE": 30000,
-      "Pharmacy": 35000,
-      "Nursing": 25000
+      "CSE": 49500,
+      "AI/ML/DS": 49500,
+      "ECE": 49500,
+      "Pharmacy": 49500,
+      "Nursing": 49500
     },
     "cutoffs": [
       {
@@ -13576,16 +13955,16 @@ export const universities: University[] = [
     "avgPackage": 400000,
     "placementRate": 60,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 30000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 49500,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 27000,
         "2024": 28500,
-        "2025": 30000,
-        "2026": 31500
+        "2025": 49500,
+        "2026": 49500
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -13593,6 +13972,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.spmvv.ac.in",
+      "verifiedAt": "2026-12-01",
+      "selfFinanceNote": "AY 2025-26 revised tuition ₹49,500/yr (+10% from ₹45,000)"
     }
   },
   {
@@ -13600,8 +13990,8 @@ export const universities: University[] = [
     "name": "RGUKT – AP (IIIT Nuzvid)",
     "shortName": "RGUKT",
     "code": "RGUK",
-    "category": "State Govt Residential",
-    "convenerFee": 45000,
+    "category": "Autonomous",
+    "convenerFee": 50000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -13651,32 +14041,32 @@ export const universities: University[] = [
       {
         "name": "B.Tech CSE",
         "duration": "4 Years",
-        "fees": "₹45,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹50,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech AI/ML/DS",
         "duration": "4 Years",
-        "fees": "₹45,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹50,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech ECE",
         "duration": "4 Years",
-        "fees": "₹45,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹50,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Mechanical",
         "duration": "4 Years",
-        "fees": "₹45,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹50,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Civil",
         "duration": "4 Years",
-        "fees": "₹45,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹50,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -13736,11 +14126,11 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "CSE": 45000,
-      "AI/ML/DS": 45000,
-      "ECE": 45000,
-      "Mechanical": 45000,
-      "Civil": 45000
+      "CSE": 50000,
+      "AI/ML/DS": 50000,
+      "ECE": 50000,
+      "Mechanical": 50000,
+      "Civil": 50000
     },
     "cutoffs": [
       {
@@ -13833,16 +14223,16 @@ export const universities: University[] = [
     "avgPackage": 600000,
     "placementRate": 72,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 45000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 50000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 40500,
         "2024": 42750,
-        "2025": 45000,
-        "2026": 47250
+        "2025": 50000,
+        "2026": 50000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -13850,6 +14240,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.rguktn.ac.in",
+      "verifiedAt": "2026-12-01",
+      "selfFinanceNote": "B.Tech ₹50,000/yr; 2-yr PUC ₹45,000/yr"
     }
   },
   {
@@ -13857,8 +14258,8 @@ export const universities: University[] = [
     "name": "Krishna University",
     "shortName": "KRU",
     "code": "KRUN",
-    "category": "State Govt University",
-    "convenerFee": 40500,
+    "category": "Autonomous",
+    "convenerFee": 20000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -13906,26 +14307,26 @@ export const universities: University[] = [
       {
         "name": "B.Tech B.Sc",
         "duration": "4 Years",
-        "fees": "₹40,500 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹20,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech B.Com",
         "duration": "4 Years",
-        "fees": "₹40,500 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹20,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MBA",
         "duration": "4 Years",
-        "fees": "₹40,500 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹20,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Pharmacy",
         "duration": "4 Years",
-        "fees": "₹40,500 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹20,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -13985,10 +14386,10 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "B.Sc": 15000,
-      "B.Com": 15000,
-      "MBA": 25000,
-      "Pharmacy": 35000
+      "B.Sc": 20000,
+      "B.Com": 20000,
+      "MBA": 20000,
+      "Pharmacy": 20000
     },
     "cutoffs": [
       {
@@ -14081,16 +14482,16 @@ export const universities: University[] = [
     "avgPackage": 350000,
     "placementRate": 55,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 15000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 20000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 13500,
         "2024": 14250,
-        "2025": 15000,
-        "2026": 15750
+        "2025": 20000,
+        "2026": 20000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -14098,6 +14499,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://kru.ac.in",
+      "verifiedAt": "2026-12-01",
+      "selfFinanceNote": "Regular ₹20,000/yr; special/self-finance seats up to ₹40,000/yr"
     }
   },
   {
@@ -14105,8 +14517,8 @@ export const universities: University[] = [
     "name": "Dravidian University",
     "shortName": "DU",
     "code": "DRAV",
-    "category": "State Govt University",
-    "convenerFee": 5000,
+    "category": "Autonomous",
+    "convenerFee": 45000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -14154,26 +14566,26 @@ export const universities: University[] = [
       {
         "name": "B.Tech Arts",
         "duration": "4 Years",
-        "fees": "₹5,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹45,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Sciences",
         "duration": "4 Years",
-        "fees": "₹5,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹45,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MBA",
         "duration": "4 Years",
-        "fees": "₹5,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹45,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MCA",
         "duration": "4 Years",
-        "fees": "₹5,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹45,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -14233,10 +14645,10 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "Arts": 5000,
-      "Sciences": 8000,
-      "MBA": 20000,
-      "MCA": 20000
+      "Arts": 45000,
+      "Sciences": 45000,
+      "MBA": 45000,
+      "MCA": 45000
     },
     "cutoffs": [
       {
@@ -14329,16 +14741,16 @@ export const universities: University[] = [
     "avgPackage": 300000,
     "placementRate": 50,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 5000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 45000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 4500,
         "2024": 4750,
-        "2025": 5000,
-        "2026": 5250
+        "2025": 45000,
+        "2026": 45000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -14346,6 +14758,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.dravidianuniversity.ac.in",
+      "verifiedAt": "2026-12-01",
+      "selfFinanceNote": "B.Tech CSE / AI&ML ₹45,000/yr tuition (~₹52k–71k w/ user fees)"
     }
   },
   {
@@ -14353,7 +14776,7 @@ export const universities: University[] = [
     "name": "Dr. NTR University of Health Sciences",
     "shortName": "NTRUHS",
     "code": "NTRU",
-    "category": "Govt Medical Univ",
+    "category": "Autonomous",
     "convenerFee": 15000,
     "mgmtFee": 0,
     "topRecruiters": [
@@ -14403,25 +14826,25 @@ export const universities: University[] = [
         "name": "B.Tech MBBS",
         "duration": "4 Years",
         "fees": "₹15,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MD/MS",
         "duration": "4 Years",
         "fees": "₹15,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech BDS",
         "duration": "4 Years",
         "fees": "₹15,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech B.Sc Nursing",
         "duration": "4 Years",
         "fees": "₹15,000 / yr",
-        "mgmtFees": "N/A"
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -14482,9 +14905,9 @@ export const universities: University[] = [
     ],
     "branchFees": {
       "MBBS": 15000,
-      "MD/MS": 30000,
-      "BDS": 12000,
-      "B.Sc Nursing": 10000
+      "MD/MS": 15000,
+      "BDS": 15000,
+      "B.Sc Nursing": 15000
     },
     "cutoffs": [
       {
@@ -14577,16 +15000,16 @@ export const universities: University[] = [
     "avgPackage": 800000,
     "placementRate": 80,
     "feeIntelligence": {
-      "category": "Subsidized",
+      "category": "Autonomous",
       "convenerQuotaFee": 15000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 13500,
         "2024": 14250,
         "2025": 15000,
-        "2026": 15750
+        "2026": 15000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -14594,6 +15017,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://drntr.uhsap.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -14601,8 +15034,8 @@ export const universities: University[] = [
     "name": "Andhra Medical College",
     "shortName": "AMC",
     "code": "AMCV",
-    "category": "Govt Medical College",
-    "convenerFee": 12000,
+    "category": "Autonomous",
+    "convenerFee": 15000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -14648,20 +15081,20 @@ export const universities: University[] = [
       {
         "name": "B.Tech MBBS",
         "duration": "4 Years",
-        "fees": "₹12,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹15,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MD/MS",
         "duration": "4 Years",
-        "fees": "₹12,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹15,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech DM/M.Ch",
         "duration": "4 Years",
-        "fees": "₹12,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹15,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -14721,9 +15154,9 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "MBBS": 12000,
-      "MD/MS": 25000,
-      "DM/M.Ch": 35000
+      "MBBS": 15000,
+      "MD/MS": 15000,
+      "DM/M.Ch": 15000
     },
     "cutoffs": [
       {
@@ -14816,16 +15249,16 @@ export const universities: University[] = [
     "avgPackage": 700000,
     "placementRate": 74,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 12000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 15000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 10800,
         "2024": 11400,
-        "2025": 12000,
-        "2026": 12600
+        "2025": 15000,
+        "2026": 15000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -14833,6 +15266,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://amc.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -14840,8 +15283,8 @@ export const universities: University[] = [
     "name": "Guntur Medical College",
     "shortName": "GMC",
     "code": "GMCG",
-    "category": "Govt Medical College",
-    "convenerFee": 25000,
+    "category": "Autonomous",
+    "convenerFee": 15000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -14887,20 +15330,20 @@ export const universities: University[] = [
       {
         "name": "B.Tech MBBS",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹15,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MD/MS",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹15,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Super Specialty",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹15,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -14960,9 +15403,9 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "MBBS": 25000,
-      "MD/MS": 35000,
-      "Super Specialty": 45000
+      "MBBS": 15000,
+      "MD/MS": 15000,
+      "Super Specialty": 15000
     },
     "cutoffs": [
       {
@@ -15055,16 +15498,16 @@ export const universities: University[] = [
     "avgPackage": 1000000,
     "placementRate": 95,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 25000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 15000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 22500,
         "2024": 23750,
-        "2025": 25000,
-        "2026": 26250
+        "2025": 15000,
+        "2026": 15000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -15072,6 +15515,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://gunturmedicalcollege.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -15079,8 +15532,8 @@ export const universities: University[] = [
     "name": "Rangaraya Medical College",
     "shortName": "RMC",
     "code": "RMCK",
-    "category": "Govt Medical College",
-    "convenerFee": 25000,
+    "category": "Autonomous",
+    "convenerFee": 15000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -15124,14 +15577,14 @@ export const universities: University[] = [
       {
         "name": "B.Tech MBBS",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹15,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MD/MS",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹15,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -15191,8 +15644,8 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "MBBS": 25000,
-      "MD/MS": 35000
+      "MBBS": 15000,
+      "MD/MS": 15000
     },
     "cutoffs": [
       {
@@ -15285,16 +15738,16 @@ export const universities: University[] = [
     "avgPackage": 900000,
     "placementRate": 92,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 25000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 15000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 22500,
         "2024": 23750,
-        "2025": 25000,
-        "2026": 26250
+        "2025": 15000,
+        "2026": 15000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -15302,6 +15755,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://rmckakinada.com",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -15309,8 +15772,8 @@ export const universities: University[] = [
     "name": "Govt. Siddhartha Medical College",
     "shortName": "GSMC",
     "code": "SMCV",
-    "category": "Govt Medical College",
-    "convenerFee": 30000,
+    "category": "Autonomous",
+    "convenerFee": 15000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -15354,14 +15817,14 @@ export const universities: University[] = [
       {
         "name": "B.Tech MBBS",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹15,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MD/MS",
         "duration": "4 Years",
-        "fees": "₹30,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹15,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -15421,8 +15884,8 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "MBBS": 30000,
-      "MD/MS": 40000
+      "MBBS": 15000,
+      "MD/MS": 15000
     },
     "cutoffs": [
       {
@@ -15515,16 +15978,16 @@ export const universities: University[] = [
     "avgPackage": 1000000,
     "placementRate": 95,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 30000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 15000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 27000,
         "2024": 28500,
-        "2025": 30000,
-        "2026": 31500
+        "2025": 15000,
+        "2026": 15000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -15532,6 +15995,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://siddharthamedicalcollege.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -15539,8 +16012,8 @@ export const universities: University[] = [
     "name": "Acharya N.G. Ranga Agri University",
     "shortName": "ANGRAU",
     "code": "AGRU",
-    "category": "State Agri University",
-    "convenerFee": 28500,
+    "category": "Autonomous",
+    "convenerFee": 22000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -15586,20 +16059,20 @@ export const universities: University[] = [
       {
         "name": "B.Tech B.Sc Agriculture",
         "duration": "4 Years",
-        "fees": "₹28,500 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹22,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech B.Tech Agri Engg",
         "duration": "4 Years",
-        "fees": "₹28,500 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹22,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech M.Sc Agri",
         "duration": "4 Years",
-        "fees": "₹28,500 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹22,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -15659,9 +16132,9 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "B.Sc Agriculture": 28500,
-      "B.Tech Agri Engg": 28500,
-      "M.Sc Agri": 25000
+      "B.Sc Agriculture": 22000,
+      "B.Tech Agri Engg": 22000,
+      "M.Sc Agri": 22000
     },
     "cutoffs": [
       {
@@ -15754,16 +16227,16 @@ export const universities: University[] = [
     "avgPackage": 450000,
     "placementRate": 62,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 28500,
+      "category": "Autonomous",
+      "convenerQuotaFee": 22000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 25650,
         "2024": 27075,
-        "2025": 28500,
-        "2026": 29925
+        "2025": 22000,
+        "2026": 22000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -15771,6 +16244,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://angrau.ac.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -15778,8 +16261,8 @@ export const universities: University[] = [
     "name": "Sri Venkateswara Veterinary Univ.",
     "shortName": "SVVU",
     "code": "SVVU",
-    "category": "State Vet University",
-    "convenerFee": 32000,
+    "category": "Autonomous",
+    "convenerFee": 15000,
     "mgmtFee": 0,
     "topRecruiters": [
       {
@@ -15825,20 +16308,20 @@ export const universities: University[] = [
       {
         "name": "B.Tech B.V.Sc & AH",
         "duration": "4 Years",
-        "fees": "₹32,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹15,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech B.Tech Dairy",
         "duration": "4 Years",
-        "fees": "₹32,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹15,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech B.F.Sc",
         "duration": "4 Years",
-        "fees": "₹32,000 / yr",
-        "mgmtFees": "N/A"
+        "fees": "₹15,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -15898,9 +16381,9 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "B.V.Sc & AH": 32000,
-      "B.Tech Dairy": 32000,
-      "B.F.Sc": 25000
+      "B.V.Sc & AH": 15000,
+      "B.Tech Dairy": 15000,
+      "B.F.Sc": 15000
     },
     "cutoffs": [
       {
@@ -15993,16 +16476,16 @@ export const universities: University[] = [
     "avgPackage": 480000,
     "placementRate": 65,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 32000,
+      "category": "Autonomous",
+      "convenerQuotaFee": 15000,
       "mgmtQuotaFee": 0,
-      "mgmtMultiple": 1,
+      "mgmtMultiple": 0,
       "isMgmtAbove2x": false,
       "trends": {
         "2023": 28800,
         "2024": 30400,
-        "2025": 32000,
-        "2026": 33600
+        "2025": 15000,
+        "2026": 15000
       },
       "hiddenDonationNotes": "100% seats filled via AP EAPCET Convenor Quota under subsidized government fee structure.",
       "sources": [
@@ -16010,6 +16493,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://svvu.edu.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -16017,9 +16510,9 @@ export const universities: University[] = [
     "name": "Damodaram Sanjivayya National Law Univ.",
     "shortName": "DSNLU",
     "code": "DSNL",
-    "category": "National Law Univ",
-    "convenerFee": 150000,
-    "mgmtFee": 300000,
+    "category": "Autonomous",
+    "convenerFee": 200000,
+    "mgmtFee": 0,
     "topRecruiters": [
       {
         "company": "Shardul Amarchand Mangaldas",
@@ -16064,20 +16557,20 @@ export const universities: University[] = [
       {
         "name": "B.Tech B.A. LL.B (Hons)",
         "duration": "4 Years",
-        "fees": "₹1,50,000 / yr",
-        "mgmtFees": "₹3,00,000 / yr"
+        "fees": "₹2,00,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech LL.M",
         "duration": "4 Years",
-        "fees": "₹1,50,000 / yr",
-        "mgmtFees": "₹3,00,000 / yr"
+        "fees": "₹2,00,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech Ph.D",
         "duration": "4 Years",
-        "fees": "₹1,50,000 / yr",
-        "mgmtFees": "₹3,00,000 / yr"
+        "fees": "₹2,00,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -16137,9 +16630,9 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "B.A. LL.B (Hons)": 150000,
-      "LL.M": 80000,
-      "Ph.D": 50000
+      "B.A. LL.B (Hons)": 200000,
+      "LL.M": 200000,
+      "Ph.D": 200000
     },
     "cutoffs": [
       {
@@ -16232,16 +16725,16 @@ export const universities: University[] = [
     "avgPackage": 600000,
     "placementRate": 68,
     "feeIntelligence": {
-      "category": "Premium",
-      "convenerQuotaFee": 150000,
-      "mgmtQuotaFee": 300000,
-      "mgmtMultiple": 2,
-      "isMgmtAbove2x": true,
+      "category": "Autonomous",
+      "convenerQuotaFee": 200000,
+      "mgmtQuotaFee": 0,
+      "mgmtMultiple": 0,
+      "isMgmtAbove2x": false,
       "trends": {
         "2023": 135000,
         "2024": 142500,
-        "2025": 150000,
-        "2026": 157500
+        "2025": 200000,
+        "2026": 200000
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -16249,6 +16742,16 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "APHERMC",
+      "orderNumber": "G.O.Ms.No.17 Higher Education (EC) Dept",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": false,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://dsnlu.ac.in",
+      "verifiedAt": "2026-12-01"
     }
   },
   {
@@ -16256,9 +16759,9 @@ export const universities: University[] = [
     "name": "Andhra Loyola College",
     "shortName": "ALC",
     "code": "ALCV",
-    "category": "Autonomous Degree",
+    "category": "Autonomous",
     "convenerFee": 15000,
-    "mgmtFee": 40000,
+    "mgmtFee": 0,
     "topRecruiters": [
       {
         "company": "TCS",
@@ -16310,37 +16813,37 @@ export const universities: University[] = [
         "name": "B.Tech B.Sc (Comp Sci)",
         "duration": "4 Years",
         "fees": "₹15,000 / yr",
-        "mgmtFees": "₹40,000 / yr"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech B.Com (Gen/Comp)",
         "duration": "4 Years",
         "fees": "₹15,000 / yr",
-        "mgmtFees": "₹40,000 / yr"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech BBA",
         "duration": "4 Years",
         "fees": "₹15,000 / yr",
-        "mgmtFees": "₹40,000 / yr"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech BCA",
         "duration": "4 Years",
         "fees": "₹15,000 / yr",
-        "mgmtFees": "₹40,000 / yr"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MCA",
         "duration": "4 Years",
         "fees": "₹15,000 / yr",
-        "mgmtFees": "₹40,000 / yr"
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MBA",
         "duration": "4 Years",
         "fees": "₹15,000 / yr",
-        "mgmtFees": "₹40,000 / yr"
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -16400,12 +16903,12 @@ export const universities: University[] = [
       }
     ],
     "branchFees": {
-      "B.Sc (Comp Sci)": 18000,
+      "B.Sc (Comp Sci)": 15000,
       "B.Com (Gen/Comp)": 15000,
-      "BBA": 25000,
-      "BCA": 22000,
-      "MCA": 35000,
-      "MBA": 40000
+      "BBA": 15000,
+      "BCA": 15000,
+      "MCA": 15000,
+      "MBA": 15000
     },
     "cutoffs": [
       {
@@ -16498,16 +17001,16 @@ export const universities: University[] = [
     "avgPackage": 380000,
     "placementRate": 65,
     "feeIntelligence": {
-      "category": "Subsidized",
+      "category": "Autonomous",
       "convenerQuotaFee": 15000,
-      "mgmtQuotaFee": 40000,
-      "mgmtMultiple": 2.7,
-      "isMgmtAbove2x": true,
+      "mgmtQuotaFee": 0,
+      "mgmtMultiple": 0,
+      "isMgmtAbove2x": false,
       "trends": {
         "2023": 13500,
         "2024": 14250,
         "2025": 15000,
-        "2026": 15750
+        "2026": 15000
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -16515,6 +17018,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.andhraloyolacollege.ac.in",
+      "verifiedAt": "2026-12-01",
+      "selfFinanceNote": "Aided B.Sc/B.Com ~₹9,800–₹25,000/yr; self-financed BBA ₹29,400/yr"
     }
   },
   {
@@ -16522,9 +17036,9 @@ export const universities: University[] = [
     "name": "PB Siddhartha College of Arts & Sci.",
     "shortName": "PB Siddhartha",
     "code": "PBSC",
-    "category": "Autonomous Degree",
-    "convenerFee": 25000,
-    "mgmtFee": 60000,
+    "category": "Autonomous",
+    "convenerFee": 28000,
+    "mgmtFee": 0,
     "topRecruiters": [
       {
         "company": "TCS",
@@ -16575,38 +17089,38 @@ export const universities: University[] = [
       {
         "name": "B.Tech B.Sc (Comp Sci)",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
-        "mgmtFees": "₹60,000 / yr"
+        "fees": "₹28,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech B.Com",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
-        "mgmtFees": "₹60,000 / yr"
+        "fees": "₹28,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech BBA",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
-        "mgmtFees": "₹60,000 / yr"
+        "fees": "₹28,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech BCA",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
-        "mgmtFees": "₹60,000 / yr"
+        "fees": "₹28,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MCA",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
-        "mgmtFees": "₹60,000 / yr"
+        "fees": "₹28,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       },
       {
         "name": "B.Tech MBA",
         "duration": "4 Years",
-        "fees": "₹25,000 / yr",
-        "mgmtFees": "₹60,000 / yr"
+        "fees": "₹28,000 / yr",
+        "mgmtFees": "Merit / Govt Quota Only"
       }
     ],
     "placements": [
@@ -16667,11 +17181,11 @@ export const universities: University[] = [
     ],
     "branchFees": {
       "B.Sc (Comp Sci)": 28000,
-      "B.Com": 25000,
-      "BBA": 35000,
-      "BCA": 30000,
-      "MCA": 45000,
-      "MBA": 50000
+      "B.Com": 28000,
+      "BBA": 28000,
+      "BCA": 28000,
+      "MCA": 28000,
+      "MBA": 28000
     },
     "cutoffs": [
       {
@@ -16764,16 +17278,16 @@ export const universities: University[] = [
     "avgPackage": 380000,
     "placementRate": 57,
     "feeIntelligence": {
-      "category": "Subsidized",
-      "convenerQuotaFee": 25000,
-      "mgmtQuotaFee": 60000,
-      "mgmtMultiple": 2.4,
-      "isMgmtAbove2x": true,
+      "category": "Autonomous",
+      "convenerQuotaFee": 28000,
+      "mgmtQuotaFee": 0,
+      "mgmtMultiple": 0,
+      "isMgmtAbove2x": false,
       "trends": {
         "2023": 22500,
         "2024": 23750,
-        "2025": 25000,
-        "2026": 26250
+        "2025": 28000,
+        "2026": 28000
       },
       "hiddenDonationNotes": "Category-A (70%) via AP EAPCET counseling at APHERMC fee. Category-B (30%) via management merit under statutory cap.",
       "sources": [
@@ -16781,6 +17295,17 @@ export const universities: University[] = [
         "APSCHE EAPCET Seat Allotment Portal",
         "Institutional NIRF 2024 Disclosure"
       ]
+    },
+    "feeAttribution": {
+      "authority": "AP State University / Higher Education Dept",
+      "orderNumber": "State Govt Subsidized Fee Order",
+      "blockPeriod": "2023-2026",
+      "statutoryMaxConvenorFee": 105000,
+      "eligibleForJvdReimbursement": true,
+      "mgmtFeeBasis": "No Mgmt Quota",
+      "sourceUrl": "https://www.pbsiddhartha.ac.in",
+      "verifiedAt": "2026-12-01",
+      "selfFinanceNote": "Self-financed B.Sc/BBA ₹28,000–₹55,500/yr"
     }
   }
 ];

@@ -1,20 +1,21 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { Search, ListOrdered, ChevronRight, ExternalLink, Calendar, Clock, ShieldCheck, LayoutGrid, Newspaper, Zap, Heart, BarChart2, GraduationCap } from 'lucide-react';
+import { Search, ListOrdered, ChevronRight, ExternalLink, Calendar, Clock, ShieldCheck, LayoutGrid, Newspaper, Zap, Heart, BarChart2, GraduationCap, Calculator } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
 import { newsArticles } from '@/data/news';
 import { fetchLiveEamcetNews } from '@/services/newsService';
 import { useUniversities } from '@/contexts/UniversityContext';
 import UniversityCard from '@/components/cards/UniversityCard';
-import { getActivity } from '@/services/activityTracker';
+import { getActivity, getCachedRecentViews } from '@/services/activityTracker';
 import { ActivityEvent, University, NewsArticle } from '@/types';
 import { HolographicBadge, MagneticButton, NeonCard } from '@/components/Animation3DComponents';
 import { parseRankToNumber, computeFitScore, getIntelligenceScores } from '@/utils/intelligenceEngine';
 import { getRecommendations, QuizAnswers } from '@/utils/quizAgent';
 import CounselorChatWidget from '@/components/ai/CounselorChatWidget';
 import ModalSheet from '@/components/ui/ModalSheet';
+import MarksToRankModal from '@/components/counseling/MarksToRankModal';
 import { STORAGE_KEYS } from '@/constants/storageKeys';
 
 // ─── News Modal ───────────────────────────────────────────────
@@ -153,7 +154,10 @@ export default function Home() {
     return () => { isMounted = false; };
   }, []);
 
-  const [recentViews, setRecentViews] = useState<ActivityEvent[]>([]);
+  const [recentViews, setRecentViews] = useState<ActivityEvent[]>(() =>
+    currentUser?.id ? getCachedRecentViews(currentUser.id) : []
+  );
+  const [showMarksEstimator, setShowMarksEstimator] = useState(false);
   const [quickRank, setQuickRank] = useState<string>(() => {
     const cachedRank = localStorage.getItem(STORAGE_KEYS.RANK);
     if (cachedRank) return cachedRank;
@@ -268,6 +272,10 @@ export default function Home() {
 
     async function loadActivity() {
       if (!currentUser?.id) return;
+      const cached = getCachedRecentViews(currentUser.id);
+      if (cached.length > 0 && !isCancelled) {
+        setRecentViews(cached);
+      }
       try {
         const activity = await getActivity(currentUser.id);
         if (!isCancelled) {
@@ -334,18 +342,6 @@ export default function Home() {
                 Discover your perfect college match, compare branch options side-by-side, and stay updated on the latest admission trends.
               </p>
               
-              {/* Preference capsules */}
-              {/* <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '4px' }}>
-                <span style={{ fontSize: '12px', fontWeight: '700', background: 'var(--surface-glass)', padding: '6px 14px', borderRadius: '99px', border: '1px solid var(--border)', display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--text-main)' }}>
-                  <Laptop size={14} style={{ color: 'var(--primary)' }} /> {typeof currentUser?.quizResults?.answers?.branch === 'string' ? currentUser.quizResults.answers.branch : (currentUser?.branchPreference as string) || 'Any Stream'}
-                </span>
-                <span style={{ fontSize: '12px', fontWeight: '700', background: 'var(--surface-glass)', padding: '6px 14px', borderRadius: '99px', border: '1px solid var(--border)', display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--text-main)' }}>
-                  <Banknote size={14} style={{ color: 'var(--primary)' }} /> {typeof currentUser?.quizResults?.answers?.budget === 'string' ? currentUser.quizResults.answers.budget : 'Any Budget'}
-                </span>
-                <span style={{ fontSize: '12px', fontWeight: '700', background: 'var(--surface-glass)', padding: '6px 14px', borderRadius: '99px', border: '1px solid var(--border)', display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--text-main)' }}>
-                  <MapPin size={14} style={{ color: 'var(--primary)' }} /> {typeof currentUser?.quizResults?.answers?.location === 'string' ? currentUser.quizResults.answers.location : 'Any Region'}
-                </span>
-              </div> */}
             </div>
           </div>
 
@@ -364,8 +360,29 @@ export default function Home() {
               flexDirection: 'column',
               gap: '16px'
             }}>
-              <div style={{ fontSize: '13px', fontWeight: '800', letterSpacing: '0.5px', textTransform: 'uppercase', color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <ListOrdered size={18} /> AP EAPCET Web-Options Assistant
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+                <div style={{ fontSize: '13px', fontWeight: '800', letterSpacing: '0.5px', textTransform: 'uppercase', color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <ListOrdered size={18} /> AP EAPCET Web-Options Assistant
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowMarksEstimator(true)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '5px',
+                    padding: '5px 10px',
+                    borderRadius: '999px',
+                    border: '1px solid var(--border)',
+                    background: 'var(--surface)',
+                    color: 'var(--primary)',
+                    fontSize: '11.5px',
+                    fontWeight: '800',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <Calculator size={13} /> Estimate from Marks
+                </button>
               </div>
               <p style={{ color: 'var(--text-muted)', fontSize: '13px', margin: 0 }}>
                 Enter your rank to generate your prioritized Dream ➔ Target ➔ Safe choice sheet with official college codes.
@@ -636,6 +653,12 @@ export default function Home() {
       </div>
 
       {activeNews && createPortal(<NewsModal article={activeNews} onClose={() => setActiveNews(null)} />, document.body)}
+      <MarksToRankModal
+        isOpen={showMarksEstimator}
+        onClose={() => setShowMarksEstimator(false)}
+        onApplyRank={(rank) => handleRankChange(String(rank))}
+        onOpenWebOptions={(rank) => navigate(`/web-options?rank=${rank}`)}
+      />
       <CounselorChatWidget universities={universities} />
     </div>
   );

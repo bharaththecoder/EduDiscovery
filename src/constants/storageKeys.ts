@@ -14,4 +14,5 @@ export const STORAGE_KEYS = {
   SEARCH_CITIES: 'edudiscovery_search_cities',
   SEARCH_BRANCHES: 'edudiscovery_search_branches',
   SEARCH_VIEW_MODE: 'search_view_mode',
+  WEB_OPTIONS_LIST: 'edudiscovery_saved_web_options',
 } as const;

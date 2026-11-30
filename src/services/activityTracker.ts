@@ -24,6 +24,28 @@ interface UserActivity {
 }
 
 const MAX_RECENT = 15;
+const RECENT_VIEWS_CACHE_PREFIX = 'edudiscovery_recent_views_';
+
+export function getCachedRecentViews(userId?: string): ActivityEvent[] {
+  if (!userId || typeof window === 'undefined') return [];
+  try {
+    const raw = localStorage.getItem(`${RECENT_VIEWS_CACHE_PREFIX}${userId}`);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function setCachedRecentViews(userId: string, views: ActivityEvent[]): void {
+  if (!userId || typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(`${RECENT_VIEWS_CACHE_PREFIX}${userId}`, JSON.stringify(views));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 // Helper: merge new event into front of array, deduplicate, cap at MAX_RECENT
 function mergeEvent<T extends { timestamp: number }>(
@@ -61,6 +83,7 @@ export async function trackView(
       recentViews: mergeEvent(existing.recentViews || [], newEvent, 'collegeId'),
     };
 
+    setCachedRecentViews(userId, updated.recentViews);
     await setDoc(ref, updated, { merge: true });
   } catch (err) {
     // Non-critical — fail silently
@@ -103,13 +126,21 @@ export async function trackSearch(
 
 // ─── Get user activity ────────────────────────────────────────
 export async function getActivity(userId: string): Promise<UserActivity> {
-  if (!userId || !isFirestoreReady(db)) return { recentViews: [], recentSearches: [] };
+  if (!userId || !isFirestoreReady(db)) {
+    return { recentViews: getCachedRecentViews(userId), recentSearches: [] };
+  }
   try {
     const ref = doc(db, 'user_activity', userId);
     const snap = await getDoc(ref);
-    if (snap.exists()) return snap.data() as UserActivity;
+    if (snap.exists()) {
+      const data = snap.data() as UserActivity;
+      if (Array.isArray(data.recentViews)) {
+        setCachedRecentViews(userId, data.recentViews);
+      }
+      return data;
+    }
   } catch (err) {
     console.warn('[activityTracker] getActivity failed:', err);
   }
-  return { recentViews: [], recentSearches: [] };
+  return { recentViews: getCachedRecentViews(userId), recentSearches: [] };
 }

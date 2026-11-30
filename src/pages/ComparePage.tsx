@@ -547,7 +547,13 @@ export default function ComparePage() {
                             );
                           })
                         ) : (
-                          <div className="text-xs text-muted-foreground">Standard convenor fee: ₹{selected.convenerFee?.toLocaleString() || '45,000'}/yr</div>
+                          <div className="text-xs text-muted-foreground">
+                          {(selected.convenerFee ?? 0) === 0 && (selected.mgmtFee ?? 0) === 0
+                            ? 'Tuition: ₹0 (Free Education)'
+                            : (selected.convenerFee ?? 0) > 0
+                              ? `Standard convenor fee: ₹${selected.convenerFee!.toLocaleString('en-IN')}/yr`
+                              : `Direct admission fee: ₹${(selected.mgmtFee ?? 0).toLocaleString('en-IN')}/yr`}
+                        </div>
                         )}
                       </div>
                     </div>

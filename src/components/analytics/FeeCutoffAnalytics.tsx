@@ -24,8 +24,9 @@ export default function FeeCutoffAnalytics({ university }: FeeCutoffAnalyticsPro
   const catAPercent = university.categoryAQuotaPercent || (isPvtUniv ? 35 : (isGovt ? 100 : 70));
   const catBPercent = university.categoryBQuotaPercent || (isPvtUniv ? 65 : (isGovt ? 0 : 30));
 
-  const convenerFeeVal = university.convenerFee || university.feeIntelligence?.convenerQuotaFee || 70000;
-  const mgmtFeeVal = university.mgmtFee || university.feeIntelligence?.mgmtQuotaFee || 0;
+  const convenerFeeVal = university.convenerFee ?? university.feeIntelligence?.convenerQuotaFee ?? 0;
+  const mgmtFeeVal = university.mgmtFee ?? university.feeIntelligence?.mgmtQuotaFee ?? 0;
+  const isFreeEducation = convenerFeeVal === 0 && mgmtFeeVal === 0;
 
   // 1. Sourced Historical Fee Trends
   const feeTrendData = useMemo(() => {
@@ -119,19 +120,35 @@ export default function FeeCutoffAnalytics({ university }: FeeCutoffAnalyticsPro
             </span>
           </div>
           <div style={{ fontSize: '20px', fontWeight: '900', color: 'var(--text-main)', marginTop: '2px' }}>
-            ₹{convenerFeeVal.toLocaleString('en-IN')}{' '}
-            <span style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-muted)' }}>/ yr</span>
+            {isFreeEducation ? (
+              <span style={{ color: '#059669' }}>₹0 (Free Education)</span>
+            ) : convenerFeeVal > 0 ? (
+              <>
+                ₹{convenerFeeVal.toLocaleString('en-IN')}{' '}
+                <span style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-muted)' }}>/ yr</span>
+              </>
+            ) : (
+              <span style={{ fontSize: '15px', color: 'var(--text-muted)', fontWeight: '700' }}>
+                No EAPCET Quota
+              </span>
+            )}
           </div>
           <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', lineHeight: 1.4 }}>
-            State-regulated tuition via AP EAPCET counseling. 100% eligible for Jagananna Vidya Deevena (JVD).
+            {isFreeEducation
+              ? '100% tuition-free Gurukula model (nominal hostel/mess only).'
+              : convenerFeeVal > 0
+                ? (university.feeAttribution?.selfFinanceNote || 'State-regulated tuition via AP EAPCET counseling. Eligible for Jagananna Vidya Deevena (JVD).')
+                : 'Admissions via university entrance / direct merit (no state AP EAPCET Category-A quota).'}
           </div>
         </div>
 
         {/* Management Fee (Category-B) */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '11px', fontWeight: '800', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
-              Management Fee (Category-B)
+              {university.feeAttribution?.mgmtFeeBasis === 'APHERMC 3x Ceiling'
+                ? 'Management Fee (APHERMC 3× Ceiling)'
+                : 'Management / Direct Fee'}
             </span>
             <span style={{
               fontSize: '10.5px',
@@ -142,25 +159,30 @@ export default function FeeCutoffAnalytics({ university }: FeeCutoffAnalyticsPro
               color: 'var(--text-muted)',
               border: '1px solid var(--border)'
             }}>
-              {catBPercent}% Quota
+              {university.feeAttribution?.mgmtFeeBasis || `${catBPercent}% Quota`}
             </span>
           </div>
           <div style={{ fontSize: '20px', fontWeight: '900', color: 'var(--text-main)', marginTop: '2px' }}>
             {mgmtFeeVal > 0 ? (
               <>
+                {university.feeAttribution?.mgmtFeeBasis === 'APHERMC 3x Ceiling' ? 'Up to ' : ''}
                 ₹{mgmtFeeVal.toLocaleString('en-IN')}{' '}
                 <span style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-muted)' }}>/ yr</span>
               </>
             ) : (
               <span style={{ fontSize: '15px', color: 'var(--text-muted)', fontWeight: '700' }}>
-                100% State Merit Quota
+                {isFreeEducation ? '₹0 (No Mgmt Fee)' : '100% State Merit Quota'}
               </span>
             )}
           </div>
           <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', lineHeight: 1.4 }}>
-            {mgmtFeeVal > 0 
-              ? 'Institutional direct merit admission under statutory ceiling. Zero capitation fee.'
-              : 'All seats filled strictly via State Government AP EAPCET merit allotment.'}
+            {university.feeAttribution?.quotaNotes
+              ? university.feeAttribution.quotaNotes
+              : mgmtFeeVal > 0
+                ? (university.feeAttribution?.mgmtFeeBasis === 'APHERMC 3x Ceiling'
+                    ? 'Statutory APHERMC maximum (up to 3× Category-A); actual branch fee may be lower.'
+                    : 'Verified institutional / direct merit admission fee. Zero capitation fee.')
+                : 'All seats filled strictly via State Government merit allotment.'}
           </div>
         </div>
       </div>

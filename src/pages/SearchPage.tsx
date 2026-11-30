@@ -1,12 +1,13 @@
 import React, { useState, useMemo, useEffect, useRef, useDeferredValue } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, LayoutGrid, Map, GraduationCap, Coins } from 'lucide-react';
+import { Search, SlidersHorizontal, LayoutGrid, Map, GraduationCap, Coins, Building2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import UniversityCard from '@/components/cards/UniversityCard';
 import { MagneticButton } from '@/components/Animation3DComponents';
 import CampusMapExplorer from '@/components/map/CampusMapExplorer';
 import { useUniversities } from '@/contexts/UniversityContext';
 import { STORAGE_KEYS } from '@/constants/storageKeys';
+import { COLLEGE_CATEGORIES, getCollegeCategory } from '@/utils/collegeCategory';
 
 const CITIES = ['Amaravati', 'Visakhapatnam', 'Vijayawada', 'Guntur', 'Kakinada', 'Tirupati'];
 const BRANCHES = ['Engineering', 'Medical', 'Arts', 'Law', 'Business', 'Sciences', 'Pharmacy'];
@@ -74,6 +75,16 @@ export default function SearchPage() {
       return [];
     }
   });
+  const [activeCategories, setActiveCategories] = useState<string[]>(() => {
+    const urlTypes = searchParams.get('types');
+    if (urlTypes) return urlTypes.split(',').filter(Boolean);
+    try {
+      const stored = sessionStorage.getItem('edudiscovery_search_categories');
+      return stored ? JSON.parse(stored) : [];
+    } catch {
+      return [];
+    }
+  });
 
   const [showSuggestions, setShowSuggestions] = useState(false);
 
@@ -109,6 +120,10 @@ export default function SearchPage() {
     sessionStorage.setItem(STORAGE_KEYS.SEARCH_BRANCHES, JSON.stringify(activeBranches));
   }, [activeBranches]);
 
+  useEffect(() => {
+    sessionStorage.setItem('edudiscovery_search_categories', JSON.stringify(activeCategories));
+  }, [activeCategories]);
+
   // Restore scroll position when returning from detail page
   useEffect(() => {
     const savedScroll = sessionStorage.getItem('edudiscovery_search_scroll');
@@ -135,6 +150,8 @@ export default function SearchPage() {
     setActiveCities(prev => prev.includes(city) ? prev.filter(c => c !== city) : [...prev, city]);
   const toggleBranch = (branch: string) =>
     setActiveBranches(prev => prev.includes(branch) ? prev.filter(b => b !== branch) : [...prev, branch]);
+  const toggleCategory = (cat: string) =>
+    setActiveCategories(prev => prev.includes(cat) ? prev.filter(c => c !== cat) : [...prev, cat]);
 
   // Suggestions from local data while typing
   const suggestions = useMemo(() => {
@@ -172,9 +189,10 @@ export default function SearchPage() {
 
       const matchesCity = activeCities.length === 0 || activeCities.includes(uni.city);
       const matchesBranch = activeBranches.length === 0 || activeBranches.some(b => uni.branches?.includes(b));
-      return matchesQuery && matchesCity && matchesBranch;
+      const matchesCategory = activeCategories.length === 0 || activeCategories.includes(getCollegeCategory(uni));
+      return matchesQuery && matchesCity && matchesBranch && matchesCategory;
     });
-  }, [query, activeCities, activeBranches, universities]);
+  }, [query, activeCities, activeBranches, activeCategories, universities]);
 
   const displayResults = useDeferredValue(filtered);
   const { budget: parsedBudget, branch: parsedBranch } = useMemo(() => parseIntent(query), [query]);
@@ -520,6 +538,57 @@ export default function SearchPage() {
               })}
             </div>
 
+            {/* Filter Row — Institution Type */}
+            <div className="no-scrollbar horizontal-scroll-container scroll-fade-edge" style={{ overflowX: 'auto', display: 'flex', alignItems: 'center', gap: '8px', paddingBottom: '8px', scrollbarWidth: 'none' }}>
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                color: 'var(--text-muted)',
+                fontSize: '11px',
+                fontWeight: '800',
+                textTransform: 'uppercase',
+                letterSpacing: '0.5px',
+                marginRight: '4px',
+                flexShrink: 0
+              }}>
+                <Building2 size={13} className="text-primary" />
+                <span>Type:</span>
+              </div>
+              {COLLEGE_CATEGORIES.map(cat => {
+                const isActive = activeCategories.includes(cat);
+                return (
+                  <motion.button
+                    key={cat}
+                    className="chip"
+                    onClick={() => toggleCategory(cat)}
+                    whileHover={{ scale: 1.05, y: -1 }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                    style={{
+                      padding: '6px 14px',
+                      borderRadius: '99px',
+                      fontSize: '13px',
+                      fontWeight: '600',
+                      background: isActive ? 'var(--primary)' : 'var(--chip-bg)',
+                      color: isActive ? '#fff' : 'var(--text-muted)',
+                      border: isActive ? '1.5px solid transparent' : '1.5px solid var(--chip-border)',
+                      boxShadow: isActive ? 'var(--shadow-glow)' : 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                      flexShrink: 0
+                    }}
+                  >
+                    {isActive && <span style={{ width: '5px', height: '5px', background: '#fff', borderRadius: '50%', display: 'inline-block' }} />}
+                    <span>{cat}</span>
+                  </motion.button>
+                );
+              })}
+            </div>
+
           </div>
 
         </div>
@@ -592,8 +661,8 @@ export default function SearchPage() {
               </button>
             </div>
 
-            {(activeCities.length > 0 || activeBranches.length > 0) && (
-              <MagneticButton onClick={() => { setActiveCities([]); setActiveBranches([]); }} style={{ color: 'var(--accent)', fontSize: '13px', fontWeight: '700' }}>
+            {(activeCities.length > 0 || activeBranches.length > 0 || activeCategories.length > 0) && (
+              <MagneticButton onClick={() => { setActiveCities([]); setActiveBranches([]); setActiveCategories([]); }} style={{ color: 'var(--accent)', fontSize: '13px', fontWeight: '700' }}>
                 Clear Filters
               </MagneticButton>
             )}
@@ -601,9 +670,45 @@ export default function SearchPage() {
         </div>
 
         {/* Active Filter Badges */}
-        {(activeCities.length > 0 || activeBranches.length > 0) && (
+        {(activeCities.length > 0 || activeBranches.length > 0 || activeCategories.length > 0) && (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px', alignItems: 'center' }}>
             <span style={{ fontSize: '12px', fontWeight: '700', color: 'var(--text-muted)' }}>Active Filters:</span>
+            {activeCategories.map(cat => (
+              <span
+                key={cat}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  fontSize: '12px',
+                  fontWeight: '700',
+                  background: 'var(--primary-light)',
+                  color: 'var(--primary)',
+                  border: '1px solid rgba(16, 185, 129, 0.25)',
+                }}
+              >
+                {cat}
+                <button
+                  type="button"
+                  onClick={() => toggleCategory(cat)}
+                  aria-label={`Remove filter for ${cat}`}
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    cursor: 'pointer',
+                    padding: 0,
+                    lineHeight: 1,
+                    color: 'var(--primary)',
+                    fontWeight: '900',
+                    fontSize: '14px',
+                  }}
+                >
+                  ×
+                </button>
+              </span>
+            ))}
             {activeCities.map(city => (
               <span
                 key={city}
