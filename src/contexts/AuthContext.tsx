@@ -76,6 +76,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   // Listen to Firebase auth state changes
   useEffect(() => {
+    if (!auth) {
+      setLoading(false);
+      setProfileLoaded(true);
+      return;
+    }
+
     let unsubscribeFirestore: (() => void) | null = null;
     let timeout: NodeJS.Timeout | null = null;
 
