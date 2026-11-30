@@ -1,5 +1,4 @@
 import React, { useState, useRef } from 'react';
-import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useWishlist } from '@/contexts/WishlistContext';
@@ -9,17 +8,23 @@ import { useVerificationChecklist } from '@/hooks/useVerificationChecklist';
 import {
   ChevronDown, ChevronUp, Bell, Shield, HelpCircle, Edit3, Camera, FileText, Heart,
   CheckCircle2, ShieldCheck, Megaphone, GraduationCap, FolderHeart, Sun, Moon,
-  LogOut, Smartphone, RefreshCw, SlidersHorizontal, Award, Sparkles, Target, ArrowRight,
-  ExternalLink, Layers, CheckSquare, Square, RotateCcw, User, Phone, MapPin, BookOpen,
-  Briefcase, Plus, X
+  LogOut, Smartphone, RefreshCw, SlidersHorizontal, Award, Sparkles, ArrowRight,
+  ExternalLink, Layers, CheckSquare, Square
 } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { CURRENT_APP_VERSION, checkForAppUpdate } from '@/services/appUpdateService';
 import UniversityCard from '@/components/cards/UniversityCard';
 import { getFirebaseStorage } from '@/services/firebase';
-import { universities } from '@/data/universities';
 import { motion } from 'framer-motion';
 import { SpotlightCard } from '@/components/Animation3DComponents';
+import ProfileEditModal from '@/components/profile/ProfileEditModal';
+import ModalSheet from '@/components/ui/ModalSheet';
+import SegmentedControl from '@/components/ui/SegmentedControl';
+import { isJvdEligibleCategory } from '@/utils/formatters';
+import {
+  PROFILE_CATEGORY_OPTIONS as CATEGORY_OPTIONS,
+  PROFILE_BRANCH_OPTIONS as BRANCH_OPTIONS,
+} from '@/constants/counseling';
 import {
   useDeviceTier,
   getDeviceTierOverride,
@@ -39,352 +44,6 @@ const FAQS = [
   { q: 'Is the college data verified?', a: 'Yes, all colleges and fee structures are audited from official APSCHE seat allotment ledgers and APHERMC statutory fee gazettes.' },
 ];
 
-const AVAILABLE_TAGS = [
-  'Early Action', 'Stem Scholar', 'Sports Quota', 'First Gen',
-  'Merit Student', 'Research Focused', 'Entrepreneurial', 'AP EAPCET 2026'
-];
-
-const CATEGORY_OPTIONS = [
-  { value: 'OC', label: 'OC (Open Competition)' },
-  { value: 'OC_EWS', label: 'OC-EWS (Economically Weaker Section)' },
-  { value: 'BCA', label: 'BC-A (Backward Class Group A)' },
-  { value: 'BCB', label: 'BC-B (Backward Class Group B)' },
-  { value: 'BCC', label: 'BC-C (Backward Class Group C)' },
-  { value: 'BCD', label: 'BC-D (Backward Class Group D)' },
-  { value: 'BCE', label: 'BC-E (Backward Class Group E)' },
-  { value: 'SC', label: 'SC (Scheduled Caste)' },
-  { value: 'ST', label: 'ST (Scheduled Tribe)' },
-];
-
-const BRANCH_OPTIONS = [
-  { code: 'CSE', label: 'Computer Science (CSE)' },
-  { code: 'CSM', label: 'AI & Machine Learning (CSM)' },
-  { code: 'CSD', label: 'Data Science (CSD)' },
-  { code: 'INF', label: 'Information Tech (INF)' },
-  { code: 'ECE', label: 'Electronics & Comm (ECE)' },
-  { code: 'EEE', label: 'Electrical & Electronics (EEE)' },
-  { code: 'MEC', label: 'Mechanical Engg (MEC)' },
-  { code: 'CIV', label: 'Civil Engg (CIV)' }
-];
-
-const AP_CITIES = [
-  'Amaravati', 'Anantapur', 'Bapatla', 'Bhimavaram', 'Gudlavalleru', 'Guntur',
-  'Kadapa', 'Kakinada', 'Kuppam', 'Kurnool', 'Machilipatnam', 'Mylavaram',
-  'Narasaraopeta', 'Nellore', 'Nuzvid', 'Ongole', 'Prasanthi Nilayam', 'Puttur',
-  'Rajam', 'Rajamahendravaram', 'Rajampet', 'Sri City', 'Surampalem',
-  'Tadepalligudem', 'Tekkali', 'Tirupati', 'Vijayawada', 'Visakhapatnam', 'Vizianagaram'
-];
-
-function EditModal({ currentUser, onClose }: { currentUser: any; onClose: () => void }) {
-  const { updateUserDoc } = useAuth();
-  const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({
-    name: currentUser?.name || '',
-    bio: currentUser?.bio || '',
-    city: currentUser?.city || '',
-    phone: currentUser?.phone || '',
-    hallTicketNumber: currentUser?.hallTicketNumber || '',
-    targetBranch: currentUser?.targetBranch || 'Computer Science (CSE)',
-    educationBoard: currentUser?.educationBoard || 'BIEAP (Andhra Pradesh State Board)',
-    interGroup: currentUser?.interGroup || 'MPC (Mathematics, Physics, Chemistry)'
-  });
-  const [selectedTags, setSelectedTags] = useState<string[]>(currentUser?.tags || []);
-  const [customTagInput, setCustomTagInput] = useState('');
-
-  const { showToast } = useToast();
-
-  const toggleTag = (tag: string) => {
-    setSelectedTags((prev: string[]) =>
-      prev.includes(tag) ? prev.filter((t: string) => t !== tag) : [...prev, tag]
-    );
-  };
-
-  const handleAddCustomTag = (e: React.KeyboardEvent | React.MouseEvent) => {
-    if ('key' in e && e.key !== 'Enter') return;
-    e.preventDefault();
-    const trimmed = customTagInput.trim();
-    if (trimmed && !selectedTags.includes(trimmed)) {
-      setSelectedTags(prev => [...prev, trimmed]);
-      setCustomTagInput('');
-    }
-  };
-
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    try {
-      await updateUserDoc({
-        name: form.name,
-        bio: form.bio,
-        city: form.city,
-        phone: form.phone,
-        hallTicketNumber: form.hallTicketNumber,
-        targetBranch: form.targetBranch,
-        educationBoard: form.educationBoard,
-        interGroup: form.interGroup,
-        tags: selectedTags
-      });
-      showToast('Profile and academic records synced to cloud', 'success');
-      onClose();
-    } catch {
-      showToast('Failed to sync profile', 'error');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div className="overlay" onClick={onClose} style={{ zIndex: 99999 }}>
-      <div className="modal-sheet" onClick={e => e.stopPropagation()} style={{ position: 'relative', maxHeight: '90vh', overflowY: 'auto' }}>
-        <button onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', background: 'var(--primary-light)', color: 'var(--primary)', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px', zIndex: 10 }}>×</button>
-        <h2 style={{ fontSize: '20px', fontWeight: '800', marginBottom: '4px' }}>Edit Profile & Scholar Details</h2>
-        <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '20px' }}>
-          Personalize your candidate identity, academic records, and professional interest tags.
-        </p>
-
-        <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-
-          {/* Section 1: Candidate Identity */}
-          <div>
-            <label style={{ fontSize: '13px', fontWeight: '800', color: 'var(--text-main)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <User size={15} className="text-primary" /> Candidate Identity
-            </label>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div>
-                <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', marginBottom: '4px', display: 'block' }}>Display Name</span>
-                <div className="input-wrap">
-                  <input
-                    type="text"
-                    placeholder="e.g. Bharath Raavi"
-                    value={form.name}
-                    onChange={e => setForm({ ...form, name: e.target.value })}
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', marginBottom: '4px', display: 'block' }}>Student Bio</span>
-                <div className="input-wrap">
-                  <input
-                    type="text"
-                    placeholder="e.g. Aspiring AI & Data Engineer • AP Student"
-                    value={form.bio}
-                    onChange={e => setForm({ ...form, bio: e.target.value })}
-                  />
-                </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                <div>
-                  <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', marginBottom: '4px', display: 'block' }}>Home City / District</span>
-                  <select
-                    value={form.city}
-                    onChange={e => setForm({ ...form, city: e.target.value })}
-                    style={{
-                      width: '100%', padding: '10px 12px', borderRadius: '10px',
-                      background: 'var(--bg)', border: '1.5px solid var(--border)',
-                      fontSize: '13px', fontWeight: '700', color: 'var(--text-main)', outline: 'none'
-                    }}
-                  >
-                    <option value="">Select City / Town</option>
-                    {AP_CITIES.map(c => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', marginBottom: '4px', display: 'block' }}>Contact Phone (Optional)</span>
-                  <div className="input-wrap">
-                    <input
-                      type="tel"
-                      placeholder="e.g. 9876543210"
-                      value={form.phone}
-                      onChange={e => setForm({ ...form, phone: e.target.value.replace(/[^0-9]/g, '') })}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Section 2: AP EAPCET & Academic Background */}
-          <div>
-            <label style={{ fontSize: '13px', fontWeight: '800', color: 'var(--text-main)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <BookOpen size={15} className="text-primary" /> Academic & Hall Ticket Records
-            </label>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div>
-                <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', marginBottom: '4px', display: 'block' }}>AP EAPCET Hall Ticket Number</span>
-                <div className="input-wrap">
-                  <input
-                    type="text"
-                    placeholder="e.g. 2650123456"
-                    value={form.hallTicketNumber}
-                    onChange={e => setForm({ ...form, hallTicketNumber: e.target.value.toUpperCase() })}
-                  />
-                </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                <div>
-                  <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', marginBottom: '4px', display: 'block' }}>Intermediate Board</span>
-                  <select
-                    value={form.educationBoard}
-                    onChange={e => setForm({ ...form, educationBoard: e.target.value })}
-                    style={{
-                      width: '100%', padding: '10px 12px', borderRadius: '10px',
-                      background: 'var(--bg)', border: '1.5px solid var(--border)',
-                      fontSize: '13px', fontWeight: '700', color: 'var(--text-main)', outline: 'none'
-                    }}
-                  >
-                    <option value="BIEAP (Andhra Pradesh State Board)">BIEAP (AP State Board)</option>
-                    <option value="TSBIE (Telangana Board)">TSBIE (Telangana Board)</option>
-                    <option value="CBSE (Central Board)">CBSE (Central Board)</option>
-                    <option value="ICSE / ISC">ICSE / ISC</option>
-                  </select>
-                </div>
-
-                <div>
-                  <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', marginBottom: '4px', display: 'block' }}>Stream / Group</span>
-                  <select
-                    value={form.interGroup}
-                    onChange={e => setForm({ ...form, interGroup: e.target.value })}
-                    style={{
-                      width: '100%', padding: '10px 12px', borderRadius: '10px',
-                      background: 'var(--bg)', border: '1.5px solid var(--border)',
-                      fontSize: '13px', fontWeight: '700', color: 'var(--text-main)', outline: 'none'
-                    }}
-                  >
-                    <option value="MPC (Mathematics, Physics, Chemistry)">MPC Group (Engineering)</option>
-                    <option value="BiPC (Biology, Physics, Chemistry)">BiPC Group (Agri / Pharmacy)</option>
-                    <option value="MBiPC (Both)">MBiPC (Dual Stream)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <span style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-muted)', marginBottom: '4px', display: 'block' }}>Primary Target Engineering Branch</span>
-                <select
-                  value={form.targetBranch}
-                  onChange={e => setForm({ ...form, targetBranch: e.target.value })}
-                  style={{
-                    width: '100%', padding: '10px 12px', borderRadius: '10px',
-                    background: 'var(--bg)', border: '1.5px solid var(--border)',
-                    fontSize: '13px', fontWeight: '700', color: 'var(--text-main)', outline: 'none'
-                  }}
-                >
-                  <option value="Computer Science (CSE)">Computer Science & Engineering (CSE)</option>
-                  <option value="AI & Machine Learning (CSM)">Artificial Intelligence & ML (CSM)</option>
-                  <option value="Data Science (CSD)">Data Science & Big Data (CSD)</option>
-                  <option value="Information Tech (INF)">Information Technology (IT / INF)</option>
-                  <option value="Electronics & Comm (ECE)">Electronics & Communication (ECE)</option>
-                  <option value="Electrical & Electronics (EEE)">Electrical & Electronics (EEE)</option>
-                  <option value="Mechanical Engg (MEC)">Mechanical Engineering (MEC)</option>
-                  <option value="Civil Engg (CIV)">Civil Engineering (CIV)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          {/* Section 3: Professional & Scholar Tags */}
-          <div>
-            <label style={{ fontSize: '13px', fontWeight: '800', color: 'var(--text-main)', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Briefcase size={15} className="text-primary" /> Scholar & Professional Tags
-            </label>
-            <p style={{ fontSize: '11px', color: 'var(--text-muted)', margin: '0 0 10px 0' }}>
-              Select badges or add custom keywords that reflect your candidate profile.
-            </p>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
-              {AVAILABLE_TAGS.map(tag => {
-                const isSelected = selectedTags.includes(tag);
-                return (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => toggleTag(tag)}
-                    style={{
-                      padding: '6px 12px',
-                      borderRadius: '999px',
-                      fontSize: '12px',
-                      fontWeight: '700',
-                      border: `1.5px solid ${isSelected ? 'var(--primary)' : 'var(--border)'}`,
-                      background: isSelected ? 'var(--primary)' : 'var(--bg)',
-                      color: isSelected ? '#fff' : 'var(--text-main)',
-                      transition: 'all 0.15s',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    {tag}
-                  </button>
-                );
-              })}
-              {selectedTags.filter(t => !AVAILABLE_TAGS.includes(t)).map(tag => (
-                <span
-                  key={tag}
-                  style={{
-                    padding: '6px 12px',
-                    borderRadius: '999px',
-                    fontSize: '12px',
-                    fontWeight: '700',
-                    border: '1.5px solid var(--primary)',
-                    background: 'var(--primary-light)',
-                    color: 'var(--primary)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px'
-                  }}
-                >
-                  {tag}
-                  <button
-                    type="button"
-                    onClick={() => toggleTag(tag)}
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, color: 'var(--primary)', display: 'flex' }}
-                  >
-                    <X size={13} />
-                  </button>
-                </span>
-              ))}
-            </div>
-
-            {/* Custom Tag Input */}
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <div className="input-wrap" style={{ flex: 1 }}>
-                <input
-                  type="text"
-                  placeholder="Add custom tag (e.g. Robotics Club, Coding Enthusiast)"
-                  value={customTagInput}
-                  onChange={e => setCustomTagInput(e.target.value)}
-                  onKeyDown={handleAddCustomTag}
-                  style={{ fontSize: '12px' }}
-                />
-              </div>
-              <button
-                type="button"
-                onClick={handleAddCustomTag}
-                style={{
-                  padding: '8px 14px', borderRadius: '10px',
-                  background: 'var(--bg)', border: '1.5px solid var(--border)',
-                  color: 'var(--text-main)', fontSize: '12px', fontWeight: '800',
-                  display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer'
-                }}
-              >
-                <Plus size={14} /> Add
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" disabled={loading} className="btn btn-primary btn-full" style={{ padding: '14px', marginTop: '6px', fontSize: '14px', fontWeight: '800' }}>
-            {loading ? 'Syncing to Cloud...' : 'Save & Sync Profile'}
-          </button>
-        </form>
-      </div>
-    </div>
-  );
-}
-
 function NotificationsModal({ onClose }: { onClose: () => void }) {
   const notifications = [
     { icon: <Megaphone size={24} color="var(--primary)" />, text: 'AP EAPCET 2026: Official choice-filling verification centers announced by APSCHE.', time: 'Just now', color: 'var(--primary)' },
@@ -392,23 +51,19 @@ function NotificationsModal({ onClose }: { onClose: () => void }) {
     { icon: <GraduationCap size={24} color="#8b5cf6" />, text: 'Govt Model Colleges: 100% tuition-free seats available for top regional rankers.', time: 'Yesterday', color: '#8b5cf6' },
   ];
   return (
-    <div className="overlay" onClick={onClose} style={{ zIndex: 99999 }}>
-      <div className="modal-sheet" onClick={e => e.stopPropagation()} style={{ position: 'relative' }}>
-        <button onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', background: 'var(--primary-light)', color: 'var(--primary)', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px' }}>×</button>
-        <h2 style={{ fontSize: '20px', fontWeight: '800', marginBottom: '20px' }}>Educational Updates</h2>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          {notifications.map((n, i) => (
-            <div key={i} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', padding: '16px', background: 'var(--bg)', borderRadius: 'var(--radius-md)', border: `1px solid ${n.color}44` }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{n.icon}</div>
-              <div>
-                <p style={{ fontWeight: '600', fontSize: '14px', marginBottom: '4px', lineHeight: '1.4' }}>{n.text}</p>
-                <p style={{ color: 'var(--text-muted)', fontSize: '12px' }}>{n.time}</p>
-              </div>
+    <ModalSheet onClose={onClose} title="Educational Updates">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        {notifications.map((n, i) => (
+          <div key={i} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', padding: '16px', background: 'var(--bg)', borderRadius: 'var(--radius-md)', border: `1px solid ${n.color}44` }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{n.icon}</div>
+            <div>
+              <p style={{ fontWeight: '600', fontSize: '14px', marginBottom: '4px', lineHeight: '1.4' }}>{n.text}</p>
+              <p style={{ color: 'var(--text-muted)', fontSize: '12px' }}>{n.time}</p>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
-    </div>
+    </ModalSheet>
   );
 }
 
@@ -417,59 +72,52 @@ function PrivacyModal({ onClose }: { onClose: () => void }) {
   const toggle = (key: keyof typeof toggles) => setToggles(p => ({ ...p, [key]: !p[key] }));
   const labels = { activity: 'Share Activity Data', emails: 'Marketing Emails', personalized: 'Personalised Recommendations', share: 'Share with Partner Colleges' };
   return (
-    <div className="overlay" onClick={onClose} style={{ zIndex: 99999 }}>
-      <div className="modal-sheet" onClick={e => e.stopPropagation()} style={{ position: 'relative' }}>
-        <button onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', background: 'var(--primary-light)', color: 'var(--primary)', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px' }}>×</button>
-        <h2 style={{ fontSize: '20px', fontWeight: '800', marginBottom: '20px' }}>Privacy & Security</h2>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
-          {Object.entries(labels).map(([key, label]) => {
-            const toggleKey = key as keyof typeof toggles;
-            return (
-              <div key={key} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid var(--border)' }}>
-                <div>
-                  <p style={{ fontWeight: '600', fontSize: '14px' }}>{label}</p>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '12px', marginTop: '2px' }}>
-                    {toggles[toggleKey] ? 'Currently enabled' : 'Currently disabled'}
-                  </p>
-                </div>
-                <label className="toggle">
-                  <input type="checkbox" checked={toggles[toggleKey]} onChange={() => toggle(toggleKey)} />
-                  <span className="toggle-slider" />
-                </label>
+    <ModalSheet onClose={onClose} title="Privacy & Security">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
+        {Object.entries(labels).map(([key, label]) => {
+          const toggleKey = key as keyof typeof toggles;
+          return (
+            <div key={key} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid var(--border)' }}>
+              <div>
+                <p style={{ fontWeight: '600', fontSize: '14px' }}>{label}</p>
+                <p style={{ color: 'var(--text-muted)', fontSize: '12px', marginTop: '2px' }}>
+                  {toggles[toggleKey] ? 'Currently enabled' : 'Currently disabled'}
+                </p>
               </div>
-            );
-          })}
-        </div>
+              <label className="toggle">
+                <input type="checkbox" checked={toggles[toggleKey]} onChange={() => toggle(toggleKey)} />
+                <span className="toggle-slider" />
+              </label>
+            </div>
+          );
+        })}
       </div>
-    </div>
+    </ModalSheet>
   );
 }
 
 function HelpModal({ onClose }: { onClose: () => void }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   return (
-    <div className="overlay" onClick={onClose} style={{ zIndex: 99999 }}>
-      <div className="modal-sheet" onClick={e => e.stopPropagation()} style={{ position: 'relative' }}>
-        <button onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', background: 'var(--primary-light)', color: 'var(--primary)', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px' }}>×</button>
-        <h2 style={{ fontSize: '20px', fontWeight: '800', marginBottom: '20px' }}>Help Center & FAQs</h2>
-        {FAQS.map((faq, i) => (
-          <div key={i} className="faq-item">
-            <div className="faq-question" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
-              <span>{faq.q}</span>
-              {openFaq === i ? <ChevronUp size={16} color="var(--primary)" /> : <ChevronDown size={16} />}
-            </div>
-            {openFaq === i && <p className="faq-answer">{faq.a}</p>}
+    <ModalSheet onClose={onClose} title="Help Center & FAQs">
+      {FAQS.map((faq, i) => (
+        <div key={i} className="faq-item">
+          <div className="faq-question" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
+            <span>{faq.q}</span>
+            {openFaq === i ? <ChevronUp size={16} color="var(--primary)" /> : <ChevronDown size={16} />}
           </div>
-        ))}
-      </div>
-    </div>
+          {openFaq === i && <p className="faq-answer">{faq.a}</p>}
+        </div>
+      ))}
+    </ModalSheet>
   );
 }
 
 export default function Profile() {
   const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { currentUser, logout, updateUserDoc } = useAuth();
+  const { currentUser, logout } = useAuth();
+  const { updateUserDoc } = useAuth();
   const { wishlist } = useWishlist();
   const { showToast } = useToast();
   const { theme, setTheme } = useTheme();
@@ -509,18 +157,11 @@ export default function Profile() {
     city: currentUser?.city || ''
   };
 
-  const appliedCount = (currentUser?.appliedCount as number) || 0;
-
   // Calculate Statutory JVD Fee Reimbursement Eligibility
-  const isJvdEligible = React.useMemo(() => {
-    const cat = preferences.category.toUpperCase();
-    return (
-      cat.includes('SC') ||
-      cat.includes('ST') ||
-      cat.includes('BC') ||
-      cat.includes('EWS')
-    );
-  }, [preferences.category]);
+  const isJvdEligible = React.useMemo(
+    () => isJvdEligibleCategory(preferences.category),
+    [preferences.category]
+  );
 
   const handleAvatarClick = () => fileInputRef.current?.click();
 
@@ -1173,51 +814,15 @@ export default function Profile() {
                 Personalise your EduDiscovery interface style. Toggle between light and dark themes.
               </p>
 
-              <div style={{ display: 'flex', gap: '12px' }}>
-                <button
-                  onClick={() => setTheme('light')}
-                  style={{
-                    flex: 1,
-                    padding: '12px',
-                    borderRadius: 'var(--radius-sm)',
-                    border: `1.5px solid ${theme === 'light' ? 'var(--primary)' : 'var(--border)'}`,
-                    background: theme === 'light' ? 'var(--primary-light)' : 'transparent',
-                    color: theme === 'light' ? 'var(--primary)' : 'var(--text-muted)',
-                    fontWeight: '700',
-                    fontSize: '14px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    transition: 'all 0.2s',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <Sun size={16} /> Light
-                </button>
-
-                <button
-                  onClick={() => setTheme('dark')}
-                  style={{
-                    flex: 1,
-                    padding: '12px',
-                    borderRadius: 'var(--radius-sm)',
-                    border: `1.5px solid ${theme === 'dark' ? 'var(--primary)' : 'var(--border)'}`,
-                    background: theme === 'dark' ? 'var(--primary-light)' : 'transparent',
-                    color: theme === 'dark' ? 'var(--primary)' : 'var(--text-muted)',
-                    fontWeight: '700',
-                    fontSize: '14px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    transition: 'all 0.2s',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <Moon size={16} /> Dark
-                </button>
-              </div>
+              <SegmentedControl
+                size="md"
+                value={theme}
+                onChange={(nextTheme) => setTheme(nextTheme)}
+                options={[
+                  { value: 'light', label: 'Light', icon: <Sun size={16} /> },
+                  { value: 'dark', label: 'Dark', icon: <Moon size={16} /> },
+                ]}
+              />
 
               {/* Performance & Visual Quality Mode */}
               <div style={{ borderTop: '1px solid var(--border)', paddingTop: '14px', marginTop: '2px' }}>
@@ -1236,35 +841,20 @@ export default function Profile() {
                 <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '10px', lineHeight: 1.45 }}>
                   Auto adapts Liquid Glass blur, transitions, and GPU effects to your device hardware, battery, and live frame rate.
                 </p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px' }}>
-                  {(['auto', 'high', 'medium', 'low'] as DeviceTierMode[]).map((mode) => {
-                    const currentMode = getDeviceTierOverride();
-                    const active = currentMode === mode;
-                    return (
-                      <button
-                        key={mode}
-                        type="button"
-                        onClick={() => {
-                          const next = setDeviceTierOverride(mode);
-                          showToast(`Performance mode: ${mode.toUpperCase()} (${next})`, 'success');
-                        }}
-                        style={{
-                          padding: '9px 6px',
-                          borderRadius: 'var(--radius-sm)',
-                          border: `1.5px solid ${active ? 'var(--primary)' : 'var(--border)'}`,
-                          background: active ? 'var(--primary-light)' : 'transparent',
-                          color: active ? 'var(--primary)' : 'var(--text-muted)',
-                          fontWeight: active ? '800' : '600',
-                          fontSize: '12px',
-                          textTransform: 'capitalize',
-                          cursor: 'pointer',
-                        }}
-                      >
-                        {mode}
-                      </button>
-                    );
-                  })}
-                </div>
+                <SegmentedControl<DeviceTierMode>
+                  columns={4}
+                  value={getDeviceTierOverride()}
+                  onChange={(mode) => {
+                    const next = setDeviceTierOverride(mode);
+                    showToast(`Performance mode: ${mode.toUpperCase()} (${next})`, 'success');
+                  }}
+                  options={[
+                    { value: 'auto', label: 'Auto' },
+                    { value: 'high', label: 'High' },
+                    { value: 'medium', label: 'Medium' },
+                    { value: 'low', label: 'Low' },
+                  ]}
+                />
               </div>
 
               {/* Frame Rate (FPS) Target */}
@@ -1284,38 +874,25 @@ export default function Profile() {
                     {fpsTarget === 'auto' ? 'Auto (Display Sync)' : `${fpsTarget} FPS`}
                   </span>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '8px' }}>
-                  {(['auto', 60, 90, 120] as FpsTarget[]).map((fpsOption) => {
-                    const isSelected = fpsTarget === fpsOption;
-                    return (
-                      <button
-                        key={String(fpsOption)}
-                        type="button"
-                        onClick={() => {
-                          setFpsTarget(fpsOption);
-                          showToast(
-                            fpsOption === 'auto'
-                              ? 'Frame rate set to Auto (Display Sync)'
-                              : `Frame rate target set to ${fpsOption} FPS`,
-                            'success'
-                          );
-                        }}
-                        style={{
-                          padding: '9px 6px',
-                          borderRadius: 'var(--radius-sm)',
-                          border: `1.5px solid ${isSelected ? 'var(--primary)' : 'var(--border)'}`,
-                          background: isSelected ? 'var(--primary-light)' : 'transparent',
-                          color: isSelected ? 'var(--primary)' : 'var(--text-muted)',
-                          fontWeight: '700',
-                          fontSize: '12px',
-                          cursor: 'pointer',
-                        }}
-                      >
-                        {fpsOption === 'auto' ? 'Auto' : `${fpsOption} FPS`}
-                      </button>
+                <SegmentedControl<FpsTarget>
+                  columns={4}
+                  value={fpsTarget}
+                  onChange={(fpsOption) => {
+                    setFpsTarget(fpsOption);
+                    showToast(
+                      fpsOption === 'auto'
+                        ? 'Frame rate set to Auto (Display Sync)'
+                        : `Frame rate target set to ${fpsOption} FPS`,
+                      'success'
                     );
-                  })}
-                </div>
+                  }}
+                  options={[
+                    { value: 'auto', label: 'Auto' },
+                    { value: 60, label: '60 FPS' },
+                    { value: 90, label: '90 FPS' },
+                    { value: 120, label: '120 FPS' },
+                  ]}
+                />
               </div>
             </div>
 
@@ -1388,7 +965,7 @@ export default function Profile() {
       {typeof document !== 'undefined' &&
         createPortal(
           <>
-            {modal === 'edit' && <EditModal currentUser={currentUser} onClose={() => setModal(null)} />}
+            {modal === 'edit' && <ProfileEditModal currentUser={currentUser} updateUserDoc={updateUserDoc} onClose={() => setModal(null)} />}
             {modal === 'notifications' && <NotificationsModal onClose={() => setModal(null)} />}
             {modal === 'privacy' && <PrivacyModal onClose={() => setModal(null)} />}
             {modal === 'help' && <HelpModal onClose={() => setModal(null)} />}

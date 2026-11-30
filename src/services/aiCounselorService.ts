@@ -173,11 +173,6 @@ export async function askAiCounselor(
       ? `[Candidate Context]\n${context}\n\n[Question]\n${message}`
       : message;
 
-    const formattedHistory = history.slice(-6).map((m) => ({
-      role: m.role,
-      content: m.content,
-    }));
-
     // Step 1: Call Gradio's native /gradio_api/call/gradio_chat endpoint (1 parameter: message)
     const initRes = await fetch(`${HF_SPACE_URL}/gradio_api/call/gradio_chat`, {
       method: 'POST',

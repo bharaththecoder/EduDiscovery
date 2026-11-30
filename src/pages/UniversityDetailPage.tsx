@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, Heart, ExternalLink, Users, Building2, BookOpen, Navigation, ChevronDown, ChevronUp, Trees, MapPin, GraduationCap, Briefcase, FlaskConical, Rocket, Trophy, Home, Cpu, Sparkles } from 'lucide-react';
+import { ArrowLeft, Heart, ExternalLink, Users, Building2, BookOpen, Navigation, ChevronDown, ChevronUp, Trees, MapPin, GraduationCap, FlaskConical, Rocket, Trophy, Home, Cpu, Sparkles } from 'lucide-react';
 
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -22,6 +22,7 @@ import OfficialCutoffsSection from '@/components/analytics/OfficialCutoffsSectio
 import { getUniversityFacilities, EnrichedFacility } from '@/data/facilitiesData';
 import { UniversityNavTabId } from '@/components/university/UniversityProfileNav';
 import UniversityProfileLayout from '@/components/university/UniversityProfileLayout';
+import ModalSheet from '@/components/ui/ModalSheet';
 
 
 function ReviewsSection({ universityId }: { universityId: string }) {
@@ -325,21 +326,7 @@ function ApplyModal({ university, onClose, onSuccess }: { university: University
   };
 
   return (
-    <div className="overlay" onClick={onClose}>
-      <div className="modal-sheet" onClick={e => e.stopPropagation()} style={{ position: 'relative' }}>
-        <button
-          onClick={onClose}
-          aria-label="Close application form"
-          className="tap-target-44"
-          style={{
-            position: 'absolute', top: '16px', right: '16px',
-            background: 'var(--primary-light)', color: 'var(--primary)',
-            width: '44px', height: '44px', borderRadius: '50%',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px',
-            border: 'none', cursor: 'pointer',
-          }}
-        >×</button>
-
+    <ModalSheet onClose={onClose} ariaLabel="Close application form">
         {submitted ? (
           <div style={{ textAlign: 'center', padding: '24px 0' }}>
             <div style={{ marginBottom: '16px', display: 'flex', justifyContent: 'center' }}>
@@ -380,8 +367,7 @@ function ApplyModal({ university, onClose, onSuccess }: { university: University
             </form>
           </>
         )}
-      </div>
-    </div>
+    </ModalSheet>
   );
 }
 
@@ -854,38 +840,6 @@ export default function UniversityDetail() {
       {showApply && createPortal(<ApplyModal university={resolvedUniversity} onClose={() => setShowApply(false)} onSuccess={() => showToast('Application submitted successfully', 'success')} />, document.body)}
       {showApply2 && createPortal(<ApplyModal university={resolvedUniversity} onClose={() => setShowApply2(false)} onSuccess={() => showToast('Application submitted successfully', 'success')} />, document.body)}
     </div>
-  );
-}
-
-function PlacementsSection({ resolvedUniversity }: { resolvedUniversity: University }) {
-  return (
-    <SpotlightCard style={{ background: 'var(--surface)', borderRadius: 'var(--radius-md)', padding: '24px', marginBottom: '20px', boxShadow: 'var(--shadow-sm)' }}>
-      <h2 style={{ fontSize: '18px', fontWeight: '800', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <Briefcase size={18} className="text-primary" /> Top Placements
-      </h2>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '16px' }}>
-        {resolvedUniversity.placements?.map((p: any, i: number) => (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--bg)', padding: '12px 16px', borderRadius: '12px', border: '1px solid var(--border)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fff', borderRadius: '6px', overflow: 'hidden' }}>
-                <img src={`https://logo.clearbit.com/${p.company.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`}
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2JjYmNiIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIgMjJsMjAtMCI+PC9wYXRoPjxwYXRoIGQ9Ik0xMiAyTDQgMTJWMjJIMjBWMTJMMTIgMiI+PC9wYXRoPjwvc3ZnPg==';
-                  }}
-                  alt={`${p.company} logo`} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-              </div>
-              <div>
-                <div style={{ fontSize: '14px', fontWeight: '700', color: 'var(--text-main)' }}>{p.company}</div>
-                <div style={{ fontSize: '11px', fontWeight: '600', color: 'var(--text-muted)' }}>Class of {p.year}</div>
-              </div>
-            </div>
-            <div style={{ textAlign: 'right', display: 'flex', alignItems: 'center', background: '#10b98115', color: '#10b981', padding: '6px 10px', borderRadius: '8px', fontWeight: '900', fontSize: '14px' }}>
-              {p.package}
-            </div>
-          </div>
-        ))}
-      </div>
-    </SpotlightCard>
   );
 }
 

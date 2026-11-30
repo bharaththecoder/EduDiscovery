@@ -1,11 +1,12 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Award, Sparkles, Shield, ChevronRight, RotateCcw, ArrowRight } from 'lucide-react';
+import { Award, Sparkles, Shield, RotateCcw, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
 import { useUniversities } from '@/contexts/UniversityContext';
 import UniversityCard from '@/components/cards/UniversityCard';
 import { getRecommendations, QuizAnswers } from '@/utils/quizAgent';
+import { STORAGE_KEYS } from '@/constants/storageKeys';
 
 export default function QuizResultPage() {
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ export default function QuizResultPage() {
     if (currentUser?.quizResults?.answers) {
       return currentUser.quizResults.answers as unknown as QuizAnswers;
     }
-    const cached = localStorage.getItem('edudiscovery_quiz_answers');
+    const cached = localStorage.getItem(STORAGE_KEYS.QUIZ_ANSWERS);
     if (cached) {
       try {
         return JSON.parse(cached) as QuizAnswers;

@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { parseRankToNumber } from '@/utils/intelligenceEngine';
+import { STORAGE_KEYS } from '@/constants/storageKeys';
 
 export interface CounselingPreferences {
   rank: string;
@@ -10,15 +11,6 @@ export interface CounselingPreferences {
   budget?: string;
   branches: string[];
 }
-
-const STORAGE_KEYS = {
-  RANK: 'edudiscovery_user_rank',
-  CATEGORY: 'edudiscovery_user_category',
-  GENDER: 'edudiscovery_user_gender',
-  REGION: 'edudiscovery_user_region',
-  BUDGET: 'edudiscovery_user_budget',
-  BRANCHES: 'edudiscovery_user_branches',
-} as const;
 
 export const DEFAULT_COUNSELING_PREFS: CounselingPreferences = {
   rank: '25000',

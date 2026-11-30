@@ -57,7 +57,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/srm-ap.jpg",
+    "image": "/images/colleges/srm-ap.webp",
     "website": "https://srm-ap.edu.in",
     "about": "SRM University AP (SRM AP) is a premier Deemed / Private institution located in Amaravati, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A++' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -356,7 +356,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/vit-ap.jpg",
+    "image": "/images/colleges/vit-ap.webp",
     "website": "https://vit-ap.edu.in",
     "about": "VIT-AP University (VIT-AP) is a premier Deemed / Private institution located in Amaravati, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A++' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -655,7 +655,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/gitam.jpg",
+    "image": "/images/colleges/gitam.webp",
     "website": "https://gitam.edu.in",
     "about": "GITAM University (GITAM) is a premier Deemed / Private institution located in Visakhapatnam, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -930,7 +930,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/kl-university.jpg",
+    "image": "/images/colleges/kl-university.webp",
     "website": "https://kl-university.edu.in",
     "about": "KL University (KLEF) (KLU) is a premier Deemed / Private institution located in Vijayawada, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A++' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -1205,7 +1205,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/vignan-university.jpg",
+    "image": "/images/colleges/vignan-university.webp",
     "website": "https://vignan-university.edu.in",
     "about": "Vignan University (Vignan) is a premier Deemed / Private institution located in Guntur, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -1480,7 +1480,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/amrita-ap.jpg",
+    "image": "/images/colleges/amrita-ap.webp",
     "website": "https://amrita-ap.edu.in",
     "about": "Amrita Vishwa Vidyapeetham – AP (Amrita AP) is a premier Deemed / Private institution located in Amaravati, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A++' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -1755,7 +1755,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/nri-institute.jpg",
+    "image": "/images/colleges/nri-institute.webp",
     "website": "https://nri-institute.edu.in",
     "about": "Dr. RVR NRI University (NRIU) is a premier Deemed / Private institution located in Vijayawada, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -2024,7 +2024,7 @@ export const universities: University[] = [
       "Economics",
       "Data Science"
     ],
-    "image": "/images/colleges/krea-university-sri-city.jpg",
+    "image": "/images/colleges/krea-university-sri-city.webp",
     "website": "https://krea-university.edu.in",
     "about": "Krea University (Krea) is a premier Deemed / Private institution located in Sri City, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -2278,7 +2278,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/centurion-university-vizianagaram.jpg",
+    "image": "/images/colleges/centurion-university-vizianagaram.webp",
     "website": "https://centurion-university.edu.in",
     "about": "Centurion University (CUTM) (CUTM AP) is a premier Deemed / Private institution located in Vizianagaram, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -2553,7 +2553,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/annamacharya-university-rajampet.jpg",
+    "image": "/images/colleges/annamacharya-university-rajampet.webp",
     "website": "https://annamacharya-universitypet.edu.in",
     "about": "Annamacharya University (Annamacharya) is a premier Deemed / Private institution located in Rajampet, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -2822,7 +2822,7 @@ export const universities: University[] = [
       "Sciences",
       "Management"
     ],
-    "image": "/images/colleges/sssihl-prasanthi-nilayam.jpg",
+    "image": "/images/colleges/sssihl-prasanthi-nilayam.webp",
     "website": "https://sssihl-prasanthi-nilayam.edu.in",
     "about": "Sri Sathya Sai Institute (SSSIHL) (SSSIHL) is a premier Deemed / Free Trust institution located in Prasanthi Nilayam, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A++' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -3076,7 +3076,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/vr-siddhartha.jpg",
+    "image": "/images/colleges/vr-siddhartha.webp",
     "website": "https://vr-siddhartha.edu.in",
     "about": "V.R. Siddhartha Engineering College (VRSEC) is a premier Autonomous / APHERMC institution located in Vijayawada, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -3511,7 +3511,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/gvpce-visakhapatnam.jpg",
+    "image": "/images/colleges/gvpce-visakhapatnam.webp",
     "website": "https://gvpce.edu.in",
     "about": "Gayatri Vidya Parishad (GVPCE) (GVPCE) is a premier Autonomous / APHERMC institution located in Visakhapatnam, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -3946,7 +3946,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/rvrjcce-guntur.jpg",
+    "image": "/images/colleges/rvrjcce-guntur.webp",
     "website": "https://rvrjcce.edu.in",
     "about": "RVR & JC College of Engineering (RVR&JC) is a premier Autonomous / APHERMC institution located in Guntur, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -4280,7 +4280,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/gmrit-rajam.jpg",
+    "image": "/images/colleges/gmrit-rajam.webp",
     "website": "https://gmrit.edu.in",
     "about": "GMR Institute of Technology (GMRIT) is a premier Autonomous / APHERMC institution located in Rajam, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -4544,7 +4544,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/lbrce-mylavaram.jpg",
+    "image": "/images/colleges/lbrce-mylavaram.webp",
     "website": "https://lbrce.edu.in",
     "about": "Lakireddy Bali Reddy College of Engg. (LBRCE) is a premier Autonomous / APHERMC institution located in Mylavaram, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -4775,7 +4775,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/bec-bapatla.jpg",
+    "image": "/images/colleges/bec-bapatla.webp",
     "website": "https://bec.edu.in",
     "about": "Bapatla Engineering College (BEC) is a premier Autonomous / APHERMC institution located in Bapatla, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -5050,7 +5050,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/vitb-bhimavaram.jpg",
+    "image": "/images/colleges/vitb-bhimavaram.webp",
     "website": "https://vitb.edu.in",
     "about": "Vishnu Institute of Technology (VITB) is a premier Autonomous / APHERMC institution located in Bhimavaram, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A++' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -5325,7 +5325,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/vvit-guntur.jpg",
+    "image": "/images/colleges/vvit-guntur.webp",
     "website": "https://vvit.edu.in",
     "about": "Vasireddy Venkatadri Inst. of Tech. (VVIT) is a premier Autonomous / APHERMC institution located in Guntur, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -5600,7 +5600,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/gec-gudlavalleru.jpg",
+    "image": "/images/colleges/gec-gudlavalleru.webp",
     "website": "https://gec-gudlavalleru.edu.in",
     "about": "Seshadri Rao Gudlavalleru Engg. College (GEC) is a premier Autonomous / APHERMC institution located in Gudlavalleru, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -5875,7 +5875,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/srkrec-bhimavaram.jpg",
+    "image": "/images/colleges/srkrec-bhimavaram.webp",
     "website": "https://srkrec.edu.in",
     "about": "Sagi Ramakrishnam Raju Engg. College (SRKR) is a premier Autonomous / APHERMC institution located in Bhimavaram, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -6140,7 +6140,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/aitam-tekkali.jpg",
+    "image": "/images/colleges/aitam-tekkali.webp",
     "website": "https://aitam-tekkali.edu.in",
     "about": "Aditya Inst. of Tech. and Mgmt. (AITAM) is a premier Autonomous / APHERMC institution located in Tekkali, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -6415,7 +6415,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/svecw-bhimavaram.jpg",
+    "image": "/images/colleges/svecw-bhimavaram.webp",
     "website": "https://svecw.edu.in",
     "about": "Shri Vishnu Engg. College for Women (SVECW) is a premier Autonomous / APHERMC institution located in Bhimavaram, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -6690,7 +6690,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/nec-narasaraopeta.jpg",
+    "image": "/images/colleges/nec-narasaraopeta.webp",
     "website": "https://nec.edu.in",
     "about": "Narasaraopeta Engineering College (NEC) is a premier Autonomous / APHERMC institution located in Narasaraopeta, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -6965,7 +6965,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/pec-surampalem.jpg",
+    "image": "/images/colleges/pec-surampalem.webp",
     "website": "https://pec.edu.in",
     "about": "Pragati Engineering College (PEC) is a premier Autonomous / APHERMC institution located in Surampalem, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -7240,7 +7240,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/aliet-vijayawada.jpg",
+    "image": "/images/colleges/aliet-vijayawada.webp",
     "website": "https://aliet.edu.in",
     "about": "Andhra Loyola Inst. of Engg. & Tech. (ALIET) is a premier Autonomous / APHERMC institution located in Vijayawada, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -7515,7 +7515,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/mvgrce-vizianagaram.jpg",
+    "image": "/images/colleges/mvgrce-vizianagaram.webp",
     "website": "https://mvgrce.edu.in",
     "about": "MVGR College of Engineering (MVGRCE) is a premier Autonomous / APHERMC institution located in Vizianagaram, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -7746,7 +7746,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/liet-rajam.jpg",
+    "image": "/images/colleges/liet-rajam.webp",
     "website": "https://liet.edu.in",
     "about": "Lendi Inst. of Engg. and Technology (LIET) is a premier Autonomous / APHERMC institution located in Rajam, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -8021,7 +8021,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/qiscet-ongole.jpg",
+    "image": "/images/colleges/qiscet-ongole.webp",
     "website": "https://qiscet.edu.in",
     "about": "QIS College of Engg. and Tech. (QISCET) is a premier Autonomous / APHERMC institution located in Ongole, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -8296,7 +8296,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/kiet-kakinada.jpg",
+    "image": "/images/colleges/kiet-kakinada.webp",
     "website": "https://kiet.edu.in",
     "about": "Kakinada Inst. of Engg. and Tech. (KIET) is a premier Affiliated / APHERMC institution located in Kakinada, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'B++' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -8571,7 +8571,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/pvpsit-vijayawada.jpg",
+    "image": "/images/colleges/pvpsit-vijayawada.webp",
     "website": "https://pvpsit.edu.in",
     "about": "Prasad V Potluri Siddhartha Inst. of Tech. (PVPSIT) is a premier Autonomous / APHERMC institution located in Vijayawada, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -8846,7 +8846,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/raghu-engineering-visakhapatnam.jpg",
+    "image": "/images/colleges/raghu-engineering-visakhapatnam.webp",
     "website": "https://raghu-engineering.edu.in",
     "about": "Raghu Engineering College (REC) is a premier Autonomous / APHERMC institution located in Visakhapatnam, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -9121,7 +9121,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/sietk-puttur.jpg",
+    "image": "/images/colleges/sietk-puttur.webp",
     "website": "https://sietk.edu.in",
     "about": "Siddharth Inst. of Engg. & Tech. (SIETK) is a premier Autonomous / APHERMC institution located in Puttur, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -9396,7 +9396,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/svec-tadepalligudem.jpg",
+    "image": "/images/colleges/svec-tadepalligudem.webp",
     "website": "https://svec.edu.in",
     "about": "Sri Vasavi Engineering College (SVEC) is a premier Autonomous / APHERMC institution located in Tadepalligudem, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -9671,7 +9671,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/svce-tirupati.jpg",
+    "image": "/images/colleges/svce-tirupati.webp",
     "website": "https://svce.edu.in",
     "about": "Sri Venkateswara College of Engg. (SVCE) is a premier Autonomous / APHERMC institution located in Tirupati, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -9946,7 +9946,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/aec-surampalem.jpg",
+    "image": "/images/colleges/aec-surampalem.webp",
     "website": "https://aec.edu.in",
     "about": "Aditya Engineering College (AEC) is a premier Autonomous / APHERMC institution located in Surampalem, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -10177,7 +10177,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/andhra-university.jpg",
+    "image": "/images/colleges/andhra-university.webp",
     "website": "https://andhra-university.edu.in",
     "about": "Andhra University (AU) is a premier State Govt University institution located in Visakhapatnam, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A++' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -10614,7 +10614,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/sv-university.jpg",
+    "image": "/images/colleges/sv-university.webp",
     "website": "https://sv-university.edu.in",
     "about": "Sri Venkateswara University (SVU) is a premier State Govt University institution located in Tirupati, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -11017,7 +11017,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/jntuk.jpg",
+    "image": "/images/colleges/jntuk.webp",
     "website": "https://jntuk.edu.in",
     "about": "JNTU Kakinada (JNTUK) is a premier State Technical Univ institution located in Kakinada, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -11454,7 +11454,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/jntua-anantapur.jpg",
+    "image": "/images/colleges/jntua-anantapur.webp",
     "website": "https://jntua.edu.in",
     "about": "JNTU Anantapur (JNTUA) is a premier State Technical Univ institution located in Anantapur, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -11821,7 +11821,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/acharya-nagarjuna-university.jpg",
+    "image": "/images/colleges/acharya-nagarjuna-university.webp",
     "website": "https://acharya-nagarjuna-university.edu.in",
     "about": "Acharya Nagarjuna University (ANU) is a premier State Govt University institution located in Guntur, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -12096,7 +12096,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/aknu-rajamahendravaram.jpg",
+    "image": "/images/colleges/aknu-rajamahendravaram.webp",
     "website": "https://aknuahendravaram.edu.in",
     "about": "Adikavi Nannaya University (AKNU) is a premier State Govt University institution located in Rajamahendravaram, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'B' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -12371,7 +12371,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/sku-anantapur.jpg",
+    "image": "/images/colleges/sku-anantapur.webp",
     "website": "https://sku.edu.in",
     "about": "Sri Krishnadevaraya University (SKU) is a premier State Govt University institution located in Anantapur, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'B' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -12640,7 +12640,7 @@ export const universities: University[] = [
       "Sciences",
       "Humanities"
     ],
-    "image": "/images/colleges/yvu-kadapa.jpg",
+    "image": "/images/colleges/yvu-kadapa.webp",
     "website": "https://yvu-kadapa.edu.in",
     "about": "Yogi Vemana University (YVU) is a premier State Govt University institution located in Kadapa, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -12888,7 +12888,7 @@ export const universities: University[] = [
       "MBA",
       "MCA"
     ],
-    "image": "/images/colleges/vsu-nellore.jpg",
+    "image": "/images/colleges/vsu-nellore.webp",
     "website": "https://vsu.edu.in",
     "about": "Vikrama Simhapuri University (VSU) is a premier State Govt University institution located in Nellore, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'B' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -13136,7 +13136,7 @@ export const universities: University[] = [
       "Sciences",
       "Arts"
     ],
-    "image": "/images/colleges/ru-kurnool.jpg",
+    "image": "/images/colleges/ru-kurnool.webp",
     "website": "https://ru.edu.in",
     "about": "Rayalaseema University (RU) is a premier State Govt University institution located in Kurnool, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'B' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -13386,7 +13386,7 @@ export const universities: University[] = [
       "Pharmacy",
       "Nursing"
     ],
-    "image": "/images/colleges/spmvv-tirupati.jpg",
+    "image": "/images/colleges/spmvv-tirupati.webp",
     "website": "https://spmvv.edu.in",
     "about": "Sri Padmavati Mahila Visvavidyalayam (SPMVV) is a premier State Women's Univ institution located in Tirupati, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -13643,7 +13643,7 @@ export const universities: University[] = [
       "Mechanical",
       "Civil"
     ],
-    "image": "/images/colleges/rgukt-ap.jpg",
+    "image": "/images/colleges/rgukt-ap.webp",
     "website": "https://rgukt-ap.edu.in",
     "about": "RGUKT – AP (IIIT Nuzvid) (RGUKT) is a premier State Govt Residential institution located in Nuzvid, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'B+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -13898,7 +13898,7 @@ export const universities: University[] = [
       "MBA",
       "Pharmacy"
     ],
-    "image": "/images/colleges/krishna-university-machilipatnam.jpg",
+    "image": "/images/colleges/krishna-university-machilipatnam.webp",
     "website": "https://krishna-university.edu.in",
     "about": "Krishna University (KRU) is a premier State Govt University institution located in Machilipatnam, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'B+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -14146,7 +14146,7 @@ export const universities: University[] = [
       "MBA",
       "MCA"
     ],
-    "image": "/images/colleges/dravidian-university-kuppam.jpg",
+    "image": "/images/colleges/dravidian-university-kuppam.webp",
     "website": "https://dravidian-university.edu.in",
     "about": "Dravidian University (DU) is a premier State Govt University institution located in Kuppam, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'B' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -14394,7 +14394,7 @@ export const universities: University[] = [
       "BDS",
       "B.Sc Nursing"
     ],
-    "image": "/images/colleges/ntruhs-vijayawada.jpg",
+    "image": "/images/colleges/ntruhs-vijayawada.webp",
     "website": "https://ntruhs.edu.in",
     "about": "Dr. NTR University of Health Sciences (NTRUHS) is a premier Govt Medical Univ institution located in Vijayawada, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -14640,7 +14640,7 @@ export const universities: University[] = [
       "MD/MS",
       "DM/M.Ch"
     ],
-    "image": "/images/colleges/amc-visakhapatnam.jpg",
+    "image": "/images/colleges/amc-visakhapatnam.webp",
     "website": "https://amc.edu.in",
     "about": "Andhra Medical College (AMC) is a premier Govt Medical College institution located in Visakhapatnam, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -14879,7 +14879,7 @@ export const universities: University[] = [
       "MD/MS",
       "Super Specialty"
     ],
-    "image": "/images/colleges/gmc-guntur.jpg",
+    "image": "/images/colleges/gmc-guntur.webp",
     "website": "https://gmc.edu.in",
     "about": "Guntur Medical College (GMC) is a premier Govt Medical College institution located in Guntur, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -15116,7 +15116,7 @@ export const universities: University[] = [
       "MBBS",
       "MD/MS"
     ],
-    "image": "/images/colleges/rmc-kakinada.jpg",
+    "image": "/images/colleges/rmc-kakinada.webp",
     "website": "https://rmc.edu.in",
     "about": "Rangaraya Medical College (RMC) is a premier Govt Medical College institution located in Kakinada, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -15346,7 +15346,7 @@ export const universities: University[] = [
       "MBBS",
       "MD/MS"
     ],
-    "image": "/images/colleges/gsmc-vijayawada.jpg",
+    "image": "/images/colleges/gsmc-vijayawada.webp",
     "website": "https://gsmc.edu.in",
     "about": "Govt. Siddhartha Medical College (GSMC) is a premier Govt Medical College institution located in Vijayawada, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -15578,7 +15578,7 @@ export const universities: University[] = [
       "B.Tech Agri Engg",
       "M.Sc Agri"
     ],
-    "image": "/images/colleges/angrau-guntur.jpg",
+    "image": "/images/colleges/angrau-guntur.webp",
     "website": "https://angrau.edu.in",
     "about": "Acharya N.G. Ranga Agri University (ANGRAU) is a premier State Agri University institution located in Guntur, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -15817,7 +15817,7 @@ export const universities: University[] = [
       "B.Tech Dairy",
       "B.F.Sc"
     ],
-    "image": "/images/colleges/svvu-tirupati.jpg",
+    "image": "/images/colleges/svvu-tirupati.webp",
     "website": "https://svvu.edu.in",
     "about": "Sri Venkateswara Veterinary Univ. (SVVU) is a premier State Vet University institution located in Tirupati, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -16056,7 +16056,7 @@ export const universities: University[] = [
       "LL.M",
       "Ph.D"
     ],
-    "image": "/images/colleges/dsnlu-visakhapatnam.jpg",
+    "image": "/images/colleges/dsnlu-visakhapatnam.webp",
     "website": "https://dsnlu.edu.in",
     "about": "Damodaram Sanjivayya National Law Univ. (DSNLU) is a premier National Law Univ institution located in Visakhapatnam, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -16301,7 +16301,7 @@ export const universities: University[] = [
       "MCA",
       "MBA"
     ],
-    "image": "/images/colleges/andhra-loyola-college-vijayawada.jpg",
+    "image": "/images/colleges/andhra-loyola-college-vijayawada.webp",
     "website": "https://andhra-loyola-college.edu.in",
     "about": "Andhra Loyola College (ALC) is a premier Autonomous Degree institution located in Vijayawada, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",
@@ -16567,7 +16567,7 @@ export const universities: University[] = [
       "MCA",
       "MBA"
     ],
-    "image": "/images/colleges/pbsiddhartha-college-vijayawada.jpg",
+    "image": "/images/colleges/pbsiddhartha-college-vijayawada.webp",
     "website": "https://pbsiddhartha-college.edu.in",
     "about": "PB Siddhartha College of Arts & Sci. (PB Siddhartha) is a premier Autonomous Degree institution located in Vijayawada, Andhra Pradesh. Approved by AICTE / UGC and holding NAAC 'A+' accreditation, it offers undergraduate and postgraduate technical programs with Category-A Convenor seats filled via AP EAPCET.",
     "lastVerified": "2026-10-15",

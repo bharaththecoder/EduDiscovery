@@ -38,6 +38,7 @@ import {
 } from 'recharts';
 import { University, Facility } from '@/types';
 import { computeROI, computeValueScore } from '@/utils/intelligenceEngine';
+import { formatINR, formatLPA, copyToClipboard } from '@/utils/formatters';
 import { useToast } from '@/contexts/ToastContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { updatePageMetadata } from '@/services/metadataService';
@@ -142,28 +143,14 @@ export default function ComparePage() {
       report += `   - Admission Channel: ${app?.channelDisplayName || 'APSCHE Convenor Quota'}\n`;
       report += `   - NAAC: ${c.naac} | NIRF: ${c.nirf || 'N/A'}\n`;
       report += `   - ROI Score: ${computeROI(c)}/10 | Value Score: ${computeValueScore(c)}/10\n`;
-      report += `   - Avg Package: ₹${((c.avgPackage || 500000) / 100000).toFixed(1)} LPA\n`;
-      report += `   - Minimum Tuition Fee: ₹${minFee.toLocaleString()}/yr\n\n`;
+      report += `   - Avg Package: ${formatLPA(c.avgPackage || 0)}\n`;
+      report += `   - Minimum Tuition Fee: ${formatINR(minFee)}/yr\n\n`;
     });
 
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(report);
-      } else {
-        const textArea = document.createElement("textarea");
-        textArea.value = report;
-        textArea.style.position = "fixed";
-        textArea.style.left = "-999999px";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        const successful = document.execCommand('copy');
-        document.body.removeChild(textArea);
-        if (!successful) throw new Error('Fallback execCommand copy failed');
-      }
+    const copied = await copyToClipboard(report);
+    if (copied) {
       showToast('Comparison summary copied to clipboard', 'success');
-    } catch (err) {
-      console.error('Clipboard copy error:', err);
+    } else {
       showToast('Could not copy report to clipboard', 'error');
     }
   };
@@ -520,12 +507,12 @@ export default function ComparePage() {
                       </div>
                       <div className="flex justify-between items-center text-xs">
                         <span className="text-muted-foreground font-medium">Average Package:</span>
-                        <span className="font-bold text-foreground">₹{((selected.avgPackage || 500000) / 100000).toFixed(1)} LPA</span>
+                        <span className="font-bold text-foreground">{formatLPA(selected.avgPackage || 0)}</span>
                       </div>
                       <div className="flex justify-between items-center text-xs">
                         <span className="text-muted-foreground font-medium">Highest Package:</span>
                         <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                          {selected.topRecruiters?.[0]?.package || (selected.avgPackage ? `₹${((selected.avgPackage * 1.8) / 100000).toFixed(1)} LPA` : '₹12.0 LPA')}
+                          {selected.topRecruiters?.[0]?.package || (selected.avgPackage ? formatLPA(selected.avgPackage * 1.8) : '₹12.0 LPA')}
                         </span>
                       </div>
                       <div className="flex justify-between items-center text-xs">

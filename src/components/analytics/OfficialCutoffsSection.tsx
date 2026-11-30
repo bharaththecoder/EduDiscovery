@@ -23,24 +23,14 @@ import {
 } from '@/services/officialCutoffService';
 import { getAdmissionApplicability, InstitutionAdmissionApplicability } from '@/data/admissionApplicability';
 
+import { EAPCET_CATEGORY_TABS as CATEGORY_TABS } from '@/constants/counseling';
+
 export interface OfficialCutoffsSectionProps {
   collegeId: string;
   collegeName: string;
   collegeCode?: string;
   defaultRegion?: string;
 }
-
-const CATEGORY_TABS: Array<{ key: ReservationCategory; label: string }> = [
-  { key: 'OC', label: 'OC (Open Competition)' },
-  { key: 'OC_EWS', label: 'OC-EWS' },
-  { key: 'BCA', label: 'BC-A' },
-  { key: 'BCB', label: 'BC-B' },
-  { key: 'BCC', label: 'BC-C' },
-  { key: 'BCD', label: 'BC-D' },
-  { key: 'BCE', label: 'BC-E' },
-  { key: 'SC', label: 'SC' },
-  { key: 'ST', label: 'ST' },
-];
 
 export const OfficialCutoffsSection: React.FC<OfficialCutoffsSectionProps> = ({
   collegeId,

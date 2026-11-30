@@ -6,6 +6,7 @@ import UniversityCard from '@/components/cards/UniversityCard';
 import { MagneticButton } from '@/components/Animation3DComponents';
 import CampusMapExplorer from '@/components/map/CampusMapExplorer';
 import { useUniversities } from '@/contexts/UniversityContext';
+import { STORAGE_KEYS } from '@/constants/storageKeys';
 
 const CITIES = ['Amaravati', 'Visakhapatnam', 'Vijayawada', 'Guntur', 'Kakinada', 'Tirupati'];
 const BRANCHES = ['Engineering', 'Medical', 'Arts', 'Law', 'Business', 'Sciences', 'Pharmacy'];
@@ -57,7 +58,7 @@ export default function SearchPage() {
     const urlCities = searchParams.get('cities');
     if (urlCities) return urlCities.split(',').filter(Boolean);
     try {
-      const stored = sessionStorage.getItem('edudiscovery_search_cities');
+      const stored = sessionStorage.getItem(STORAGE_KEYS.SEARCH_CITIES);
       return stored ? JSON.parse(stored) : [];
     } catch {
       return [];
@@ -67,7 +68,7 @@ export default function SearchPage() {
     const urlBranches = searchParams.get('branches');
     if (urlBranches) return urlBranches.split(',').filter(Boolean);
     try {
-      const stored = sessionStorage.getItem('edudiscovery_search_branches');
+      const stored = sessionStorage.getItem(STORAGE_KEYS.SEARCH_BRANCHES);
       return stored ? JSON.parse(stored) : [];
     } catch {
       return [];
@@ -78,7 +79,7 @@ export default function SearchPage() {
 
   const [viewMode, setViewMode] = useState<'grid' | 'map'>(() => {
     try {
-      return (localStorage.getItem('search_view_mode') as 'grid' | 'map') || 'grid';
+      return (localStorage.getItem(STORAGE_KEYS.SEARCH_VIEW_MODE) as 'grid' | 'map') || 'grid';
     } catch {
       return 'grid';
     }
@@ -87,7 +88,7 @@ export default function SearchPage() {
   const handleViewModeChange = (mode: 'grid' | 'map') => {
     setViewMode(mode);
     try {
-      localStorage.setItem('search_view_mode', mode);
+      localStorage.setItem(STORAGE_KEYS.SEARCH_VIEW_MODE, mode);
     } catch {}
   };
 
@@ -101,11 +102,11 @@ export default function SearchPage() {
   }, [query]);
 
   useEffect(() => {
-    sessionStorage.setItem('edudiscovery_search_cities', JSON.stringify(activeCities));
+    sessionStorage.setItem(STORAGE_KEYS.SEARCH_CITIES, JSON.stringify(activeCities));
   }, [activeCities]);
 
   useEffect(() => {
-    sessionStorage.setItem('edudiscovery_search_branches', JSON.stringify(activeBranches));
+    sessionStorage.setItem(STORAGE_KEYS.SEARCH_BRANCHES, JSON.stringify(activeBranches));
   }, [activeBranches]);
 
   // Restore scroll position when returning from detail page

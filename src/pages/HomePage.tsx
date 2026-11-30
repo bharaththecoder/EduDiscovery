@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { Search, Sparkles, ListOrdered, ChevronRight, ExternalLink, Calendar, Clock, ShieldCheck, LayoutGrid, Newspaper, Zap, Heart, BarChart2, GraduationCap, Laptop, Banknote, MapPin } from 'lucide-react';
+import { Search, ListOrdered, ChevronRight, ExternalLink, Calendar, Clock, ShieldCheck, LayoutGrid, Newspaper, Zap, Heart, BarChart2, GraduationCap } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
 import { newsArticles } from '@/data/news';
@@ -14,63 +14,27 @@ import { HolographicBadge, MagneticButton, NeonCard } from '@/components/Animati
 import { parseRankToNumber, computeFitScore, getIntelligenceScores } from '@/utils/intelligenceEngine';
 import { getRecommendations, QuizAnswers } from '@/utils/quizAgent';
 import CounselorChatWidget from '@/components/ai/CounselorChatWidget';
+import ModalSheet from '@/components/ui/ModalSheet';
+import { STORAGE_KEYS } from '@/constants/storageKeys';
 
 // ─── News Modal ───────────────────────────────────────────────
 function NewsModal({ article, onClose }: { article: NewsArticle; onClose: () => void }) {
-  useEffect(() => {
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
-  }, []);
-
   const contentText = article.content || article.summary || '';
   const paragraphs = contentText.split('\n\n').filter(Boolean);
 
   return (
-    <div 
-      className="overlay" 
-      onClick={onClose}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 99999,
-        background: 'rgba(0, 0, 0, 0.6)',
-        backdropFilter: 'blur(8px)',
-        WebkitBackdropFilter: 'blur(8px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '16px',
-        animation: 'fadeIn 0.2s ease-out'
+    <ModalSheet
+      onClose={onClose}
+      maxWidth={640}
+      ariaLabel={article.title}
+      contentStyle={{
+        padding: '28px 24px',
+        borderRadius: '24px',
+        boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
+        border: '1.5px solid var(--border)',
       }}
     >
-      <div 
-        className="modal-sheet" 
-        onClick={e => e.stopPropagation()} 
-        style={{ 
-          position: 'relative', 
-          maxHeight: '85vh', 
-          maxWidth: '640px', 
-          width: '100%',
-          borderRadius: '24px',
-          padding: '28px 24px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
-          overflowY: 'auto',
-          background: 'var(--surface)',
-          border: '1.5px solid var(--border)'
-        }}
-      >
-        <button onClick={onClose} style={{
-          position: 'absolute', top: '16px', right: '16px',
-          background: 'var(--primary-light)', color: 'var(--primary)',
-          width: '32px', height: '32px', borderRadius: '50%',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px',
-          border: 'none', cursor: 'pointer'
-        }}>×</button>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px', flexWrap: 'wrap', paddingRight: '38px' }}>
           <NeonCard style={{ background: article.categoryColor + '15', color: article.categoryColor, fontSize: '11px', fontWeight: '800', letterSpacing: '1px', padding: '4px 10px', borderRadius: '8px' }}>
             {article.category}
           </NeonCard>
@@ -125,8 +89,7 @@ function NewsModal({ article, onClose }: { article: NewsArticle; onClose: () => 
             APSCHE Portal <ExternalLink size={14} />
           </a>
         </div>
-      </div>
-    </div>
+    </ModalSheet>
   );
 }
 
@@ -192,7 +155,7 @@ export default function Home() {
 
   const [recentViews, setRecentViews] = useState<ActivityEvent[]>([]);
   const [quickRank, setQuickRank] = useState<string>(() => {
-    const cachedRank = localStorage.getItem('edudiscovery_user_rank');
+    const cachedRank = localStorage.getItem(STORAGE_KEYS.RANK);
     if (cachedRank) return cachedRank;
     const r = currentUser?.quizResults?.answers?.rank;
     return r ? String(parseRankToNumber(r)) : '';
@@ -200,23 +163,23 @@ export default function Home() {
 
   // Keep quickRank updated if external rank changes, but do NOT override if the user already entered or customized it in localStorage
   useEffect(() => {
-    const cachedRank = localStorage.getItem('edudiscovery_user_rank');
+    const cachedRank = localStorage.getItem(STORAGE_KEYS.RANK);
     if (cachedRank) {
       setQuickRank(cachedRank);
     } else if (currentUser?.quizResults?.answers?.rank) {
       const r = String(parseRankToNumber(currentUser.quizResults.answers.rank));
       setQuickRank(r);
-      localStorage.setItem('edudiscovery_user_rank', r);
+      localStorage.setItem(STORAGE_KEYS.RANK, r);
     }
-  }, [currentUser?.id]);
+  }, [currentUser?.id, currentUser?.quizResults?.answers?.rank]);
 
   const handleRankChange = (newVal: string) => {
     const sanitized = newVal.replace(/[^0-9]/g, '');
     setQuickRank(sanitized);
     if (sanitized) {
-      localStorage.setItem('edudiscovery_user_rank', sanitized);
+      localStorage.setItem(STORAGE_KEYS.RANK, sanitized);
     } else {
-      localStorage.removeItem('edudiscovery_user_rank');
+      localStorage.removeItem(STORAGE_KEYS.RANK);
     }
   };
 
@@ -224,7 +187,7 @@ export default function Home() {
     e.preventDefault();
     if (quickRank) {
       const numRank = parseRankToNumber(quickRank);
-      localStorage.setItem('edudiscovery_user_rank', String(numRank));
+      localStorage.setItem(STORAGE_KEYS.RANK, String(numRank));
       navigate(`/web-options?rank=${numRank}`);
     } else {
       navigate('/web-options');
@@ -240,7 +203,7 @@ export default function Home() {
     let quizAnswers = currentUser?.quizResults?.answers;
     if (!quizAnswers || Object.keys(quizAnswers).length === 0) {
       try {
-        const cachedRaw = localStorage.getItem('edudiscovery_quiz_answers');
+        const cachedRaw = localStorage.getItem(STORAGE_KEYS.QUIZ_ANSWERS);
         if (cachedRaw) {
           quizAnswers = JSON.parse(cachedRaw);
         }
@@ -287,7 +250,7 @@ export default function Home() {
       const answers = currentUser?.quizResults?.answers;
       const completedAt = currentUser?.quizResults?.completedAt;
       const skipped = currentUser?.quizResults?.skipped;
-      const cachedCompleted = localStorage.getItem('edudiscovery_quiz_completed') === 'true';
+      const cachedCompleted = localStorage.getItem(STORAGE_KEYS.QUIZ_COMPLETED) === 'true';
       const hasCompleted = Boolean(
         (completedAt && (skipped || (answers && Object.keys(answers).length > 0))) || cachedCompleted
       );
@@ -320,7 +283,7 @@ export default function Home() {
     return () => {
       isCancelled = true;
     };
-  }, [currentUser?.id]);
+  }, [currentUser?.id, currentUser?.quizResults?.answers?.rank]);
 
   const recentViewsColleges = useMemo(() => {
     if (loadingColleges || universities.length === 0 || recentViews.length === 0) return [];

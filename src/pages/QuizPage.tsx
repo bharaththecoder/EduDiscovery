@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Award, Compass, HelpCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Award, Compass } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
 import { useUniversities } from '@/contexts/UniversityContext';
@@ -148,23 +148,6 @@ export default function QuizPage() {
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  const handleSkip = async () => {
-    const defaultAnswers = { rank: '20000', budget: '₹75k – ₹1.5l (budget)' };
-    if (currentUser?.id) {
-      await updateUserDoc({
-        quizResults: {
-          skipped: true,
-          completedAt: new Date().toISOString(),
-          answers: defaultAnswers,
-          topMatches: [],
-        },
-      });
-    }
-    localStorage.setItem('edudiscovery_quiz_completed', 'true');
-    localStorage.setItem('edudiscovery_quiz_answers', JSON.stringify(defaultAnswers));
-    navigate('/home');
   };
 
   return (

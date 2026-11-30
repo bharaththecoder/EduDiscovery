@@ -3,17 +3,19 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Home, Search, ListOrdered, Scale, Heart } from 'lucide-react';
 import { motion, useMotionValue, useSpring, useVelocity, useTransform, AnimatePresence } from 'framer-motion';
 import { useWishlist } from '@/contexts/WishlistContext';
-import { useDeviceTier } from '@/utils/deviceTier';
+import { useDeviceTier, useFpsTarget } from '@/utils/deviceTier';
 
 export default function BottomNav() {
   const navigate = useNavigate();
   const location = useLocation();
   const { wishlist } = useWishlist();
   const deviceTier = useDeviceTier();
+  const fpsTarget = useFpsTarget();
   const pathname = location.pathname;
 
   const navRef = useRef<HTMLElement>(null);
   const justScrubbedRef = useRef(false);
+  const lastScrubIdxRef = useRef<number | null>(null);
   const dragStateRef = useRef<{
     active: boolean;
     isScrubbing: boolean;
@@ -21,6 +23,10 @@ export default function BottomNav() {
     startY: number;
     pointerId: number;
     holdTimer: ReturnType<typeof setTimeout> | null;
+    navLeft: number;
+    navWidth: number;
+    itemW: number;
+    isScrollable: boolean;
   }>({
     active: false,
     isScrubbing: false,
@@ -28,12 +34,22 @@ export default function BottomNav() {
     startY: 0,
     pointerId: -1,
     holdTimer: null,
+    navLeft: 0,
+    navWidth: 0,
+    itemW: 68,
+    isScrollable: false,
   });
 
   const [scrubIndex, setScrubIndex] = useState<number | null>(null);
   const [skipNextLayoutAnim, setSkipNextLayoutAnim] = useState(false);
   const scrubX = useMotionValue(0);
-  const smoothScrubX = useSpring(scrubX, { stiffness: 580, damping: 36, mass: 0.55 });
+  const springConfig =
+    fpsTarget === 120
+      ? { stiffness: 700, damping: 38, mass: 0.45 }
+      : fpsTarget === 90
+        ? { stiffness: 640, damping: 37, mass: 0.5 }
+        : { stiffness: 560, damping: 35, mass: 0.55 };
+  const smoothScrubX = useSpring(scrubX, springConfig);
   const scrubVelocity = useVelocity(smoothScrubX);
   const scrubStretchX = useTransform(scrubVelocity, [-900, 0, 900], [1.14, 1, 1.14]);
   const [lensWidth, setLensWidth] = useState(68);
@@ -47,43 +63,64 @@ export default function BottomNav() {
   ];
 
   useEffect(() => {
+    const state = dragStateRef.current;
     return () => {
-      if (dragStateRef.current.holdTimer) {
-        clearTimeout(dragStateRef.current.holdTimer);
+      if (state.holdTimer) {
+        clearTimeout(state.holdTimer);
       }
     };
   }, []);
 
-  const updateScrubFromClientX = (clientX: number) => {
+  const cacheNavGeometry = () => {
     const nav = navRef.current;
     if (!nav) return;
     const rect = nav.getBoundingClientRect();
-    if (rect.width <= 0) return;
+    const state = dragStateRef.current;
+    state.navLeft = rect.left;
+    state.navWidth = rect.width;
+    state.itemW = rect.width > 0 ? rect.width / items.length : 68;
+    state.isScrollable = nav.scrollWidth > nav.clientWidth;
+    const targetW = Math.max(64, state.itemW + (deviceTier === 'high' ? 6 : 2));
+    setLensWidth(targetW);
+  };
 
-    const itemW = rect.width / items.length;
-    const clampedRelX = Math.max(0, Math.min(rect.width - 1, clientX - rect.left));
-    const idx = Math.min(items.length - 1, Math.max(0, Math.floor(clampedRelX / itemW)));
+  const updateScrubFromClientX = (clientX: number) => {
+    const state = dragStateRef.current;
+    if (state.navWidth <= 0) return;
 
-    const targetW = Math.max(66, itemW + 6);
-    const minX = 2;
-    const maxX = rect.width - targetW - 2;
-    const rawX = clientX - rect.left - targetW / 2;
+    const clampedRelX = Math.max(0, Math.min(state.navWidth - 1, clientX - state.navLeft));
+    const idx = Math.min(items.length - 1, Math.max(0, Math.floor(clampedRelX / state.itemW)));
 
-    // Rubber-band edge resistance when dragging beyond bar edges
-    let elasticX = rawX;
-    if (rawX < minX) {
-      elasticX = minX + (rawX - minX) * 0.25;
-    } else if (rawX > maxX) {
-      elasticX = maxX + (rawX - maxX) * 0.25;
+    if (deviceTier !== 'low') {
+      const targetW = Math.max(64, state.itemW + (deviceTier === 'high' ? 6 : 2));
+      const minX = 2;
+      const maxX = state.navWidth - targetW - 2;
+      const rawX = clientX - state.navLeft - targetW / 2;
+
+      // Rubber-band edge resistance when dragging beyond bar edges
+      let elasticX = rawX;
+      if (rawX < minX) {
+        elasticX = minX + (rawX - minX) * 0.25;
+      } else if (rawX > maxX) {
+        elasticX = maxX + (rawX - maxX) * 0.25;
+      }
+      scrubX.set(elasticX);
     }
 
-    setLensWidth(targetW);
-    scrubX.set(elasticX);
-    setScrubIndex(idx);
-
-    if (nav.scrollWidth > nav.clientWidth) {
-      const targetBtn = nav.querySelectorAll<HTMLButtonElement>('button.nav-item')[idx];
-      targetBtn?.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+    if (idx !== lastScrubIdxRef.current) {
+      lastScrubIdxRef.current = idx;
+      setScrubIndex(idx);
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try {
+          navigator.vibrate(6);
+        } catch {
+          // Ignore vibration restrictions
+        }
+      }
+      if (state.isScrollable && navRef.current) {
+        const targetBtn = navRef.current.querySelectorAll<HTMLButtonElement>('button.nav-item')[idx];
+        targetBtn?.scrollIntoView({ behavior: deviceTier === 'low' ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' });
+      }
     }
   };
 
@@ -92,6 +129,8 @@ export default function BottomNav() {
     const state = dragStateRef.current;
     if (state.holdTimer) clearTimeout(state.holdTimer);
 
+    cacheNavGeometry();
+    lastScrubIdxRef.current = null;
     state.active = true;
     state.isScrubbing = false;
     state.startX = e.clientX;
@@ -172,6 +211,7 @@ export default function BottomNav() {
 
     state.active = false;
     state.isScrubbing = false;
+    lastScrubIdxRef.current = null;
     setScrubIndex(null);
   };
 
@@ -180,7 +220,7 @@ export default function BottomNav() {
       ref={navRef}
       className="bottom-nav"
       aria-label="Mobile Navigation"
-      animate={{ scale: scrubIndex !== null ? 1.02 : 1 }}
+      animate={deviceTier === 'high' ? { scale: scrubIndex !== null ? 1.02 : 1 } : undefined}
       transition={{ type: 'spring', stiffness: 460, damping: 28 }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -190,13 +230,14 @@ export default function BottomNav() {
       {/* Inner Clipped Glass Shell (keeps backdrop blur, sheen, and directional bezel clipped while droplet pops freely) */}
       <div className="bottom-nav-glass-shell" aria-hidden="true" />
 
-      {/* Unclipped Magnified Liquid Glass Scrubbing Droplet */}
+      {/* Tier-Aware Liquid Glass Scrubbing Droplet (skipped on low-end for instant 60fps snap) */}
       <AnimatePresence>
-        {scrubIndex !== null && (
+        {scrubIndex !== null && deviceTier !== 'low' && (
           <motion.div
             aria-hidden="true"
+            className="bottom-nav-droplet-glass"
             initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1.24 }}
+            animate={{ opacity: 1, scale: deviceTier === 'high' ? 1.24 : 1.08 }}
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 480, damping: 28 }}
             style={{
@@ -208,9 +249,6 @@ export default function BottomNav() {
               x: smoothScrubX,
               scaleX: deviceTier === 'high' ? scrubStretchX : 1,
               borderRadius: '30px',
-              background: 'var(--liquid-pill-bg, var(--primary-light))',
-              border: '1px solid var(--liquid-pill-border, rgba(16, 185, 129, 0.44))',
-              boxShadow: 'var(--liquid-pill-shadow), 0 10px 28px -2px rgba(16, 185, 129, 0.38)',
               pointerEvents: 'none',
               zIndex: 0,
             }}
@@ -232,11 +270,15 @@ export default function BottomNav() {
             }}
             aria-label={label}
             aria-current={active ? 'page' : undefined}
-            whileTap={{ scale: 0.9 }}
-            animate={{
-              opacity: scrubIndex !== null && !highlighted ? 0.68 : 1,
-              scale: scrubIndex !== null && highlighted ? 1.04 : 1,
-            }}
+            whileTap={deviceTier === 'low' ? undefined : { scale: 0.9 }}
+            animate={
+              deviceTier === 'low'
+                ? undefined
+                : {
+                    opacity: scrubIndex !== null && !highlighted ? 0.68 : 1,
+                    scale: scrubIndex !== null && highlighted ? 1.04 : 1,
+                  }
+            }
             transition={{ type: 'spring', stiffness: 460, damping: 24 }}
             style={{
               minWidth: '44px',

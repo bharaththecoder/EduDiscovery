@@ -26,7 +26,7 @@ function latLngTo3D(lat: number, lng: number) {
 export default function CampusMap3D({
   universities,
   selectedCity,
-  onSelectCity,
+  onSelectCity: _onSelectCity,
   onSelectCollege,
 }: CampusMap3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);

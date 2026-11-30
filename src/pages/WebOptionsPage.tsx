@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo, useDeferredValue } from 'react';
-import { createPortal } from 'react-dom';
 import {
   Sparkles,
   ListOrdered,
@@ -23,7 +22,6 @@ import {
   Check,
   SlidersHorizontal,
   Info,
-  X
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -40,40 +38,14 @@ import {
 } from '@/utils/webOptionsEngine';
 import { parseRankToNumber } from '@/utils/intelligenceEngine';
 import { updatePageMetadata } from '@/services/metadataService';
-
-const CATEGORIES = [
-  { key: 'OC', label: 'OC (General Merit)' },
-  { key: 'EWS', label: 'EWS (10% Quota)' },
-  { key: 'BC-A', label: 'BC-A (7%)' },
-  { key: 'BC-B', label: 'BC-B (10%)' },
-  { key: 'BC-C', label: 'BC-C (1%)' },
-  { key: 'BC-D', label: 'BC-D (7%)' },
-  { key: 'BC-E', label: 'BC-E (4%)' },
-  { key: 'SC', label: 'SC (15%)' },
-  { key: 'ST', label: 'ST (6%)' },
-];
-
-const GENDERS = ['Boys / General', 'Girls (33% Quota)'];
-
-const BRANCHES = [
-  { code: 'All', label: 'All Branches' },
-  { code: 'CSE', label: 'CSE' },
-  { code: 'AI/ML/DS', label: 'AI & Data Sci' },
-  { code: 'IT', label: 'IT' },
-  { code: 'ECE', label: 'ECE' },
-  { code: 'EEE', label: 'EEE' },
-  { code: 'Mechanical', label: 'Mechanical' },
-  { code: 'Civil', label: 'Civil' },
-];
-
-const RANK_PRESETS = [
-  { label: '< 2.5K', value: 2000 },
-  { label: '5K', value: 5000 },
-  { label: '15K', value: 15000 },
-  { label: '30K', value: 30000 },
-  { label: '50K', value: 50000 },
-  { label: '80K+', value: 85000 },
-];
+import ModalSheet from '@/components/ui/ModalSheet';
+import { STORAGE_KEYS } from '@/constants/storageKeys';
+import {
+  EAPCET_CATEGORIES as CATEGORIES,
+  EAPCET_GENDERS as GENDERS,
+  EAPCET_BRANCHES as BRANCHES,
+  EAPCET_RANK_PRESETS as RANK_PRESETS,
+} from '@/constants/counseling';
 
 export default function WebOptionsPage() {
   const { universities, loading } = useUniversities();
@@ -86,7 +58,7 @@ export default function WebOptionsPage() {
   const urlRank = searchParams.get('rank');
   const userRankDefault = useMemo(() => {
     if (urlRank) return urlRank;
-    const cachedRank = localStorage.getItem('edudiscovery_user_rank');
+    const cachedRank = localStorage.getItem(STORAGE_KEYS.RANK);
     if (cachedRank) return cachedRank;
     if (currentUser?.quizResults?.answers?.rank) {
       return String(parseRankToNumber(currentUser.quizResults.answers.rank));
@@ -99,7 +71,7 @@ export default function WebOptionsPage() {
   useEffect(() => {
     if (urlRank) {
       setRankInput(urlRank);
-      localStorage.setItem('edudiscovery_user_rank', urlRank);
+      localStorage.setItem(STORAGE_KEYS.RANK, urlRank);
     }
   }, [urlRank]);
 
@@ -107,7 +79,7 @@ export default function WebOptionsPage() {
     const cleaned = val.replace(/[^0-9]/g, '');
     setRankInput(cleaned);
     if (cleaned) {
-      localStorage.setItem('edudiscovery_user_rank', cleaned);
+      localStorage.setItem(STORAGE_KEYS.RANK, cleaned);
     }
   };
 
@@ -1173,43 +1145,16 @@ export default function WebOptionsPage() {
       </div>
 
       {/* ── GOVERNMENT SOURCE VERIFICATION MODAL ── */}
-      {showSourceModal && createPortal(
-        <div style={{
-          position: 'fixed', inset: 0, zIndex: 99999,
-          background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(8px)',
-          WebkitBackdropFilter: 'blur(8px)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px'
-        }}>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 15 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 15 }}
-            style={{
-              background: 'var(--surface)',
-              border: '1px solid var(--border)',
-              borderRadius: '20px',
-              padding: '24px',
-              maxWidth: '560px',
-              width: '100%',
-              boxShadow: 'var(--shadow-lg)'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <ShieldCheck size={20} color="var(--primary)" />
-                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '800', color: 'var(--text-main)' }}>
-                  Government Data Provenance
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowSourceModal(false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
+      <ModalSheet
+        isOpen={showSourceModal}
+        onClose={() => setShowSourceModal(false)}
+        portal
+        animated
+        maxWidth={560}
+        title="Government Data Provenance"
+        icon={<ShieldCheck size={20} color="var(--primary)" />}
+        contentStyle={{ padding: '24px', borderRadius: '20px', border: '1px solid var(--border)', boxShadow: 'var(--shadow-lg)' }}
+      >
             <div style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: '1.6' }}>
               <p style={{ marginTop: 0 }}>
                 EduDiscovery's Web-Options Priority Assistant does not use synthetic formulas, artificial multipliers, or guessed cutoffs. 
@@ -1255,81 +1200,28 @@ export default function WebOptionsPage() {
                 Understood
               </button>
             </div>
-          </motion.div>
-        </div>,
-        document.body
-      )}
+      </ModalSheet>
 
       {/* ── EXPORT OPTIONS MODAL (Download vs Print) ── */}
-      {showExportModal && createPortal(
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 99999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '16px',
-            background: 'rgba(0, 0, 0, 0.65)',
-            backdropFilter: 'blur(8px)',
-            WebkitBackdropFilter: 'blur(8px)'
-          }}
-          onClick={() => setShowExportModal(false)}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 15 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 15 }}
-            onClick={e => e.stopPropagation()}
-            style={{
-              background: 'var(--surface)',
-              border: '1.5px solid var(--border)',
-              borderRadius: '24px',
-              padding: '28px',
-              maxWidth: '520px',
-              width: '100%',
-              boxShadow: 'var(--shadow-lg)'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{
-                  width: '40px', height: '40px', borderRadius: '12px',
-                  background: 'var(--primary-light)', display: 'flex',
-                  alignItems: 'center', justifyContent: 'center', color: 'var(--primary)'
-                }}>
-                  <FileText size={22} />
-                </div>
-                <div>
-                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '900', color: 'var(--text-main)' }}>
-                    Export Priority Sheet
-                  </h3>
-                  <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>
-                    Rank {parsedRank.toLocaleString()} • {activeList.length} Options Selected
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowExportModal(false)}
-                style={{
-                  background: 'var(--surface-hover)',
-                  border: 'none',
-                  borderRadius: '50%',
-                  width: '32px',
-                  height: '32px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                  color: 'var(--text-muted)'
-                }}
-              >
-                <X size={18} />
-              </button>
-            </div>
-
+      <ModalSheet
+        isOpen={showExportModal}
+        onClose={() => setShowExportModal(false)}
+        portal
+        animated
+        maxWidth={520}
+        title="Export Priority Sheet"
+        subtitle={`Rank ${parsedRank.toLocaleString()} • ${activeList.length} Options Selected`}
+        icon={
+          <div style={{
+            width: '40px', height: '40px', borderRadius: '12px',
+            background: 'var(--primary-light)', display: 'flex',
+            alignItems: 'center', justifyContent: 'center', color: 'var(--primary)'
+          }}>
+            <FileText size={22} />
+          </div>
+        }
+        contentStyle={{ padding: '28px', borderRadius: '24px', border: '1.5px solid var(--border)', boxShadow: 'var(--shadow-lg)' }}
+      >
             <p style={{ fontSize: '13.5px', color: 'var(--text-muted)', lineHeight: '1.5', margin: '0 0 20px' }}>
               Choose whether you want to save a standalone choice file to your device or open the A4 print preview:
             </p>
@@ -1427,10 +1319,25 @@ export default function WebOptionsPage() {
                 </div>
               </button>
             </div>
-          </motion.div>
-        </div>,
-        document.body
-      )}
+            <div style={{ marginTop: '16px', textAlign: 'right' }}>
+              <button
+                type="button"
+                onClick={() => setShowExportModal(false)}
+                style={{
+                  padding: '8px 16px',
+                  borderRadius: '10px',
+                  background: 'var(--bg)',
+                  color: 'var(--text-muted)',
+                  border: '1px solid var(--border)',
+                  fontWeight: '700',
+                  fontSize: '13px',
+                  cursor: 'pointer',
+                }}
+              >
+                Cancel
+              </button>
+            </div>
+      </ModalSheet>
     </div>
   );
 }

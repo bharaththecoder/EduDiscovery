@@ -5,6 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Globe, Mail, Eye, EyeOff, Sparkles, GraduationCap, Target, ArrowRight, Star, Search, ShieldCheck, ArrowLeftRight, BarChart3 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { OrbitRing, HolographicBadge, AnimatedCounter3D, NeonCard, WaveDivider, InteractiveFluidParticles, BounceIn } from '@/components/Animation3DComponents';
+import ModalSheet from '@/components/ui/ModalSheet';
 
 // ─── Animated Floating Particle ─────────────────────────────────
 function Particle({ delay, x, size, color }: { delay: number; x: string; size: number; color: string }) {
@@ -588,39 +589,13 @@ export default function Landing() {
       {/* ── EMAIL MODAL ────────────────────────────────────────────── */}
       <AnimatePresence>
         {showEmailModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="overlay"
-            onClick={() => setShowEmailModal(false)}
+          <ModalSheet
+            isOpen={showEmailModal}
+            onClose={() => setShowEmailModal(false)}
+            animated
+            ariaLabelledBy="auth-modal-title"
           >
-            <motion.div
-              initial={{ y: '100%', opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: '100%', opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-              className="modal-sheet"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="auth-modal-title"
-              onClick={e => e.stopPropagation()}
-              style={{ position: 'relative' }}
-            >
-              <button
-                onClick={() => setShowEmailModal(false)}
-                aria-label="Close dialog"
-                className="tap-target-44"
-                style={{
-                  position: 'absolute', top: '16px', right: '16px',
-                  background: 'var(--primary-light)', color: 'var(--primary)',
-                  width: '44px', height: '44px', borderRadius: '50%',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px',
-                  border: 'none', cursor: 'pointer',
-                }}
-              >×</button>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px', paddingRight: '40px' }}>
                 <div style={{
                   width: '36px', height: '36px', borderRadius: '10px',
                   background: 'var(--gradient)', display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -708,8 +683,7 @@ export default function Landing() {
                   {isSignup ? 'Sign In' : 'Sign Up'}
                 </button>
               </p>
-            </motion.div>
-          </motion.div>
+          </ModalSheet>
         )}
       </AnimatePresence>
     </div>
