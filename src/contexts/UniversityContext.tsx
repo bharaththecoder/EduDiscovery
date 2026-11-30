@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useRef } from 'r
 import { University } from '@/types';
 import { getAllColleges, getCollegeById as fetchCollegeById, clearCollegesCache } from '@/services/collegeQueries';
 import { universities as localUniversities } from '@/data/universities';
+import { normalizeCampusImageUrl } from '@/constants/assets';
 
 interface UniversityContextType {
   universities: University[];
@@ -34,8 +35,12 @@ export function UniversityProvider({ children }: { children: React.ReactNode }) 
     }
 
     try {
-      const list = await getAllColleges(forceRefresh);
-      if (list && list.length > 0) {
+      const rawList = await getAllColleges(forceRefresh);
+      if (rawList && rawList.length > 0) {
+        const list = rawList.map(u => ({
+          ...u,
+          image: normalizeCampusImageUrl(u.image),
+        }));
         setUniversities(prev => {
           // If lists are identical in length and ids, avoid replacing array reference to prevent scroll jumps
           if (prev.length === list.length && prev[0]?.id === list[0]?.id && prev[prev.length - 1]?.id === list[list.length - 1]?.id) {

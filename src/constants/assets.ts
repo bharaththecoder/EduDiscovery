@@ -1,4 +1,12 @@
 /**
+ * Normalize legacy local `.jpg` campus image paths (e.g. from Firestore) to `.webp`.
+ */
+export function normalizeCampusImageUrl(url?: string): string {
+  if (!url) return CAMPUS_FALLBACK_IMAGE;
+  return url.replace(/^(\/images\/colleges\/[a-zA-Z0-9_-]+)\.jpg$/i, '$1.webp');
+}
+
+/**
  * Shared fallback image SVG used when a campus photo fails to load or is missing.
  */
 export const CAMPUS_FALLBACK_IMAGE =

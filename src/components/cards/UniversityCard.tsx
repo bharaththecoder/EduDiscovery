@@ -4,7 +4,7 @@ import { Heart, MapPin, TrendingUp } from 'lucide-react';
 import { useWishlist } from '@/contexts/WishlistContext';
 import { useToast } from '@/contexts/ToastContext';
 import { AnimatedCounter3D } from '@/components/Animation3DComponents';
-import { CAMPUS_FALLBACK_IMAGE as FALLBACK } from '@/constants/assets';
+import { CAMPUS_FALLBACK_IMAGE as FALLBACK, normalizeCampusImageUrl } from '@/constants/assets';
 
 interface Props {
   university: any;
@@ -31,11 +31,11 @@ const UniversityCard = React.memo(({ university, compact = false, reasons = [], 
     showToast(saved ? 'Removed from wishlist' : 'Saved to wishlist', saved ? 'info' : 'success');
   };
 
-  const [imgSrc, setImgSrc] = useState(university.image || FALLBACK);
+  const [imgSrc, setImgSrc] = useState(normalizeCampusImageUrl(university.image));
   const [showAllReasons, setShowAllReasons] = useState(false);
 
   useEffect(() => {
-    setImgSrc(university.image || FALLBACK);
+    setImgSrc(normalizeCampusImageUrl(university.image));
   }, [university.image, university.id]);
 
   const location = useLocation();
