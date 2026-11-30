@@ -14,6 +14,30 @@
       },
       "oauth_client": [
         {
+          "client_id": "532876157550-4jlpu1pch6dst5m65r2capgr28mreba9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.edudiscovery.app",
+            "certificate_hash": "d64b6cce623fed0a55ff63f23f9060f690c94c01"
+          }
+        },
+        {
+          "client_id": "532876157550-8epinapdpsif41so5418f9ksm8sal4d5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.edudiscovery.app",
+            "certificate_hash": "4d8e3394c3406e9381178a7379885e0d9582e14e"
+          }
+        },
+        {
+          "client_id": "532876157550-l9g7v2ec5a1ei8aak9194nhvcm01uu2n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.edudiscovery.app",
+            "certificate_hash": "a1b9f1ff747a4b442dc02eb14f98402559ddbe42"
+          }
+        },
+        {
           "client_id": "532876157550-6l8u1tjr1ti0acid7t6t7r8jlvr3eb9u.apps.googleusercontent.com",
           "client_type": 3
         }
