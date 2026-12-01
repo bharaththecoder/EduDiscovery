@@ -87,6 +87,14 @@ export default function SearchPage() {
   });
 
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [renderLimit, setRenderLimit] = useState(12);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      React.startTransition(() => setRenderLimit(60));
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   const [viewMode, setViewMode] = useState<'grid' | 'map'>(() => {
     try {
@@ -830,7 +838,7 @@ export default function SearchPage() {
           />
         ) : displayResults.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {displayResults.map(uni => (
+            {displayResults.slice(0, renderLimit).map(uni => (
               <div 
                 key={uni.id} 
                 className="relative flex flex-col h-full transition-transform duration-200 hover:-translate-y-1"

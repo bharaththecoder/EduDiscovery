@@ -88,6 +88,14 @@ export default function WebOptionsPage() {
   };
 
   const [category, setCategory] = useState<string>('OC');
+  const [optionRenderLimit, setOptionRenderLimit] = useState(15);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      React.startTransition(() => setOptionRenderLimit(120));
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
   const [gender, setGender] = useState<string>('Boys / General');
   const [candidateRegion, setCandidateRegion] = useState<'AU' | 'SVU' | 'All'>('AU');
   const [selectedBranches, setSelectedBranches] = useState<string[]>(['All']);
@@ -1005,7 +1013,7 @@ export default function WebOptionsPage() {
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          {displayItems.map((item, idx) => {
+          {displayItems.slice(0, optionRenderLimit).map((item, idx) => {
               const originalIndex = optionIndexMap.get(item.id) ?? idx;
               const isDream = item.tier === 'Dream';
               const isTarget = item.tier === 'Target';

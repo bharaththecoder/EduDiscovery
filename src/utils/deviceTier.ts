@@ -19,12 +19,15 @@ const FPS_KEY = 'edudiscovery_fps_target';
 const CALIBRATED_KEY = 'edudiscovery_calibrated_tier';
 const TIER_CHANGE_EVENT = 'edudiscovery:device-tier-change';
 const FPS_CHANGE_EVENT = 'edudiscovery:fps-target-change';
+const REFRESH_RATE_EVENT = 'edudiscovery:refresh-rate-detected';
 
 let cachedGpuInfo: { renderer: string; gpuTier: DeviceTier | null } | null = null;
 let calibrationStarted = false;
 let batteryChecked = false;
 let inMemoryOverride: DeviceTierMode = 'auto';
 let inMemoryFpsTarget: FpsTarget = 'auto';
+let detectedRefreshRateHz: 60 | 90 | 120 | 144 = 60;
+let refreshProbeStarted = false;
 
 export function getFpsTarget(): FpsTarget {
   if (typeof window === 'undefined') return inMemoryFpsTarget;
@@ -35,6 +38,69 @@ export function getFpsTarget(): FpsTarget {
     // Ignore storage errors
   }
   return 'auto';
+}
+
+export function getEffectiveFps(
+  target: FpsTarget = getFpsTarget(),
+  detectedHz: number = detectedRefreshRateHz
+): 60 | 90 | 120 | 144 {
+  if (target === 60 || target === 90 || target === 120) return target;
+  if (detectedHz >= 135) return 144;
+  if (detectedHz >= 105) return 120;
+  if (detectedHz >= 78) return 90;
+  return 60;
+}
+
+export function applyFpsTargetAttribute(target: FpsTarget = getFpsTarget()): FpsTarget {
+  if (typeof document !== 'undefined') {
+    document.documentElement.dataset.fpsTarget = String(target);
+    document.documentElement.dataset.effectiveFps = String(getEffectiveFps(target, detectedRefreshRateHz));
+  }
+  return target;
+}
+
+export function detectDisplayRefreshRate(): void {
+  if (typeof window === 'undefined' || typeof requestAnimationFrame === 'undefined' || refreshProbeStarted) return;
+  refreshProbeStarted = true;
+  let frames = 0;
+  let startTs = 0;
+
+  const tick = (now: number) => {
+    if (frames === 0) {
+      startTs = now;
+    }
+    frames++;
+    if (frames < 18) {
+      requestAnimationFrame(tick);
+      return;
+    }
+    const elapsed = now - startTs;
+    if (elapsed > 0) {
+      const rawHz = ((frames - 1) * 1000) / elapsed;
+      const snapped: 60 | 90 | 120 | 144 =
+        rawHz >= 132 ? 144 : rawHz >= 105 ? 120 : rawHz >= 78 ? 90 : 60;
+      detectedRefreshRateHz = snapped;
+      applyFpsTargetAttribute(getFpsTarget());
+      window.dispatchEvent(new CustomEvent(REFRESH_RATE_EVENT, { detail: snapped }));
+    }
+  };
+
+  requestAnimationFrame(tick);
+}
+
+export function useDetectedRefreshRate(): 60 | 90 | 120 | 144 {
+  const [hz, setHz] = useState<60 | 90 | 120 | 144>(detectedRefreshRateHz);
+
+  useEffect(() => {
+    detectDisplayRefreshRate();
+    setHz(detectedRefreshRateHz);
+    if (typeof window === 'undefined') return;
+    const onDetected = () => setHz(detectedRefreshRateHz);
+    window.addEventListener(REFRESH_RATE_EVENT, onDetected);
+    return () => window.removeEventListener(REFRESH_RATE_EVENT, onDetected);
+  }, []);
+
+  return hz;
 }
 
 export function setFpsTarget(target: FpsTarget): FpsTarget {
@@ -50,9 +116,7 @@ export function setFpsTarget(target: FpsTarget): FpsTarget {
       // Ignore storage errors
     }
   }
-  if (typeof document !== 'undefined') {
-    document.documentElement.dataset.fpsTarget = String(target);
-  }
+  applyFpsTargetAttribute(target);
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(FPS_CHANGE_EVENT, { detail: target }));
   }
@@ -65,9 +129,7 @@ export function useFpsTarget(): FpsTarget {
   useEffect(() => {
     const current = getFpsTarget();
     setFps(current);
-    if (typeof document !== 'undefined') {
-      document.documentElement.dataset.fpsTarget = String(current);
-    }
+    applyFpsTargetAttribute(current);
     if (typeof window === 'undefined') return;
     const sync = () => setFps(getFpsTarget());
     window.addEventListener(FPS_CHANGE_EVENT, sync);

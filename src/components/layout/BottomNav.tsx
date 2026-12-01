@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, startTransition } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Home, Search, ListOrdered, Scale, Heart } from 'lucide-react';
 import { motion, useMotionValue, useSpring, useVelocity, useTransform, AnimatePresence } from 'framer-motion';
@@ -42,6 +42,13 @@ export default function BottomNav() {
 
   const [scrubIndex, setScrubIndex] = useState<number | null>(null);
   const [skipNextLayoutAnim, setSkipNextLayoutAnim] = useState(false);
+  const [pendingPath, setPendingPath] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (pendingPath && pathname === pendingPath) {
+      setPendingPath(null);
+    }
+  }, [pathname, pendingPath]);
   const scrubX = useMotionValue(0);
   const springConfig =
     fpsTarget === 120
@@ -196,7 +203,10 @@ export default function BottomNav() {
         if (targetPath && targetPath !== pathname) {
           // Settle active pill directly at the released tab without flying from the previous tab
           setSkipNextLayoutAnim(true);
-          navigate(targetPath);
+          setPendingPath(targetPath);
+          startTransition(() => {
+            navigate(targetPath);
+          });
           setTimeout(() => setSkipNextLayoutAnim(false), 120);
         }
       }
@@ -257,7 +267,7 @@ export default function BottomNav() {
       </AnimatePresence>
 
       {items.map(({ label, icon: Icon, path, badge }, idx) => {
-        const active = pathname === path;
+        const active = (pendingPath ?? pathname) === path;
         const highlighted = scrubIndex !== null ? scrubIndex === idx : active;
         return (
           <motion.button

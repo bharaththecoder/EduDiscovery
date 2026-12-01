@@ -33,6 +33,7 @@ import {
   getDeviceTelemetry,
   useFpsTarget,
   setFpsTarget,
+  useDetectedRefreshRate,
   type DeviceTierMode,
   type FpsTarget,
 } from '@/utils/deviceTier';
@@ -124,6 +125,7 @@ export default function Profile() {
   const { theme, setTheme } = useTheme();
   const deviceTier = useDeviceTier();
   const fpsTarget = useFpsTarget();
+  const detectedHz = useDetectedRefreshRate();
 
   // Integrated Candidate Counseling State
   const {
@@ -872,7 +874,7 @@ export default function Profile() {
                     padding: '3px 9px',
                     borderRadius: '999px',
                   }}>
-                    {fpsTarget === 'auto' ? 'Auto (Display Sync)' : `${fpsTarget} FPS`}
+                    {fpsTarget === 'auto' ? `Auto (${detectedHz}Hz Sync)` : `${fpsTarget} FPS`}
                   </span>
                 </div>
                 <SegmentedControl<FpsTarget>

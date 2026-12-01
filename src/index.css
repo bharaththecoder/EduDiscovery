@@ -192,22 +192,23 @@
     --gradient: linear-gradient(135deg, #00c784 0%, #007a51 100%);
 
     /* Apple Liquid Glass BottomNav Tokens (AMOLED Dark Mode) */
-    --liquid-glass-bg: linear-gradient(135deg, rgba(38, 46, 42, 0.70) 0%, rgba(14, 20, 17, 0.56) 55%, rgba(8, 44, 29, 0.64) 100%);
-    --liquid-glass-fallback-bg: rgba(16, 20, 18, 0.95);
-    --liquid-glass-border: rgba(255, 255, 255, 0.26);
-    --liquid-glass-outer-ring: rgba(16, 185, 129, 0.28);
+    --liquid-glass-bg: linear-gradient(135deg, rgba(28, 36, 32, 0.78) 0%, rgba(12, 16, 14, 0.68) 55%, rgba(6, 38, 25, 0.74) 100%);
+    --liquid-glass-fallback-bg: rgba(16, 20, 18, 0.96);
+    --liquid-glass-border: rgba(255, 255, 255, 0.22);
+    --liquid-glass-outer-ring: rgba(16, 185, 129, 0.34);
     --liquid-glass-shadow:
       0 20px 50px -6px rgba(0, 0, 0, 0.92),
-      0 6px 22px -2px rgba(16, 185, 129, 0.20),
+      0 6px 24px -2px rgba(16, 185, 129, 0.24),
       0 0 0 0.5px var(--liquid-glass-outer-ring),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.32),
       inset 0 -1px 1.5px rgba(0, 0, 0, 0.65);
-    --liquid-glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 36%, rgba(255, 255, 255, 0) 68%);
-    --liquid-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.08) 58%, rgba(16, 185, 129, 0.05) 100%);
-    --liquid-pill-border: rgba(255, 255, 255, 0.30);
+    --liquid-glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 36%, rgba(255, 255, 255, 0) 68%);
+    --liquid-pill-bg: linear-gradient(180deg, rgba(52, 211, 153, 0.24) 0%, rgba(16, 185, 129, 0.10) 60%, rgba(16, 185, 129, 0.06) 100%);
+    --liquid-pill-border: rgba(52, 211, 153, 0.38);
     --liquid-pill-shadow:
       0 6px 20px -2px rgba(0, 0, 0, 0.55),
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48);
+      0 0 14px -2px rgba(16, 185, 129, 0.22),
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.36);
     --liquid-bezel-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.10) 42%, rgba(16, 185, 129, 0.22) 72%, rgba(255, 255, 255, 0.34) 100%);
 
     /* Website-Wide Liquid Glass Tokens (Mobile AMOLED Dark Mode) */
@@ -402,7 +403,7 @@ input, textarea, select {
 .page {
   padding: 0 clamp(14px, 3.5vw, 24px) calc(var(--bottom-nav-clearance, 80px) + 24px);
   min-height: 100vh;
-  animation: fadeIn 0.25s ease;
+  animation: pageEnter 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -416,7 +417,7 @@ input, textarea, select {
 .page-no-pad {
   padding: 0;
   min-height: 100vh;
-  animation: fadeIn 0.25s ease;
+  animation: pageEnter 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -424,6 +425,11 @@ input, textarea, select {
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translate3d(0, 4px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 /* ════════════════════════════════════════
@@ -581,8 +587,10 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.3px; }
    UNIVERSITY PROFILE NAV TABS
 ════════════════════════════════════════ */
 .university-nav-container {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 .inactive-tab-item:hover {
   background: var(--surface-hover) !important;
@@ -796,9 +804,11 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.3px; }
   border-radius: inherit;
   overflow: hidden;
   background: var(--liquid-glass-bg);
-  backdrop-filter: blur(32px) saturate(210%) contrast(1.04) brightness(1.05);
-  -webkit-backdrop-filter: blur(32px) saturate(210%) contrast(1.04) brightness(1.05);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   box-shadow: var(--liquid-glass-shadow);
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
   pointer-events: none;
   z-index: 0;
 }
@@ -2287,6 +2297,19 @@ html, body {
 /* -------------------------------------------------------------
    ADAPTIVE DEVICE TIER OPTIMIZATIONS (high / medium / low)
 ------------------------------------------------------------- */
+html[data-effective-fps="120"] .page,
+html[data-effective-fps="144"] .page {
+  animation-duration: 0.13s;
+}
+
+html[data-effective-fps="90"] .page {
+  animation-duration: 0.16s;
+}
+
+html[data-effective-fps="60"] .page {
+  animation-duration: 0.2s;
+}
+
 html[data-device-tier="medium"] .bottom-nav-glass-shell,
 html[data-device-tier="medium"] .navbar-glass,
 html[data-device-tier="medium"] .university-nav-container,

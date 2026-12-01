@@ -1,12 +1,20 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import { useAuth } from '@/contexts/AuthContext';
 import Layout from '@/components/layout/Layout';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import { applyDeviceTierAttribute } from '@/utils/deviceTier';
+import {
+  applyDeviceTierAttribute,
+  applyFpsTargetAttribute,
+  detectDisplayRefreshRate,
+  useFpsTarget,
+  useDetectedRefreshRate,
+  getEffectiveFps,
+} from '@/utils/deviceTier';
 
 // Resilient lazy loader that retries cleanly if Vite HMR or browser chunk cache fails
 function lazyWithRetry<T extends React.ComponentType<any>>(
@@ -79,11 +87,21 @@ const LoadingScreen = () => (
 
 function App() {
   const { currentUser } = useAuth();
+  const fpsTarget = useFpsTarget();
+  const detectedHz = useDetectedRefreshRate();
+  const effectiveFps = getEffectiveFps(fpsTarget, detectedHz);
+  const motionTransition =
+    effectiveFps >= 120
+      ? { type: 'spring' as const, stiffness: 520, damping: 32, mass: 0.7 }
+      : effectiveFps >= 90
+        ? { type: 'spring' as const, stiffness: 460, damping: 30, mass: 0.75 }
+        : { type: 'spring' as const, stiffness: 400, damping: 28, mass: 0.8 };
 
   useEffect(() => {
-    const tier = applyDeviceTierAttribute();
-    if (tier === 'low') return;
-    // Preload core navigation chunks in the background so tab switches are instant
+    applyDeviceTierAttribute();
+    applyFpsTargetAttribute();
+    detectDisplayRefreshRate();
+    // Preload core navigation chunks in the background so tab switches are instant on all tiers
     const timer = setTimeout(() => {
       import('@/pages/HomePage');
       import('@/pages/SearchPage');
@@ -91,7 +109,7 @@ function App() {
       import('@/pages/ComparePage');
       import('@/pages/WishlistPage');
       import('@/pages/ProfilePage');
-    }, 600);
+    }, 250);
     return () => clearTimeout(timer);
   }, []);
 
@@ -118,6 +136,7 @@ function App() {
   }, []);
 
   return (
+    <MotionConfig transition={motionTransition} reducedMotion="user">
     <ErrorBoundary>
       <BrowserRouter>
         <AnalyticsTracker />
@@ -158,6 +177,7 @@ function App() {
         </div>
       </BrowserRouter>
     </ErrorBoundary>
+    </MotionConfig>
   );
 }
 
