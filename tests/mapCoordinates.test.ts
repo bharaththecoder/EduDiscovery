@@ -6,7 +6,7 @@ import {
   projectCoordinates,
   getCollegeLocation
 } from '../src/data/coordinates';
-import { universities } from '../scripts/seedCollegesData';
+import { universities } from './fixtures/seedCollegesData';
 
 describe('Andhra Pradesh Geographic Projection & Coordinates (FEAT-10)', () => {
   it('correctly defines the calibrated Andhra Pradesh bounding box', () => {
