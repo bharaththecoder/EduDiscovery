@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 
 export type DeviceTier = 'high' | 'medium' | 'low';
 export type DeviceTierMode = 'auto' | DeviceTier;
-export type FpsTarget = 'auto' | 60 | 90 | 120;
 
 interface NavigatorWithExtras extends Navigator {
   deviceMemory?: number;
@@ -15,48 +14,21 @@ interface NavigatorWithExtras extends Navigator {
 }
 
 const OVERRIDE_KEY = 'edudiscovery_device_tier_override';
-const FPS_KEY = 'edudiscovery_fps_target';
 const CALIBRATED_KEY = 'edudiscovery_calibrated_tier';
 const TIER_CHANGE_EVENT = 'edudiscovery:device-tier-change';
-const FPS_CHANGE_EVENT = 'edudiscovery:fps-target-change';
 const REFRESH_RATE_EVENT = 'edudiscovery:refresh-rate-detected';
 
 let cachedGpuInfo: { renderer: string; gpuTier: DeviceTier | null } | null = null;
 let calibrationStarted = false;
 let batteryChecked = false;
 let inMemoryOverride: DeviceTierMode = 'auto';
-let inMemoryFpsTarget: FpsTarget = 'auto';
 let detectedRefreshRateHz: 60 | 90 | 120 | 144 = 60;
 let refreshProbeStarted = false;
 
-export function getFpsTarget(): FpsTarget {
-  if (typeof window === 'undefined') return inMemoryFpsTarget;
-  try {
-    const val = localStorage.getItem(FPS_KEY);
-    if (val === '60' || val === '90' || val === '120') return Number(val) as FpsTarget;
-  } catch {
-    // Ignore storage errors
-  }
-  return 'auto';
-}
-
-export function getEffectiveFps(
-  target: FpsTarget = getFpsTarget(),
-  detectedHz: number = detectedRefreshRateHz
-): 60 | 90 | 120 | 144 {
-  if (target === 60 || target === 90 || target === 120) return target;
-  if (detectedHz >= 135) return 144;
-  if (detectedHz >= 105) return 120;
-  if (detectedHz >= 78) return 90;
-  return 60;
-}
-
-export function applyFpsTargetAttribute(target: FpsTarget = getFpsTarget()): FpsTarget {
+export function applyFpsTargetAttribute(): void {
   if (typeof document !== 'undefined') {
-    document.documentElement.dataset.fpsTarget = String(target);
-    document.documentElement.dataset.effectiveFps = String(getEffectiveFps(target, detectedRefreshRateHz));
+    document.documentElement.dataset.effectiveFps = String(detectedRefreshRateHz);
   }
-  return target;
 }
 
 export function detectDisplayRefreshRate(): void {
@@ -80,7 +52,7 @@ export function detectDisplayRefreshRate(): void {
       const snapped: 60 | 90 | 120 | 144 =
         rawHz >= 132 ? 144 : rawHz >= 105 ? 120 : rawHz >= 78 ? 90 : 60;
       detectedRefreshRateHz = snapped;
-      applyFpsTargetAttribute(getFpsTarget());
+      applyFpsTargetAttribute();
       window.dispatchEvent(new CustomEvent(REFRESH_RATE_EVENT, { detail: snapped }));
     }
   };
@@ -101,42 +73,6 @@ export function useDetectedRefreshRate(): 60 | 90 | 120 | 144 {
   }, []);
 
   return hz;
-}
-
-export function setFpsTarget(target: FpsTarget): FpsTarget {
-  inMemoryFpsTarget = target;
-  if (typeof window !== 'undefined') {
-    try {
-      if (target === 'auto') {
-        localStorage.removeItem(FPS_KEY);
-      } else {
-        localStorage.setItem(FPS_KEY, String(target));
-      }
-    } catch {
-      // Ignore storage errors
-    }
-  }
-  applyFpsTargetAttribute(target);
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent(FPS_CHANGE_EVENT, { detail: target }));
-  }
-  return target;
-}
-
-export function useFpsTarget(): FpsTarget {
-  const [fps, setFps] = useState<FpsTarget>(() => getFpsTarget());
-
-  useEffect(() => {
-    const current = getFpsTarget();
-    setFps(current);
-    applyFpsTargetAttribute(current);
-    if (typeof window === 'undefined') return;
-    const sync = () => setFps(getFpsTarget());
-    window.addEventListener(FPS_CHANGE_EVENT, sync);
-    return () => window.removeEventListener(FPS_CHANGE_EVENT, sync);
-  }, []);
-
-  return fps;
 }
 
 /**

@@ -44,6 +44,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { updatePageMetadata } from '@/services/metadataService';
 import { motion } from 'framer-motion';
 import { getAdmissionApplicability } from '@/data/admissionApplicability';
+import { getCollegeCategory } from '@/utils/collegeCategory';
 
 function ScoreBar({
   label,
@@ -253,15 +254,7 @@ export default function ComparePage() {
   const chartColors = ["#10b981", "#0ea5e9", "#f59e0b", "#ec4899"];
 
   return (
-    <div
-      className="compare-page-container"
-      style={{
-        maxWidth: '1440px',
-        margin: '0 auto',
-        padding: 'clamp(20px, 3vw, 36px) clamp(20px, 3.5vw, 40px) 80px',
-        boxSizing: 'border-box'
-      }}
-    >
+    <div className="page" style={{ paddingBottom: '80px' }}>
       {/* Header */}
       <div className="pt-2 pb-6 mb-8 border-b border-border">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -343,8 +336,7 @@ export default function ComparePage() {
             : selectedColleges.length === 3
             ? 'md:grid-cols-2 lg:grid-cols-3'
             : 'md:grid-cols-2 lg:grid-cols-4'
-        } items-start`}
-        style={{ gap: '28px', marginBottom: '36px' }}
+        } items-stretch gap-5 md:gap-6 mb-8`}
       >
         {selectedColleges.map((selected, idx) => {
           const isHiddenOnMobile = mobileTab !== 'all' && mobileTab !== idx;
@@ -404,6 +396,7 @@ export default function ComparePage() {
                         key={c.id}
                         value={c.id}
                         disabled={selectedColleges.some((sc, sIdx) => sIdx !== idx && sc?.id === c.id)}
+                        style={{ background: 'var(--surface)', color: 'var(--text-main)' }}
                       >
                         {c.name} {c.code ? `(${c.code})` : ''}
                       </option>
@@ -415,37 +408,35 @@ export default function ComparePage() {
 
               {/* College Card Details or Compact Empty Slot */}
               {selected ? (
-                <Card className="rounded-2xl overflow-hidden flex flex-col flex-1 border border-border bg-surface shadow-sm hover:border-primary/40 transition-all duration-200">
-                  <div className="h-44 overflow-hidden relative group">
+                <Card className="glow-up rounded-2xl overflow-hidden flex flex-col flex-1 border border-border bg-surface shadow-sm">
+                  <div className="h-44 overflow-hidden relative group shrink-0">
                     <img
                       src={selected.image}
                       alt={selected.name}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
-                    <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between">
-                      <span className="text-white text-xs font-bold px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-sm border border-white/20">
+                    <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                      <span className="text-white text-xs font-bold px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 shrink-0">
                         {selected.code || selected.shortName}
                       </span>
-                      {selected.category && (
-                        <span className="text-white text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-950/70 backdrop-blur-sm border border-emerald-500/30">
-                          {selected.category}
-                        </span>
-                      )}
+                      <span className="text-white text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-950/75 backdrop-blur-sm border border-emerald-500/30 truncate">
+                        {getCollegeCategory(selected)}
+                      </span>
                     </div>
                   </div>
 
-                  <CardHeader style={{ padding: '22px 24px 14px' }}>
-                    <CardTitle className="text-xl font-black text-foreground leading-snug">
+                  <CardHeader className="p-5 pb-3 min-h-[84px] flex flex-col justify-between">
+                    <CardTitle className="text-lg font-black text-foreground leading-snug line-clamp-2">
                       {selected.shortName || selected.name}
                     </CardTitle>
-                    <div className="flex items-center gap-1.5 text-muted-foreground text-xs mt-2 font-medium">
-                      <MapPin size={14} className="text-primary shrink-0" />
-                      <span>{selected.city}, {selected.district || selected.region || 'AP'}</span>
+                    <div className="flex items-center gap-1.5 text-muted-foreground text-xs mt-1.5 font-medium truncate">
+                      <MapPin size={13} className="text-primary shrink-0" />
+                      <span className="truncate">{selected.city}, {selected.district || selected.region || 'AP'}</span>
                     </div>
                   </CardHeader>
 
-                  <CardContent style={{ padding: '4px 24px 24px', display: 'flex', flexDirection: 'column', gap: '20px', flex: 1 }}>
+                  <CardContent className="p-5 pt-2 flex flex-col gap-4 flex-1">
                     {/* Accreditation & Fit */}
                     <div className="space-y-3.5">
                       <div className="flex gap-2 items-center">
@@ -476,7 +467,7 @@ export default function ComparePage() {
                     </div>
 
                     {/* Verified Admission Pathway Panel */}
-                    <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5" style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 min-h-[120px] flex flex-col justify-between gap-1.5">
                       <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                         <ShieldCheck size={14} /> Admission Pathway
                       </div>
@@ -522,11 +513,18 @@ export default function ComparePage() {
                     </div>
 
                     {/* Branch-wise Fees Section */}
-                    <div className="bg-chip-bg rounded-xl border border-border" style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                      <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground font-extrabold uppercase tracking-wider mb-1">
-                        <DollarSign size={13} className="text-primary" /> Statutory Tuition Fees (/yr)
+                    <div className="bg-chip-bg rounded-xl border border-border p-4 flex flex-col gap-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground font-extrabold uppercase tracking-wider">
+                          <DollarSign size={13} className="text-primary" /> Statutory Tuition Fees (/yr)
+                        </div>
+                        {selected.feeAttribution?.mgmtFeeBasis && (
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary shrink-0">
+                            {selected.feeAttribution.mgmtFeeBasis}
+                          </span>
+                        )}
                       </div>
-                      <div className="flex flex-col gap-2 max-h-48 overflow-y-auto pr-1">
+                      <div className="flex flex-col gap-2 h-[176px] overflow-y-auto pr-1">
                         {selected.branchFees ? (
                           Object.entries(selected.branchFees).map(([branch, fee]) => {
                             if (fee === undefined || fee === null) return null;
@@ -559,7 +557,7 @@ export default function ComparePage() {
                     </div>
 
                     {/* Campus & Facilities */}
-                    <div className="space-y-2.5">
+                    <div className="space-y-2.5 min-h-[112px]">
                       <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground font-extrabold uppercase tracking-wider">
                         <Building2 size={13} className="text-primary" /> Campus Infrastructure
                       </div>

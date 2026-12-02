@@ -6,6 +6,7 @@ import { estimateEapcetRank, type ShiftDifficulty } from '@/utils/allotmentSimul
 import { useUniversities } from '@/contexts/UniversityContext';
 import { computeFitScore } from '@/utils/intelligenceEngine';
 import { formatRank } from '@/utils/formatters';
+import { getAdmissionApplicability } from '@/data/admissionApplicability';
 
 export interface MarksToRankModalProps {
   isOpen: boolean;
@@ -34,6 +35,7 @@ export default function MarksToRankModal({
   const topMatches = useMemo(() => {
     if (!universities || universities.length === 0) return [];
     return universities
+      .filter((u) => getAdmissionApplicability(u.id).acceptsEapcet)
       .map((u) => ({
         uni: u,
         fit: computeFitScore(u, estimate.midpointRank),

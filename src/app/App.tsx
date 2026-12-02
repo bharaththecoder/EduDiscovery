@@ -11,9 +11,7 @@ import {
   applyDeviceTierAttribute,
   applyFpsTargetAttribute,
   detectDisplayRefreshRate,
-  useFpsTarget,
   useDetectedRefreshRate,
-  getEffectiveFps,
 } from '@/utils/deviceTier';
 
 // Resilient lazy loader that retries cleanly if Vite HMR or browser chunk cache fails
@@ -87,13 +85,11 @@ const LoadingScreen = () => (
 
 function App() {
   const { currentUser } = useAuth();
-  const fpsTarget = useFpsTarget();
   const detectedHz = useDetectedRefreshRate();
-  const effectiveFps = getEffectiveFps(fpsTarget, detectedHz);
   const motionTransition =
-    effectiveFps >= 120
+    detectedHz >= 120
       ? { type: 'spring' as const, stiffness: 520, damping: 32, mass: 0.7 }
-      : effectiveFps >= 90
+      : detectedHz >= 90
         ? { type: 'spring' as const, stiffness: 460, damping: 30, mass: 0.75 }
         : { type: 'spring' as const, stiffness: 400, damping: 28, mass: 0.8 };
 

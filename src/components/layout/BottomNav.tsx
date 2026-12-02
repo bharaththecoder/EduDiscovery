@@ -3,14 +3,14 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Home, Search, ListOrdered, Scale, Heart } from 'lucide-react';
 import { motion, useMotionValue, useSpring, useVelocity, useTransform, AnimatePresence } from 'framer-motion';
 import { useWishlist } from '@/contexts/WishlistContext';
-import { useDeviceTier, useFpsTarget } from '@/utils/deviceTier';
+import { useDeviceTier, useDetectedRefreshRate } from '@/utils/deviceTier';
 
 export default function BottomNav() {
   const navigate = useNavigate();
   const location = useLocation();
   const { wishlist } = useWishlist();
   const deviceTier = useDeviceTier();
-  const fpsTarget = useFpsTarget();
+  const detectedHz = useDetectedRefreshRate();
   const pathname = location.pathname;
 
   const navRef = useRef<HTMLElement>(null);
@@ -51,9 +51,9 @@ export default function BottomNav() {
   }, [pathname, pendingPath]);
   const scrubX = useMotionValue(0);
   const springConfig =
-    fpsTarget === 120
+    detectedHz >= 120
       ? { stiffness: 700, damping: 38, mass: 0.45 }
-      : fpsTarget === 90
+      : detectedHz >= 90
         ? { stiffness: 640, damping: 37, mass: 0.5 }
         : { stiffness: 560, damping: 35, mass: 0.55 };
   const smoothScrubX = useSpring(scrubX, springConfig);
@@ -279,6 +279,7 @@ export default function BottomNav() {
               navigate(path);
             }}
             aria-label={label}
+            title={label}
             aria-current={active ? 'page' : undefined}
             whileTap={deviceTier === 'low' ? undefined : { scale: 0.9 }}
             animate={
@@ -346,7 +347,7 @@ export default function BottomNav() {
               }}
             >
               <Icon
-                size={19}
+                size={21}
                 strokeWidth={highlighted ? 2.4 : 1.9}
                 style={{
                   position: 'relative',
@@ -383,20 +384,6 @@ export default function BottomNav() {
                 </span>
               )}
             </div>
-            <span
-              style={{
-                position: 'relative',
-                zIndex: 1,
-                fontSize: '10px',
-                fontWeight: highlighted ? '750' : '600',
-                color: highlighted ? 'var(--primary)' : 'inherit',
-                letterSpacing: '-0.01em',
-                lineHeight: 1.15,
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {label}
-            </span>
           </motion.button>
         );
       })}

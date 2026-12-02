@@ -30,12 +30,8 @@ import {
   useDeviceTier,
   getDeviceTierOverride,
   setDeviceTierOverride,
-  getDeviceTelemetry,
-  useFpsTarget,
-  setFpsTarget,
   useDetectedRefreshRate,
-  type DeviceTierMode,
-  type FpsTarget,
+  type DeviceTier,
 } from '@/utils/deviceTier';
 
 const FAQS = [
@@ -124,8 +120,9 @@ export default function Profile() {
   const { showToast } = useToast();
   const { theme, setTheme } = useTheme();
   const deviceTier = useDeviceTier();
-  const fpsTarget = useFpsTarget();
   const detectedHz = useDetectedRefreshRate();
+  const [vaultOpen, setVaultOpen] = useState(false);
+  const [checklistOpen, setChecklistOpen] = useState(false);
 
   // Integrated Candidate Counseling State
   const {
@@ -204,10 +201,7 @@ export default function Profile() {
 
   const quickActions = [
     { icon: <Edit3 size={20} />, label: 'Edit Profile Info', color: 'var(--primary)', bg: 'var(--primary-light)', modal: 'edit' },
-    { icon: <Bell size={20} />, label: 'Counseling Alerts', color: '#f59e0b', bg: '#fef3c7', modal: 'notifications' },
-    { icon: <Shield size={20} />, label: 'Privacy & Security', color: '#10b981', bg: '#d1fae5', modal: 'privacy' },
-    { icon: <ShieldCheck size={20} />, label: 'Privacy Policy', color: '#059669', bg: '#ecfdf5', route: '/privacy' },
-    { icon: <FileText size={20} />, label: 'Terms of Service', color: '#0284c7', bg: '#e0f2fe', route: '/terms' },
+    { icon: <ShieldCheck size={20} />, label: 'Privacy & Legal', color: '#059669', bg: '#ecfdf5', route: '/privacy' },
     { icon: <HelpCircle size={20} />, label: 'Help Center & FAQs', color: '#8b5cf6', bg: '#ede9fe', modal: 'help' },
   ];
 
@@ -300,7 +294,13 @@ export default function Profile() {
               background: 'var(--surface)', borderRadius: 'var(--radius-lg)', padding: '24px',
               boxShadow: 'var(--shadow-sm)', border: '1.5px solid var(--border)', marginBottom: '24px'
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={() => setVaultOpen((prev) => !prev)}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setVaultOpen((prev) => !prev); }}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: vaultOpen ? '16px' : '0', flexWrap: 'wrap', gap: '8px', cursor: 'pointer' }}
+              >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'var(--primary-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary)' }}>
                     <SlidersHorizontal size={20} />
@@ -320,9 +320,12 @@ export default function Profile() {
                   color: '#059669', border: '1px solid rgba(16, 185, 129, 0.25)',
                   padding: '4px 10px', borderRadius: '99px', display: 'inline-flex', alignItems: 'center', gap: '4px'
                 }}>
-                  <Sparkles size={12} /> Real-Time Cloud Sync
+                  <Sparkles size={12} /> Real-Time Cloud Sync {vaultOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
                 </span>
               </div>
+
+              {vaultOpen && (
+                <>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', marginBottom: '16px' }}>
 
@@ -511,6 +514,8 @@ export default function Profile() {
                   <option value="85000">Mid-Range Private Tier (Under ₹85,000 / year)</option>
                 </select>
               </div>
+                </>
+              )}
 
             </SpotlightCard>
 
@@ -582,8 +587,14 @@ export default function Profile() {
             </div>
 
             {/* ── 3. INTERACTIVE ADMISSIONS & VERIFICATION CHECKLIST ── */}
-            <div style={{ marginBottom: '24px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ marginBottom: '24px', background: 'var(--surface)', borderRadius: 'var(--radius-lg)', padding: '20px 24px', border: '1.5px solid var(--border)', boxShadow: 'var(--shadow-sm)' }}>
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={() => setChecklistOpen((prev) => !prev)}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setChecklistOpen((prev) => !prev); }}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: checklistOpen ? '14px' : '0', flexWrap: 'wrap', gap: '8px', cursor: 'pointer' }}
+              >
                 <div>
                   <h2 style={{ fontSize: '18px', fontWeight: '900', margin: 0, display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-main)' }}>
                     <ShieldCheck size={20} color="var(--primary)" />
@@ -594,7 +605,18 @@ export default function Profile() {
                   </p>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span style={{
+                  fontSize: '11px', fontWeight: '800', background: 'var(--primary-light)',
+                  color: 'var(--primary)', padding: '4px 10px', borderRadius: '999px',
+                  display: 'inline-flex', alignItems: 'center', gap: '6px'
+                }}>
+                  {checklistOpen ? 'Hide' : 'Open'} {checklistOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                </span>
+              </div>
+
+              {checklistOpen && (
+                <>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
                   <button
                     type="button"
                     onClick={() => markAll(true)}
@@ -616,7 +638,6 @@ export default function Profile() {
                     Reset
                   </button>
                 </div>
-              </div>
 
               <div style={{ background: 'var(--surface)', borderRadius: 'var(--radius-lg)', padding: '20px', boxShadow: 'var(--shadow-sm)', border: '1px solid var(--border)' }}>
 
@@ -697,6 +718,8 @@ export default function Profile() {
                   ))}
                 </div>
               </div>
+                </>
+              )}
             </div>
 
             {/* ── 4. WISHLIST SECTION ── */}
@@ -827,73 +850,33 @@ export default function Profile() {
                 ]}
               />
 
-              {/* Performance & Visual Quality Mode */}
+              {/* Liquid Glass Density */}
               <div style={{ borderTop: '1px solid var(--border)', paddingTop: '14px', marginTop: '2px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '13px', fontWeight: '800', color: 'var(--text-main)' }}>
-                    Performance &amp; Visual Quality
+                    Liquid Glass Density
                   </span>
                   <span style={{
                     fontSize: '11px', fontWeight: '700', padding: '3px 9px', borderRadius: '999px',
                     background: 'var(--primary-light)', color: 'var(--primary)'
                   }}>
-                    Active: {deviceTier.toUpperCase()}
-                    {getDeviceTelemetry().cores ? ` · ${getDeviceTelemetry().cores} cores` : ''}
+                    {deviceTier.toUpperCase()} · {detectedHz}Hz Sync
                   </span>
                 </div>
                 <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '10px', lineHeight: 1.45 }}>
-                  Auto adapts Liquid Glass blur, transitions, and GPU effects to your device hardware, battery, and live frame rate.
+                  Adjust Liquid Glass blur and depth. Animations automatically sync with your display refresh rate.
                 </p>
-                <SegmentedControl<DeviceTierMode>
-                  columns={4}
-                  value={getDeviceTierOverride()}
-                  onChange={(mode) => {
-                    const next = setDeviceTierOverride(mode);
-                    showToast(`Performance mode: ${mode.toUpperCase()} (${next})`, 'success');
+                <SegmentedControl<DeviceTier>
+                  columns={3}
+                  value={getDeviceTierOverride() === 'auto' ? deviceTier : (getDeviceTierOverride() as DeviceTier)}
+                  onChange={(density) => {
+                    setDeviceTierOverride(density);
+                    showToast(`Liquid Glass density set to ${density.toUpperCase()}`, 'success');
                   }}
                   options={[
-                    { value: 'auto', label: 'Auto' },
-                    { value: 'high', label: 'High' },
-                    { value: 'medium', label: 'Medium' },
                     { value: 'low', label: 'Low' },
-                  ]}
-                />
-              </div>
-
-              {/* Frame Rate (FPS) Target */}
-              <div style={{ borderTop: '1px solid var(--border)', paddingTop: '14px', marginTop: '4px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', gap: '8px', flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '13px', fontWeight: '800', color: 'var(--text-main)' }}>
-                    Frame Rate Target (FPS)
-                  </span>
-                  <span style={{
-                    fontSize: '11px',
-                    fontWeight: '700',
-                    color: 'var(--primary)',
-                    background: 'var(--primary-light)',
-                    padding: '3px 9px',
-                    borderRadius: '999px',
-                  }}>
-                    {fpsTarget === 'auto' ? `Auto (${detectedHz}Hz Sync)` : `${fpsTarget} FPS`}
-                  </span>
-                </div>
-                <SegmentedControl<FpsTarget>
-                  columns={4}
-                  value={fpsTarget}
-                  onChange={(fpsOption) => {
-                    setFpsTarget(fpsOption);
-                    showToast(
-                      fpsOption === 'auto'
-                        ? 'Frame rate set to Auto (Display Sync)'
-                        : `Frame rate target set to ${fpsOption} FPS`,
-                      'success'
-                    );
-                  }}
-                  options={[
-                    { value: 'auto', label: 'Auto' },
-                    { value: 60, label: '60 FPS' },
-                    { value: 90, label: '90 FPS' },
-                    { value: 120, label: '120 FPS' },
+                    { value: 'medium', label: 'Medium' },
+                    { value: 'high', label: 'High' },
                   ]}
                 />
               </div>
