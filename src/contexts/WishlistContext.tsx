@@ -4,7 +4,6 @@ import type { University } from '@/types';
 import { db, isFirestoreReady } from '@/services/firebase';
 import { useAuth } from './AuthContext';
 import { useUniversities } from './UniversityContext';
-import { universities as fallbackUniversities } from '@/data/universities';
 import { GUEST_STORAGE_KEY, getUserStorageKey, normalizeWishlistIds } from '@/utils/wishlistUtils';
 export { normalizeWishlistIds };
 
@@ -44,7 +43,6 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
   // Combine dynamic catalog with fallback catalog for exhaustive hydration
   const catalogMap = useMemo(() => {
     const map = new Map<string, University>();
-    fallbackUniversities.forEach(u => map.set(u.id, u));
     universities.forEach(u => map.set(u.id, u));
     return map;
   }, [universities]);

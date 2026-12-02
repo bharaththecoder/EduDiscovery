@@ -52,9 +52,9 @@ export default async function seedHandler(req, res) {
       return res.status(400).json({ error: "Please provide 'colleges' array in request body." });
     }
 
-    // Cap payload size to prevent abuse
-    if (colleges.length > 200) {
-      return res.status(400).json({ error: "Cannot seed more than 200 colleges at once." });
+    // Cap payload size to prevent abuse (supports 200+ college catalogs)
+    if (colleges.length > 500) {
+      return res.status(400).json({ error: "Cannot seed more than 500 colleges at once." });
     }
 
     console.log(`Starting to seed ${colleges.length} colleges to Firestore...`);

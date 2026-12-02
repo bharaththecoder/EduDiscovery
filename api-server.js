@@ -2,6 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import seedHandler from './api/seed.js';
 import newsHandler from './api/news.js';
+import collegesHandler from './api/colleges.js';
+import healthHandler from './api/health.js';
 
 const app = express();
 const PORT = 3001;
@@ -14,6 +16,17 @@ app.use(express.json({ limit: '50mb' }));
 app.get('/api/news', async (req, res) => {
   console.log(`[GET /api/news]`);
   await newsHandler(req, res);
+});
+
+// Rate-limited colleges catalog & CRUD API
+app.all('/api/colleges', async (req, res) => {
+  console.log(`[${req.method} /api/colleges]`);
+  await collegesHandler(req, res);
+});
+
+// Production health check
+app.get('/api/health', async (req, res) => {
+  await healthHandler(req, res);
 });
 
 // Authorized college database seeder
@@ -37,5 +50,5 @@ app.post('/api/recommend', deprecatedAiHandler);
 
 app.listen(PORT, () => {
   console.log(`✅ API Development Server running on http://localhost:${PORT}`);
-  console.log(`👉 Serving: /api/news, /api/seed`);
+  console.log(`👉 Serving: /api/colleges, /api/news, /api/seed`);
 });

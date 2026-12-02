@@ -7,7 +7,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
 import { useWishlist } from '@/contexts/WishlistContext';
 import { useUniversities } from '@/contexts/UniversityContext';
-import { getUniversityById as getStaticUniversityById } from '@/data/universities';
 import { db, isFirestoreReady } from '@/services/firebase';
 import { Review, University, UserProfile } from '@/types';
 import { collection, addDoc, doc, increment, updateDoc, query, where, onSnapshot, serverTimestamp, deleteDoc } from 'firebase/firestore';
@@ -441,16 +440,9 @@ export default function UniversityDetail() {
     });
     if (fromContext) return fromContext;
 
-    // Check static dataset with similar resilience
-    const fromStatic = getStaticUniversityById(normalizedId);
-    if (fromStatic) return fromStatic;
-
     // Check fallback with spaces/hyphens without corrupting valid hyphens
     const hyphenated = normalizedId.replace(/\s+/g, '-');
-    return (
-      universities.find(u => u.id === hyphenated) ||
-      getStaticUniversityById(hyphenated)
-    );
+    return universities.find(u => u.id === hyphenated);
   }, [universities, normalizedId]);
 
   // 2. If not found in memory, query Firestore directly via context's async lookup

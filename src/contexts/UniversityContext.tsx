@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { University } from '@/types';
-import { getAllColleges, getCollegeById as fetchCollegeById, clearCollegesCache } from '@/services/collegeQueries';
-import { universities as localUniversities } from '@/data/universities';
+import { getAllColleges, getCollegeById as fetchCollegeById, clearCollegesCache, readSlimCache } from '@/services/collegeQueries';
 import { normalizeCampusImageUrl } from '@/constants/assets';
 import { getCollegeCategory } from '@/utils/collegeCategory';
 
@@ -14,42 +13,26 @@ interface UniversityContextType {
 }
 
 const defaultUniversityContext: UniversityContextType = {
-  universities: localUniversities,
+  universities: [],
   loading: false,
   error: null,
-  getUniversityById: async (id: string) => localUniversities.find(u => u.id === id),
+  getUniversityById: async () => undefined,
   refreshColleges: async () => {},
 };
 
 const UniversityContext = createContext<UniversityContextType>(defaultUniversityContext);
 
-const localById = new Map(localUniversities.map((u) => [u.id, u]));
-
 function mergeVerifiedLocalFields(u: University): University {
-  const local = localById.get(u.id);
-  if (!local) {
-    return {
-      ...u,
-      image: normalizeCampusImageUrl(u.image),
-      category: getCollegeCategory(u),
-    };
-  }
   return {
     ...u,
-    image: normalizeCampusImageUrl(local.image || u.image),
-    category: local.category || getCollegeCategory(u),
-    convenerFee: local.convenerFee,
-    mgmtFee: local.mgmtFee,
-    branchFees: local.branchFees ?? u.branchFees,
-    programs: local.programs ?? u.programs,
-    feeIntelligence: local.feeIntelligence ?? u.feeIntelligence,
-    feeAttribution: local.feeAttribution ?? u.feeAttribution,
+    image: normalizeCampusImageUrl(u.image),
+    category: u.category || getCollegeCategory(u),
   };
 }
 
 export function UniversityProvider({ children }: { children: React.ReactNode }) {
-  const [universities, setUniversities] = useState<University[]>(localUniversities);
-  const [loading, setLoading] = useState(false);
+  const [universities, setUniversities] = useState<University[]>(() => (readSlimCache() || []).map(mergeVerifiedLocalFields));
+  const [loading, setLoading] = useState<boolean>(() => !(readSlimCache()?.length));
   const [error, setError] = useState<string | null>(null);
   const isInitialMount = useRef(true);
 

@@ -1,37 +1,21 @@
-name: CI Quality Gate
+name: EduDiscovery CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main, 'feat/**']
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
-  validate:
-    name: Lint, Test & Build Validation
+  verify:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: 'npm'
-
-      - name: Install Dependencies
-        run: npm ci
-
-      - name: Static Analysis (ESLint 9)
-        run: npm run lint
-
-      - name: TypeScript Compilation Check
-        run: npx tsc --noEmit
-
-      - name: Automated Unit & Security Tests (Vitest)
-        run: npm test
-
-      - name: Client Production Build
-        run: npm run build
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

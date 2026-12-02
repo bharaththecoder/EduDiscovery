@@ -6,15 +6,65 @@
 import { collection, doc, getDoc, getDocs } from 'firebase/firestore';
 import { db, isFirestoreReady } from './firebase';
 import type { University, BranchCutoff, CategoryCutoffs } from '@/types';
-import { universities as fallbackColleges } from '@/data/universities';
 
+const SLIM_CACHE_KEY = 'edudiscovery_colleges_slim_v1';
 let inMemoryColleges: University[] | null = null;
+const detailCache = new Map<string, University>();
 let activeFetchPromise: Promise<University[]> | null = null;
 
+function toSlimSummary(c: University): University {
+  return {
+    id: c.id,
+    name: c.name,
+    shortName: c.shortName,
+    code: c.code,
+    city: c.city,
+    district: c.district,
+    state: c.state,
+    region: c.region,
+    category: c.category,
+    convenerFee: c.convenerFee,
+    mgmtFee: c.mgmtFee,
+    branchFees: c.branchFees,
+    tags: c.tags,
+    image: c.image,
+    nirf: c.nirf,
+    naac: c.naac,
+    avgPackage: c.avgPackage,
+    placementRate: c.placementRate,
+    cutoffs: c.cutoffs,
+    feeIntelligence: c.feeIntelligence,
+    feeAttribution: c.feeAttribution,
+  } as University;
+}
+
+function saveSlimCache(colleges: University[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const slim = colleges.map(toSlimSummary);
+    localStorage.setItem(SLIM_CACHE_KEY, JSON.stringify({ ts: Date.now(), colleges: slim }));
+  } catch {
+    // Ignore storage quota errors on constrained APK WebViews
+  }
+}
+
+export function readSlimCache(): University[] | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(SLIM_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed?.colleges) && parsed.colleges.length > 0) {
+      return parsed.colleges as University[];
+    }
+  } catch {
+    // Ignore parse errors
+  }
+  return null;
+}
+
 /**
- * Fetch all colleges online from Firestore.
- * Uses an in-memory session singleton with concurrent request deduplication.
- * Does NOT write college list arrays to localStorage to prevent mid-scroll state swaps and scroll resets.
+ * Fetch all colleges via rate-limited /api/colleges (CDN-cached), with Firestore & slim localStorage fallbacks.
  */
 export async function getAllColleges(forceRefresh = false): Promise<University[]> {
   if (!forceRefresh && inMemoryColleges && inMemoryColleges.length > 0) {
@@ -27,12 +77,33 @@ export async function getAllColleges(forceRefresh = false): Promise<University[]
   }
 
   activeFetchPromise = (async () => {
-    // 1. Direct Live Firestore Query
+    // 1. Rate-Limited & Edge-Cached Serverless API
+    if (typeof fetch !== 'undefined' && typeof window !== 'undefined' && window.location.protocol !== 'file:') {
+      try {
+        const url = forceRefresh ? `/api/colleges?t=${Date.now()}` : '/api/colleges';
+        const res = await fetch(url, {
+          headers: { Accept: 'application/json' },
+          cache: forceRefresh ? 'no-store' : 'default',
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data?.colleges) && data.colleges.length > 0) {
+            inMemoryColleges = data.colleges as University[];
+            saveSlimCache(inMemoryColleges);
+            return inMemoryColleges;
+          }
+        }
+      } catch {
+        // Fall through to Firestore / cache
+      }
+    }
+
+    // 2. Direct Live Firestore Query fallback
     try {
       if (isFirestoreReady(db)) {
         const colRef = collection(db, 'colleges');
         const snap = await getDocs(colRef);
-        
+
         if (!snap.empty) {
           const remoteColleges = snap.docs.map(d => ({
             id: d.id,
@@ -41,17 +112,24 @@ export async function getAllColleges(forceRefresh = false): Promise<University[]
 
           if (remoteColleges.length > 0) {
             inMemoryColleges = remoteColleges;
+            saveSlimCache(remoteColleges);
             return remoteColleges;
           }
         }
       }
     } catch (err) {
-      console.warn('[collegeQueries] Live Firestore fetch failed, falling back to verified statutory dataset:', err);
+      console.warn('[collegeQueries] Live Firestore fetch failed, checking slim cache:', err);
     }
 
-    // 2. Verified Statutory Fallback
-    inMemoryColleges = fallbackColleges;
-    return fallbackColleges;
+    // 3. Slim APK-safe localStorage cache
+    const cached = readSlimCache();
+    if (cached && cached.length > 0) {
+      inMemoryColleges = cached;
+      return cached;
+    }
+
+    // 4. Empty catalog fallback (API/Firestore offline with no cache)
+    return [];
   })().finally(() => {
     activeFetchPromise = null;
   });
@@ -64,19 +142,37 @@ export async function getAllColleges(forceRefresh = false): Promise<University[]
  */
 export function clearCollegesCache(): void {
   inMemoryColleges = null;
+  detailCache.clear();
 }
 
 /**
- * Query a single college document by ID from Firestore with memory check
+ * Query a single college document by ID via /api/colleges?id=..., Firestore, or fallback
  */
 export async function getCollegeById(id: string): Promise<University | undefined> {
   if (!id) return undefined;
   const normalizedId = id.trim().toLowerCase();
 
-  // 1. Check in-memory session cache
-  if (inMemoryColleges) {
-    const found = inMemoryColleges.find(c => c.id.toLowerCase() === normalizedId);
-    if (found) return found;
+  if (detailCache.has(normalizedId)) {
+    return detailCache.get(normalizedId);
+  }
+
+  // 1. Try API detail endpoint for full record (programs, facilities, reviews)
+  if (typeof fetch !== 'undefined' && typeof window !== 'undefined' && window.location.protocol !== 'file:') {
+    try {
+      const res = await fetch(`/api/colleges?id=${encodeURIComponent(normalizedId)}`, {
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.college) {
+          const item = data.college as University;
+          detailCache.set(normalizedId, item);
+          return item;
+        }
+      }
+    } catch {
+      // Fall through to Firestore / fallback
+    }
   }
 
   // 2. Query Firestore document directly
@@ -86,6 +182,7 @@ export async function getCollegeById(id: string): Promise<University | undefined
       const snap = await getDoc(docRef);
       if (snap.exists()) {
         const item = { id: snap.id, ...snap.data() } as University;
+        detailCache.set(normalizedId, item);
         return item;
       }
     }
@@ -93,8 +190,13 @@ export async function getCollegeById(id: string): Promise<University | undefined
     console.warn(`[collegeQueries] Direct getDoc failed for ${id}:`, e);
   }
 
-  // 3. Fallback
-  return fallbackColleges.find(c => c.id.toLowerCase() === normalizedId);
+  // 3. In-memory summary fallback
+  if (inMemoryColleges) {
+    const found = inMemoryColleges.find(c => c.id.toLowerCase() === normalizedId);
+    if (found) return found;
+  }
+
+  return undefined;
 }
 
 /**

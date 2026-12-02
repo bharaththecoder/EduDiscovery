@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getUniversityById as getStaticUniversityById, universities as staticUniversities } from '../src/data/universities';
+import { getUniversityById as getStaticUniversityById, universities as staticUniversities } from '../scripts/seedCollegesData';
 
 // Replicates the normalization logic in UniversityDetailPage
 function normalizeId(id: string | undefined): string {
