@@ -837,7 +837,8 @@ export default function UniversityDetail() {
 
 function AcademicProgramsSection({ resolvedUniversity }: { resolvedUniversity: University }) {
   const [collapsed, setCollapsed] = useState(true);
-  const visiblePrograms = collapsed ? resolvedUniversity.programs.slice(0, 3) : resolvedUniversity.programs;
+  const programs = resolvedUniversity.programs || [];
+  const visiblePrograms = collapsed ? programs.slice(0, 3) : programs;
 
   const isPvt = (resolvedUniversity.category || '').includes('Deemed') || (resolvedUniversity.category || '').includes('Private');
   const isGovt = (resolvedUniversity.category || '').includes('Govt') || (resolvedUniversity.category || '').includes('State');
