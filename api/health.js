@@ -1,4 +1,4 @@
-import { db } from './firebaseAdmin.js';
+import { getMongoDb } from './mongo.js';
 import { applyRateLimit } from './rateLimiter.js';
 
 export default async function healthHandler(req, res) {
@@ -15,21 +15,23 @@ export default async function healthHandler(req, res) {
 
   res.setHeader('Cache-Control', 'no-store');
 
-  let firestoreReady = false;
+  let dbReady = false;
   let collegeCount = 0;
-  if (db) {
-    try {
-      const snap = await db.collection('colleges').count().get();
-      collegeCount = snap.data().count || 0;
-      firestoreReady = true;
-    } catch {
-      firestoreReady = false;
+  try {
+    const db = await getMongoDb();
+    if (db) {
+      await db.command({ ping: 1 });
+      collegeCount = await db.collection('colleges').countDocuments();
+      dbReady = true;
     }
+  } catch {
+    dbReady = false;
   }
 
-  return res.status(firestoreReady ? 200 : 503).json({
-    status: firestoreReady ? 'ok' : 'degraded',
-    firestoreReady,
+  return res.status(dbReady ? 200 : 503).json({
+    status: dbReady ? 'ok' : 'degraded',
+    database: 'mongodb',
+    dbReady,
     collegeCount,
     timestamp: new Date().toISOString(),
   });

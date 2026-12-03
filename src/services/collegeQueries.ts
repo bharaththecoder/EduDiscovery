@@ -3,8 +3,6 @@
 // Queries live Firestore 'colleges' collection with deduplicated in-memory singleton session cache.
 // Zero stale localStorage collisions, zero synthetic multipliers.
 
-import { collection, doc, getDoc, getDocs } from 'firebase/firestore';
-import { db, isFirestoreReady } from './firebase';
 import type { University, BranchCutoff, CategoryCutoffs } from '@/types';
 
 const SLIM_CACHE_KEY = 'edudiscovery_colleges_slim_v1';
@@ -98,30 +96,7 @@ export async function getAllColleges(forceRefresh = false): Promise<University[]
       }
     }
 
-    // 2. Direct Live Firestore Query fallback
-    try {
-      if (isFirestoreReady(db)) {
-        const colRef = collection(db, 'colleges');
-        const snap = await getDocs(colRef);
-
-        if (!snap.empty) {
-          const remoteColleges = snap.docs.map(d => ({
-            id: d.id,
-            ...d.data()
-          })) as University[];
-
-          if (remoteColleges.length > 0) {
-            inMemoryColleges = remoteColleges;
-            saveSlimCache(remoteColleges);
-            return remoteColleges;
-          }
-        }
-      }
-    } catch (err) {
-      console.warn('[collegeQueries] Live Firestore fetch failed, checking slim cache:', err);
-    }
-
-    // 3. Slim APK-safe localStorage cache
+    // 2. Slim APK-safe localStorage cache fallback
     const cached = readSlimCache();
     if (cached && cached.length > 0) {
       inMemoryColleges = cached;
@@ -175,22 +150,7 @@ export async function getCollegeById(id: string): Promise<University | undefined
     }
   }
 
-  // 2. Query Firestore document directly
-  try {
-    if (isFirestoreReady(db)) {
-      const docRef = doc(db, 'colleges', id);
-      const snap = await getDoc(docRef);
-      if (snap.exists()) {
-        const item = { id: snap.id, ...snap.data() } as University;
-        detailCache.set(normalizedId, item);
-        return item;
-      }
-    }
-  } catch (e) {
-    console.warn(`[collegeQueries] Direct getDoc failed for ${id}:`, e);
-  }
-
-  // 3. In-memory summary fallback
+  // 2. In-memory summary fallback
   if (inMemoryColleges) {
     const found = inMemoryColleges.find(c => c.id.toLowerCase() === normalizedId);
     if (found) return found;

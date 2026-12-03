@@ -1,4 +1,5 @@
-import admin, { db } from "./firebaseAdmin.js";
+import admin from "./firebaseAdmin.js";
+import { getMongoDb } from "./mongo.js";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -57,21 +58,25 @@ export default async function seedHandler(req, res) {
       return res.status(400).json({ error: "Cannot seed more than 500 colleges at once." });
     }
 
-    console.log(`Starting to seed ${colleges.length} colleges to Firestore...`);
-    let seededCount = 0;
-
-    for (const college of colleges) {
-      try {
-        const docData = { ...college };
-        await db.collection("colleges").doc(college.id).set(docData);
-        seededCount++;
-      } catch (dbErr) {
-        console.error(`[Seeder] Error saving ${college.name} to Firestore:`, dbErr);
-        throw dbErr;
-      }
+    console.log(`Starting to seed ${colleges.length} colleges to MongoDB...`);
+    const db = await getMongoDb();
+    if (!db) {
+      return res.status(503).json({ error: 'MongoDB not configured' });
     }
 
-    res.status(200).json({ success: true, seeded: seededCount, total: colleges.length });
+    const ops = colleges.map((c) => ({
+      updateOne: {
+        filter: { id: c.id },
+        update: { $set: { ...c, updatedAt: new Date().toISOString() } },
+        upsert: true,
+      },
+    }));
+
+    if (ops.length > 0) {
+      await db.collection('colleges').bulkWrite(ops);
+    }
+
+    res.status(200).json({ success: true, seeded: colleges.length, total: colleges.length });
 
   } catch (error) {
     console.error("Seeding Error:", error);

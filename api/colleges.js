@@ -1,34 +1,34 @@
-import admin, { db } from './firebaseAdmin.js';
+import admin from './firebaseAdmin.js';
+import { getMongoDb } from './mongo.js';
 import { applyRateLimit } from './rateLimiter.js';
 
 const COLLEGE_ID_REGEX = /^[a-z0-9-]{2,80}$/;
 
-function projectSlimCollege(id, data) {
-  return {
-    id,
-    name: data.name,
-    shortName: data.shortName,
-    code: data.code,
-    city: data.city,
-    district: data.district,
-    state: data.state,
-    region: data.region,
-    category: data.category,
-    convenerFee: data.convenerFee,
-    mgmtFee: data.mgmtFee,
-    branchFees: data.branchFees,
-    tags: data.tags,
-    image: data.image,
-    nirf: data.nirf,
-    naac: data.naac,
-    avgPackage: data.avgPackage,
-    placementRate: data.placementRate,
-    cutoffs: data.cutoffs,
-    feeIntelligence: data.feeIntelligence,
-    feeAttribution: data.feeAttribution,
-    updatedAt: data.updatedAt,
-  };
-}
+const SLIM_PROJECTION = {
+  _id: 0,
+  id: 1,
+  name: 1,
+  shortName: 1,
+  code: 1,
+  city: 1,
+  district: 1,
+  state: 1,
+  region: 1,
+  category: 1,
+  convenerFee: 1,
+  mgmtFee: 1,
+  branchFees: 1,
+  tags: 1,
+  image: 1,
+  nirf: 1,
+  naac: 1,
+  avgPackage: 1,
+  placementRate: 1,
+  cutoffs: 1,
+  feeIntelligence: 1,
+  feeAttribution: 1,
+  updatedAt: 1,
+};
 
 async function verifyAdminRequest(req) {
   const authHeader = req.headers?.authorization;
@@ -63,7 +63,6 @@ export default async function collegesHandler(req, res) {
     return res.status(204).end();
   }
 
-  // Rate limit all requests (60 req/min per IP)
   const allowed = await applyRateLimit(req, res, {
     prefix: 'colleges',
     limit: 60,
@@ -79,74 +78,64 @@ export default async function collegesHandler(req, res) {
 
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
 
-    if (!db) {
-      return res.status(503).json({ error: 'Database service unavailable' });
-    }
-
     const { id, category, city, q } = req.query || {};
 
-    // Detail Mode: GET /api/colleges?id=<collegeId>
     if (id !== undefined) {
       const cleanId = String(id).trim().toLowerCase();
       if (!COLLEGE_ID_REGEX.test(cleanId)) {
         return res.status(400).json({ error: 'Invalid college ID format' });
       }
       try {
-        const snap = await db.collection('colleges').doc(cleanId).get();
-        if (!snap.exists) {
+        const db = await getMongoDb();
+        if (!db) return res.status(503).json({ error: 'MongoDB not configured' });
+        const college = await db.collection('colleges').findOne({ id: cleanId }, { projection: { _id: 0 } });
+        if (!college) {
           return res.status(404).json({ error: 'College not found' });
         }
-        return res.status(200).json({ college: { id: snap.id, ...snap.data() } });
+        return res.status(200).json({ college });
       } catch (err) {
         console.error('[api/colleges] Detail fetch error:', err);
         return res.status(500).json({ error: 'Failed to load college details' });
       }
     }
 
-    // Slim Index Mode: GET /api/colleges
     try {
-      const snap = await db.collection('colleges').get();
-      let colleges = snap.docs.map((doc) => projectSlimCollege(doc.id, doc.data()));
+      const db = await getMongoDb();
+      if (!db) return res.status(503).json({ error: 'MongoDB not configured' });
 
+      const filter = {};
       if (category && typeof category === 'string' && category.length <= 60) {
-        const catLower = category.trim().toLowerCase();
-        colleges = colleges.filter((c) => (c.category || '').toLowerCase() === catLower);
+        filter.category = { $regex: `^${category.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, $options: 'i' };
       }
-
       if (city && typeof city === 'string' && city.length <= 60) {
-        const cityLower = city.trim().toLowerCase();
-        colleges = colleges.filter((c) => (c.city || '').toLowerCase() === cityLower);
+        filter.city = { $regex: `^${city.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, $options: 'i' };
       }
-
       if (q && typeof q === 'string' && q.length <= 80) {
-        const qLower = q.trim().toLowerCase();
-        colleges = colleges.filter(
-          (c) =>
-            (c.name || '').toLowerCase().includes(qLower) ||
-            (c.shortName || '').toLowerCase().includes(qLower) ||
-            (c.code || '').toLowerCase().includes(qLower)
-        );
+        const escaped = q.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        filter.$or = [
+          { name: { $regex: escaped, $options: 'i' } },
+          { shortName: { $regex: escaped, $options: 'i' } },
+          { code: { $regex: escaped, $options: 'i' } },
+        ];
       }
 
-      return res.status(200).json({
-        count: colleges.length,
-        colleges,
-      });
+      const colleges = await db.collection('colleges').find(filter, { projection: SLIM_PROJECTION }).toArray();
+      return res.status(200).json({ count: colleges.length, colleges });
     } catch (err) {
       console.error('[api/colleges] List fetch error:', err);
       return res.status(500).json({ error: 'Failed to load colleges' });
     }
   }
 
-  // Admin-only mutations (POST, PATCH, DELETE)
   if (req.method === 'POST' || req.method === 'PATCH' || req.method === 'DELETE') {
     const isAdmin = await verifyAdminRequest(req);
     if (!isAdmin) {
       return res.status(403).json({ error: 'Forbidden: administrative privileges required.' });
     }
 
+    const db = await getMongoDb();
     if (!db) {
-      return res.status(503).json({ error: 'Database service unavailable' });
+      return res.status(503).json({ error: 'MongoDB not configured' });
     }
 
     if (req.method === 'DELETE') {
@@ -154,7 +143,7 @@ export default async function collegesHandler(req, res) {
       if (!COLLEGE_ID_REGEX.test(targetId)) {
         return res.status(400).json({ error: 'Invalid college ID format' });
       }
-      await db.collection('colleges').doc(targetId).delete();
+      await db.collection('colleges').deleteOne({ id: targetId });
       return res.status(200).json({ success: true, deletedId: targetId });
     }
 
@@ -186,7 +175,11 @@ export default async function collegesHandler(req, res) {
         id: cleanId,
         updatedAt: new Date().toISOString(),
       };
-      await db.collection('colleges').doc(cleanId).set(docData, { merge: req.method === 'PATCH' });
+      await db.collection('colleges').updateOne(
+        { id: cleanId },
+        { $set: docData },
+        { upsert: true }
+      );
       return res.status(200).json({ success: true, college: docData });
     } catch (err) {
       console.error('[api/colleges] Write error:', err);
