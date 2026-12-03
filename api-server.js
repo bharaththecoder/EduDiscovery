@@ -4,6 +4,8 @@ import seedHandler from './api/seed.js';
 import newsHandler from './api/news.js';
 import collegesHandler from './api/colleges.js';
 import healthHandler from './api/health.js';
+import sitemapHandler from './api/sitemap.js';
+import alertsHandler from './api/alerts.js';
 
 const app = express();
 const PORT = 3001;
@@ -29,6 +31,15 @@ app.get('/api/health', async (req, res) => {
   await healthHandler(req, res);
 });
 
+// Dynamic SEO sitemap & branded email alerts
+app.get('/api/sitemap', async (req, res) => {
+  await sitemapHandler(req, res);
+});
+
+app.post('/api/alerts', async (req, res) => {
+  await alertsHandler(req, res);
+});
+
 // Authorized college database seeder
 app.post('/api/seed', async (req, res) => {
   console.log(`[POST /api/seed]`);
@@ -50,5 +61,5 @@ app.post('/api/recommend', deprecatedAiHandler);
 
 app.listen(PORT, () => {
   console.log(`✅ API Development Server running on http://localhost:${PORT}`);
-  console.log(`👉 Serving: /api/colleges, /api/news, /api/seed`);
+  console.log(`👉 Serving: /api/colleges, /api/health, /api/news, /api/seed, /api/sitemap, /api/alerts`);
 });

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Capacitor } from '@capacitor/core';
 import { useAuth } from '@/contexts/AuthContext';
 import { Globe, Mail, Eye, EyeOff, Sparkles, GraduationCap, Target, ArrowRight, Star, Search, ShieldCheck, ArrowLeftRight, BarChart3 } from 'lucide-react';
@@ -686,6 +686,37 @@ export default function Landing() {
           </ModalSheet>
         )}
       </AnimatePresence>
+
+      {/* Public Footer with Visible Privacy Policy & Terms Links (Required for Google OAuth Verification) */}
+      <footer
+        style={{
+          borderTop: '1px solid var(--border)',
+          padding: '24px 20px',
+          textAlign: 'center',
+          fontSize: '13px',
+          color: 'var(--text-muted)',
+          position: 'relative',
+          zIndex: 2,
+          background: 'var(--surface)',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '18px', flexWrap: 'wrap', marginBottom: '6px' }}>
+          <Link to="/privacy" style={{ color: 'var(--primary)', fontWeight: '700', textDecoration: 'none' }}>
+            Privacy Policy
+          </Link>
+          <span>·</span>
+          <Link to="/terms" style={{ color: 'var(--primary)', fontWeight: '700', textDecoration: 'none' }}>
+            Terms of Service
+          </Link>
+          <span>·</span>
+          <Link to="/search" style={{ color: 'var(--text-main)', fontWeight: '600', textDecoration: 'none' }}>
+            Browse AP Colleges
+          </Link>
+        </div>
+        <div style={{ fontSize: '12px' }}>
+          © {new Date().getFullYear()} EduDiscovery AP · Verified AP EAPCET Counseling &amp; Statutory Fees
+        </div>
+      </footer>
     </div>
   );
 }

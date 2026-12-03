@@ -30,10 +30,11 @@
 | Layer | Technology |
 | :--- | :--- |
 | **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, Framer Motion |
-| **Backend / Auth / DB** | Firebase Auth (Google Sign-In), Cloud Firestore, Vercel Serverless |
-| **AI Inference** | Hugging Face Spaces (ZeroGPU · `Qwen/Qwen2.5-1.5B-Instruct`) + Local Fallback |
-| **Mobile** | Capacitor Android (`EduDiscovery.apk`) |
-| **Testing** | Vitest (21 test files, 420+ unit & integration tests) |
+| **Backend / Auth / DB** | MongoDB Atlas (M0 Catalog & News), Firebase Auth (Google Sign-In), Vercel Serverless |
+| **API & Security** | `/api/colleges` (rate-limited + Edge CDN), `/api/health`, `/api/sitemap`, `/api/alerts` (Upstash Redis ready) |
+| **AI Inference** | Verified Local EAPCET Engine + Official APSCHE Cutoffs & APHERMC Fee Transparency |
+| **Mobile** | Capacitor Android (`EduDiscovery.apk` with slim `localStorage` cache) |
+| **Testing & CI** | Vitest (26 test files, 440 passing tests) + GitHub Actions CI |
 
 ---
 

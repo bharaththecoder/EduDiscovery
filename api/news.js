@@ -2,6 +2,8 @@
 // Free Live EAMCET / EAPCET News API via Google News RSS
 // No API key required, zero limits, returns parsed JSON with title, date, source & link
 
+import { getMongoDb } from './mongo.js';
+
 let cachedNews = null;
 let cacheTimestamp = 0;
 const CACHE_TTL_MS = 1000 * 60 * 15; // 15 minutes cache
@@ -101,6 +103,19 @@ export default async function newsHandler(req, res) {
           source: sourceName
         });
       }
+    }
+
+    // Merge pinned MongoDB news items if configured
+    try {
+      const db = await getMongoDb();
+      if (db) {
+        const dbNews = await db.collection('news').find({}, { projection: { _id: 0 } }).toArray();
+        if (dbNews.length > 0) {
+          articles.unshift(...dbNews);
+        }
+      }
+    } catch {
+      // Non-fatal: continue with RSS articles
     }
 
     // Sort by newest publication date
