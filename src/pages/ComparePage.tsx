@@ -41,6 +41,7 @@ import { computeROI, computeValueScore } from '@/utils/intelligenceEngine';
 import { formatINR, formatLPA, copyToClipboard } from '@/utils/formatters';
 import { useToast } from '@/contexts/ToastContext';
 import { useAuth } from '@/contexts/AuthContext';
+import { trackActivityField } from '@/services/activityTracker';
 import { updatePageMetadata } from '@/services/metadataService';
 import { motion } from 'framer-motion';
 import { getAdmissionApplicability } from '@/data/admissionApplicability';
@@ -94,6 +95,19 @@ export default function ComparePage() {
   const [chartType, setChartType] = useState<'overall' | 'placements' | 'fees'>('overall');
   const [mobileTab, setMobileTab] = useState<'all' | number>('all');
   const { showToast } = useToast() as { showToast: (msg: string, type: string) => void };
+  const lastTrackedCompareRef = React.useRef<string>('');
+
+  React.useEffect(() => {
+    const active = selectedColleges.filter((u): u is University => !!u);
+    if (!currentUser?.id || active.length < 2) return;
+    const key = active.map((u) => u.id).sort().join(',');
+    if (key === lastTrackedCompareRef.current) return;
+    lastTrackedCompareRef.current = key;
+    void trackActivityField(currentUser.id, 'comparisons', {
+      collegeIds: active.map((u) => u.id),
+      collegeNames: active.map((u) => u.shortName || u.name),
+    }, 15);
+  }, [selectedColleges, currentUser?.id]);
 
   // Parse 'colleges' query parameter from URL (e.g. ?colleges=vit-ap,srm-ap)
   React.useEffect(() => {

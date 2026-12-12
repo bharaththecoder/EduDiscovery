@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { doc, onSnapshot, updateDoc, setDoc, arrayUnion, arrayRemove } from 'firebase/firestore';
 import type { University } from '@/types';
-import { db, isFirestoreReady } from '@/services/firebase';
+import { auth } from '@/services/firebase';
+import { trackActivityField } from '@/services/activityTracker';
 import { useAuth } from './AuthContext';
 import { useUniversities } from './UniversityContext';
 import { GUEST_STORAGE_KEY, getUserStorageKey, normalizeWishlistIds } from '@/utils/wishlistUtils';
@@ -92,58 +92,46 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    // Unauthenticated Guest or Firestore Offline: Persist changes strictly to guest cache
-    if (!currentUser || !isFirestoreReady(db)) {
+    if (!currentUser || !auth.currentUser) {
       return;
     }
 
-    // Authenticated User: Set up isolated Firestore sync & atomic single-transition merge
-    let unsubscribe: (() => void) | null = null;
-    try {
-      const userRef = doc(db, 'users', currentUser.id);
+    let cancelled = false;
+    (async () => {
+      try {
+        const idToken = await auth.currentUser!.getIdToken();
+        const resp = await fetch('/api/user', {
+          headers: { Authorization: `Bearer ${idToken}` },
+        });
+        if (!resp.ok || cancelled) return;
+        const data = await resp.json();
+        const remoteIds = normalizeWishlistIds(data?.profile?.wishlist);
 
-      // One-time guest-to-account merge on sign-in transition
-      const performGuestMerge = async () => {
-        try {
-          const guestData = localStorage.getItem(GUEST_STORAGE_KEY);
-          const guestIds = guestData ? normalizeWishlistIds(JSON.parse(guestData)) : [];
+        const guestData = localStorage.getItem(GUEST_STORAGE_KEY);
+        const guestIds = guestData ? normalizeWishlistIds(JSON.parse(guestData)) : [];
 
-          if (guestIds.length > 0) {
-            // Atomically union guest favorites into user's document
-            await setDoc(userRef, { wishlist: arrayUnion(...guestIds) }, { merge: true });
-            // Clear guest storage once successfully merged to prevent duplicate replays
-            localStorage.removeItem(GUEST_STORAGE_KEY);
-          }
-        } catch (err) {
-          console.warn('[WishlistSync] Guest merge notice:', err);
-        }
-      };
-
-      performGuestMerge();
-
-      unsubscribe = onSnapshot(userRef, (docSnap) => {
-        if (docSnap.exists()) {
-          const rawRemote = docSnap.data().wishlist;
-          const normalized = normalizeWishlistIds(rawRemote);
-          setWishlistIds(normalized);
+        if (guestIds.length > 0) {
+          const merged = Array.from(new Set([...remoteIds, ...guestIds]));
+          setWishlistIds(merged);
+          await fetch('/api/user', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
+            body: JSON.stringify({ wishlist: merged }),
+          });
+          localStorage.removeItem(GUEST_STORAGE_KEY);
+        } else if (remoteIds.length > 0) {
+          setWishlistIds(remoteIds);
           try {
-            localStorage.setItem(getUserStorageKey(currentUser.id), JSON.stringify(normalized));
+            localStorage.setItem(getUserStorageKey(currentUser.id), JSON.stringify(remoteIds));
           } catch {}
-        } else {
-          // Handle absent document: create default structure with empty or existing wishlist
-          setDoc(userRef, { wishlist: [] }, { merge: true }).catch(() => {});
         }
-      }, (err) => {
-        console.warn('[WishlistSync] Firestore snapshot error, using cached local state:', err);
-      });
-    } catch (err) {
-      console.warn('[WishlistSync] Firestore listener setup error, keeping local cache:', err);
-    }
+      } catch (err) {
+        console.warn('[WishlistSync] /api/user sync fallback:', err);
+      }
+    })();
 
     return () => {
-      if (unsubscribe) {
-        unsubscribe();
-      }
+      cancelled = true;
     };
   }, [currentUser]);
 
@@ -183,12 +171,19 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
     // Optimistic local state update
     setWishlistIds(nextIds);
 
-    if (!currentUser || !isFirestoreReady(db)) return;
+    if (!currentUser || !auth.currentUser) return;
+
+    trackActivityField(currentUser.id, 'wishlistEvents', {
+      collegeId: uniId,
+      action: isSaved ? 'remove' : 'add',
+    }, 20);
 
     try {
-      const userRef = doc(db, 'users', currentUser.id);
-      await updateDoc(userRef, {
-        wishlist: isSaved ? arrayRemove(uniId) : arrayUnion(uniId)
+      const idToken = await auth.currentUser.getIdToken();
+      await fetch('/api/user', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
+        body: JSON.stringify({ wishlist: nextIds }),
       });
     } catch (error) {
       console.warn('[WishlistSync] Atomic update notice:', error);
@@ -198,12 +193,14 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
   const clearWishlist = useCallback(async () => {
     setWishlistIds([]);
 
-    if (!currentUser || !isFirestoreReady(db)) return;
+    if (!currentUser || !auth.currentUser) return;
 
     try {
-      const userRef = doc(db, 'users', currentUser.id);
-      await updateDoc(userRef, {
-        wishlist: []
+      const idToken = await auth.currentUser.getIdToken();
+      await fetch('/api/user', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
+        body: JSON.stringify({ wishlist: [] }),
       });
     } catch (error) {
       console.warn('[WishlistSync] Clear notice:', error);

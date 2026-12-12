@@ -19,6 +19,10 @@ interface SearchEvent {
 interface UserActivity {
   recentViews: ActivityEvent[];
   recentSearches: SearchEvent[];
+  comparisons?: { collegeIds: string[]; timestamp: number }[];
+  webOptionsRuns?: { rank: number; category: string; branch?: string; timestamp: number }[];
+  wishlistEvents?: { collegeId: string; action: 'add' | 'remove'; timestamp: number }[];
+  pageVisits?: { path: string; timestamp: number }[];
 }
 
 const MAX_RECENT = 15;
@@ -139,4 +143,27 @@ export async function getActivity(userId: string): Promise<UserActivity> {
     console.warn('[activityTracker] getActivity failed:', err);
   }
   return { recentViews: getCachedRecentViews(userId), recentSearches: [] };
+}
+
+export async function trackActivityField(
+  userId: string,
+  field: 'comparisons' | 'webOptionsRuns' | 'wishlistEvents' | 'pageVisits',
+  entry: Record<string, unknown>,
+  maxItems = 15
+): Promise<void> {
+  if (!userId) return;
+  try {
+    const headers = await getAuthHeaders();
+    if (!headers) return;
+    const current = await getActivity(userId);
+    const existing = Array.isArray(current[field]) ? (current[field] as Record<string, unknown>[]) : [];
+    const updated = [{ ...entry, timestamp: Date.now() }, ...existing].slice(0, maxItems);
+    await fetch('/api/user?action=activity', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ [field]: updated }),
+    });
+  } catch (err) {
+    console.warn(`[activityTracker] ${field} failed:`, err);
+  }
 }

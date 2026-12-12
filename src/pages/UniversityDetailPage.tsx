@@ -7,10 +7,9 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
 import { useWishlist } from '@/contexts/WishlistContext';
 import { useUniversities } from '@/contexts/UniversityContext';
-import { db, isFirestoreReady } from '@/services/firebase';
+import { auth } from '@/services/firebase';
 import { Review, University, UserProfile } from '@/types';
-import { collection, addDoc, doc, increment, updateDoc, query, where, onSnapshot, serverTimestamp, deleteDoc } from 'firebase/firestore';
-import { trackView } from '@/services/activityTracker';
+import { trackView, trackActivityField } from '@/services/activityTracker';
 import { CheckCircle2, MessageSquare, Star, Trash2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HolographicBadge, SpotlightCard, MagneticButton, RippleButton } from '@/components/Animation3DComponents';
@@ -34,100 +33,90 @@ function ReviewsSection({ universityId }: { universityId: string }) {
   const { showToast } = useToast() as { showToast: (msg: string, type: string) => void };
 
   React.useEffect(() => {
-    if (!isFirestoreReady(db)) {
-      setLoading(false);
-      return;
-    }
-    try {
-      const q = query(
-        collection(db, 'reviews'),
-        where('universityId', '==', universityId)
-      );
-      const unsubscribe = onSnapshot(q, {
-        next: (snapshot) => {
-          const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Review[];
-          // Client side sort if missing index
-          data.sort((a, b) => {
-            const t1 = (a.createdAt as any)?.seconds || 0;
-            const t2 = (b.createdAt as any)?.seconds || 0;
-            return t2 - t1;
-          });
-          setReviews(data);
-          setLoading(false);
-        },
-        error: (err) => {
-          console.warn("[Reviews] Firestore reviews query warning:", err);
-          setLoading(false);
+    let cancelled = false;
+    setLoading(true);
+    fetch(`/api/reviews?collegeId=${encodeURIComponent(universityId)}`)
+      .then((res) => (res.ok ? res.json() : { reviews: [] }))
+      .then((data) => {
+        if (!cancelled) {
+          setReviews(Array.isArray(data?.reviews) ? data.reviews : []);
         }
+      })
+      .catch((err) => {
+        console.warn('[Reviews] Failed to load reviews:', err);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
       });
-      return () => unsubscribe();
-    } catch (err) {
-      console.warn("[Reviews] Listener initialization warning:", err);
-      setLoading(false);
-    }
+    return () => {
+      cancelled = true;
+    };
   }, [universityId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentUser || !text.trim()) return;
 
-    if (!isFirestoreReady(db)) {
-      const demoReview: Review = {
-        id: 'review-' + Date.now(),
-        universityId,
-        userId: currentUser.id || 'student',
-        userName: currentUser.name || 'Anonymous Student',
-        userPhoto: currentUser.photoURL || undefined,
-        text,
-        rating,
-        createdAt: { seconds: Math.floor(Date.now() / 1000) } as any,
-        isVerified: true,
-        helpful: 0,
-        helpfulBy: []
-      };
-      setReviews(prev => [demoReview, ...prev]);
-      setText('');
-      setRating(5);
-      setHoverRating(0);
-      showToast('Review posted successfully', 'success');
-      return;
-    }
-
     try {
-      await addDoc(collection(db, 'reviews'), {
-        universityId,
-        userId: currentUser.id || 'unknown',
-        userName: currentUser.name || 'Anonymous Student',
-        userPhoto: currentUser.photoURL || null,
-        text,
-        rating,
-        createdAt: serverTimestamp(),
-        isVerified: true,
-        helpful: 0,
-        helpfulBy: []
+      const token = await auth?.currentUser?.getIdToken();
+      if (!token) {
+        showToast('Please sign in again to post a review', 'error');
+        return;
+      }
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          universityId,
+          userName: currentUser.name || 'Anonymous Student',
+          userPhoto: currentUser.photoURL || null,
+          text,
+          rating,
+        }),
       });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error || 'Error posting review');
+      }
+      const data = await res.json();
+      if (data?.review) {
+        setReviews((prev) => [data.review, ...prev]);
+      }
       setText('');
       setRating(5);
       setHoverRating(0);
       showToast('Review posted successfully', 'success');
     } catch (err: any) {
-      console.error("Review submission error:", err);
+      console.error('Review submission error:', err);
       showToast(err?.message || 'Error posting review', 'error');
     }
   };
 
   const handleDeleteReview = async (reviewId: string) => {
     if (!window.confirm('Are you sure you want to delete your review?')) return;
-    if (!isFirestoreReady(db)) {
-      setReviews(prev => prev.filter(r => r.id !== reviewId));
-      showToast('Review deleted', 'info');
-      return;
-    }
     try {
-      await deleteDoc(doc(db, 'reviews', reviewId));
+      const token = await auth?.currentUser?.getIdToken();
+      if (!token) {
+        showToast('Please sign in again to delete your review', 'error');
+        return;
+      }
+      const res = await fetch(`/api/reviews?id=${encodeURIComponent(reviewId)}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error || 'Error deleting review');
+      }
+      setReviews((prev) => prev.filter((r) => r.id !== reviewId));
       showToast('Review deleted', 'info');
     } catch (err: any) {
-      console.error("Delete review error:", err);
+      console.error('Delete review error:', err);
       showToast(err?.message || 'Error deleting review', 'error');
     }
   };
@@ -289,29 +278,11 @@ function ApplyModal({ university, onClose, onSuccess }: { university: University
 
     setLoading(true);
     try {
-      if (!isFirestoreReady(db)) {
-        setSubmitted(true);
-        onSuccess();
-        setTimeout(() => { onClose(); }, 2000);
-        return;
-      }
-
-      // 1. Save application record
-      await addDoc(collection(db, 'applications'), {
-        userId: currentUser.id,
+      void trackActivityField(currentUser.id, 'pageVisits', {
+        type: 'application_inquiry',
         universityId: university.id,
         universityName: university.name,
-        userName: form.name,
-        userEmail: form.email,
         branch: form.branch,
-        status: 'pending',
-        appliedAt: new Date().toISOString()
-      });
-
-      // 2. Increment application count in user profile
-      const userRef = doc(db, 'users', currentUser.id);
-      await updateDoc(userRef, {
-        appliedCount: increment(1)
       });
 
       setSubmitted(true);
@@ -445,12 +416,13 @@ export default function UniversityDetail() {
     return universities.find(u => u.id === hyphenated);
   }, [universities, normalizedId]);
 
-  // 2. If not found in memory, query Firestore directly via context's async lookup
+  // 2. Fetch full college record (/api/colleges?id=...) whenever missing or slim-only
+  const needsFullDetail = !syncUniversity || !syncUniversity.programs || !syncUniversity.facilities;
   useEffect(() => {
     let isCancelled = false;
-    if (!syncUniversity && normalizedId) {
-      setIsFetchingDirect(true);
-      getUniversityFromContext(normalizedId).then(found => {
+    if (needsFullDetail && normalizedId) {
+      if (!syncUniversity) setIsFetchingDirect(true);
+      getUniversityFromContext(syncUniversity?.id || normalizedId).then(found => {
         if (!isCancelled && found) {
           setAsyncUniversity(found);
         }
@@ -461,9 +433,11 @@ export default function UniversityDetail() {
       });
     }
     return () => { isCancelled = true; };
-  }, [syncUniversity, normalizedId, getUniversityFromContext]);
+  }, [needsFullDetail, syncUniversity, normalizedId, getUniversityFromContext]);
 
-  const resolvedUniversity = syncUniversity || asyncUniversity || undefined;
+  const resolvedUniversity = asyncUniversity
+    ? (syncUniversity ? { ...syncUniversity, ...asyncUniversity } : asyncUniversity)
+    : syncUniversity;
 
   // Route-level scroll restoration: only scroll to top on genuine navigation to a new ID
   useEffect(() => {

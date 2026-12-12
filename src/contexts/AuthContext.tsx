@@ -11,8 +11,7 @@ import {
   signOut,
   updateProfile
 } from 'firebase/auth';
-import { doc, onSnapshot, setDoc } from 'firebase/firestore';
-import { auth, googleProvider, db, isFirestoreReady } from '@/services/firebase';
+import { auth, googleProvider } from '@/services/firebase';
 
 // ─── Types ────────────────────────────────────────────────────
 export interface AppUser {
@@ -107,60 +106,53 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setProfileLoaded(false);
         setCurrentUser(baseUser);
 
-        if (isFirestoreReady(db)) {
-          try {
-            const userDocRef = doc(db, 'users', user.uid);
+        // Load user profile from MongoDB via /api/user
+        try {
+          const idToken = await user.getIdToken();
+          const resp = await fetch('/api/user', {
+            headers: { Authorization: `Bearer ${idToken}` },
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data?.profile) {
+              const docData = data.profile;
+              setCurrentUser({
+                ...baseUser,
+                ...docData,
+              } as AppUser);
 
-            unsubscribeFirestore = onSnapshot(userDocRef, {
-              next: (docSnap) => {
-                if (docSnap.exists()) {
-                  const docData = docSnap.data();
-                  setCurrentUser({
-                    ...baseUser,
-                    ...docData,
-                  } as AppUser);
-
-                  // Sync Firestore quizResults down to localStorage for instant cross-device cache
-                  if (docData?.quizResults?.completedAt) {
-                    try {
-                      localStorage.setItem('edudiscovery_quiz_completed', 'true');
-                      if (docData.quizResults.answers && Object.keys(docData.quizResults.answers).length > 0) {
-                        localStorage.setItem('edudiscovery_quiz_answers', JSON.stringify(docData.quizResults.answers));
-                      }
-                    } catch {
-                      // Ignore localStorage quota/privacy mode errors
-                    }
+              if (docData?.quizResults?.completedAt) {
+                try {
+                  localStorage.setItem('edudiscovery_quiz_completed', 'true');
+                  if (docData.quizResults.answers && Object.keys(docData.quizResults.answers).length > 0) {
+                    localStorage.setItem('edudiscovery_quiz_answers', JSON.stringify(docData.quizResults.answers));
                   }
-                } else {
-                  setCurrentUser(baseUser);
-                  // Seed document asynchronously without blocking
-                  setDoc(userDocRef, {
-                    name: baseUser.name,
-                    email: baseUser.email,
-                    bio: 'Aspiring Engineer • AP Student',
-                    tags: ["Early Action", "Stem Scholar"],
-                    isNewUser: true,
-                    updatedAt: new Date().toISOString()
-                  }, { merge: true }).catch(err => {
-                    console.warn("[Auth] Error seeding user doc:", err);
-                  });
+                } catch {
+                  // Ignore localStorage quota/privacy mode errors
                 }
-                setProfileLoaded(true);
-                setLoading(false);
-              },
-              error: (err) => {
-                console.warn("[Auth] Firestore user doc error:", err);
-                setProfileLoaded(true);
-                setLoading(false);
               }
-            });
-          } catch (err) {
-            console.warn("[Auth] Failed to attach firestore listener:", err);
-            setProfileLoaded(true);
-            setLoading(false);
+            } else {
+              setCurrentUser(baseUser);
+              fetch('/api/user', {
+                method: 'PATCH',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: `Bearer ${idToken}`,
+                },
+                body: JSON.stringify({
+                  name: baseUser.name,
+                  email: baseUser.email,
+                  bio: 'Aspiring Engineer • AP Student',
+                  tags: ['Early Action', 'Stem Scholar'],
+                  isNewUser: true,
+                  updatedAt: new Date().toISOString(),
+                }),
+              }).catch(() => {});
+            }
           }
-        } else {
-          // Firestore not available/ready: continue with authenticated baseUser
+        } catch (err) {
+          console.warn('[Auth] /api/user profile load fallback:', err);
+        } finally {
           setProfileLoaded(true);
           setLoading(false);
         }
@@ -296,12 +288,17 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const updateUserDoc = React.useCallback(async (data: Record<string, unknown>) => {
     if (!currentUser) return;
     setCurrentUser(prev => prev ? ({ ...prev, ...data }) : null);
-    if (!isFirestoreReady(db)) {
-      return;
-    }
+    if (!auth.currentUser) return;
     try {
-      const userDocRef = doc(db, 'users', currentUser.id);
-      await setDoc(userDocRef, { ...data, updatedAt: new Date().toISOString() }, { merge: true });
+      const idToken = await auth.currentUser.getIdToken();
+      await fetch('/api/user', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({ ...data, updatedAt: new Date().toISOString() }),
+      });
     } catch (error) {
       console.error("[Auth] Error updating user doc:", error);
       throw error;

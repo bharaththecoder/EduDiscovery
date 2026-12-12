@@ -51,10 +51,21 @@ export default async function userHandler(req, res) {
 
     try {
       if (action === 'activity') {
-        const { recentViews, recentSearches } = body;
-        const update = { updatedAt: new Date().toISOString() };
+        const {
+          recentViews,
+          recentSearches,
+          comparisons,
+          webOptionsRuns,
+          wishlistEvents,
+          pageVisits,
+        } = body;
+        const update = { lastActiveAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
         if (Array.isArray(recentViews)) update.recentViews = recentViews.slice(0, 15);
         if (Array.isArray(recentSearches)) update.recentSearches = recentSearches.slice(0, 15);
+        if (Array.isArray(comparisons)) update.comparisons = comparisons.slice(0, 10);
+        if (Array.isArray(webOptionsRuns)) update.webOptionsRuns = webOptionsRuns.slice(0, 10);
+        if (Array.isArray(wishlistEvents)) update.wishlistEvents = wishlistEvents.slice(0, 20);
+        if (Array.isArray(pageVisits)) update.pageVisits = pageVisits.slice(0, 20);
         await db.collection('user_activity').updateOne(
           { _id: uid },
           { $set: update },

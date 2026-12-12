@@ -29,6 +29,7 @@ import { motion } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useUniversities } from '@/contexts/UniversityContext';
 import { useAuth } from '@/contexts/AuthContext';
+import { trackActivityField } from '@/services/activityTracker';
 import { useToast } from '@/contexts/ToastContext';
 import { useWishlist } from '@/contexts/WishlistContext';
 import {
@@ -89,6 +90,21 @@ export default function WebOptionsPage() {
 
   const [category, setCategory] = useState<string>('OC');
   const [optionRenderLimit, setOptionRenderLimit] = useState(15);
+  const lastTrackedRankRef = React.useRef<string>('');
+
+  useEffect(() => {
+    if (!currentUser?.id || !rankInput || Number(rankInput) <= 0) return;
+    const key = `${rankInput}:${category}`;
+    if (key === lastTrackedRankRef.current) return;
+    const timer = window.setTimeout(() => {
+      lastTrackedRankRef.current = key;
+      void trackActivityField(currentUser.id, 'webOptionsRuns', {
+        rank: Number(rankInput),
+        category,
+      }, 15);
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [rankInput, category, currentUser?.id]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
