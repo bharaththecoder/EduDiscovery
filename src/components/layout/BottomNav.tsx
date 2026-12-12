@@ -199,8 +199,20 @@ export default function BottomNav() {
         setTimeout(() => {
           justScrubbedRef.current = false;
         }, 60);
+        if (deviceTier !== 'low') {
+          const targetW = Math.max(60, state.itemW + (deviceTier === 'high' ? 4 : 2));
+          const snapX = scrubIndex * state.itemW + (state.itemW - targetW) / 2;
+          scrubX.set(snapX);
+        }
         const targetPath = items[scrubIndex]?.path;
         if (targetPath && targetPath !== pathname) {
+          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            try {
+              navigator.vibrate(10);
+            } catch {
+              // Ignore vibration restrictions
+            }
+          }
           // Settle active pill directly at the released tab without flying from the previous tab
           setSkipNextLayoutAnim(true);
           setPendingPath(targetPath);
@@ -253,7 +265,12 @@ export default function BottomNav() {
               scale: deviceTier === 'high' ? 1.14 : 1.06,
               y: deviceTier === 'high' ? -1.5 : 0,
             }}
-            exit={{ opacity: 0, scale: 0.96, y: 0 }}
+            exit={{
+              opacity: 0,
+              scale: 1,
+              y: 0,
+              transition: { duration: 0.16, ease: [0.22, 1, 0.36, 1] },
+            }}
             transition={{ type: 'spring', stiffness: 480, damping: 28 }}
             style={{
               position: 'absolute',
