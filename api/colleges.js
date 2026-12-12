@@ -26,6 +26,8 @@ function projectSlimCollege(id, data) {
     cutoffs: data.cutoffs,
     feeIntelligence: data.feeIntelligence,
     feeAttribution: data.feeAttribution,
+    about: data.about,
+    website: data.website,
     updatedAt: data.updatedAt,
   };
 }
