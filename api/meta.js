@@ -1,4 +1,4 @@
-import { db } from "./firebaseAdmin.js";
+import { getMongoDb } from "./mongo.js";
 
 // In-memory cache for fast metadata resolution
 const metaCache = new Map();
@@ -22,18 +22,16 @@ export default async function handler(req, res) {
   }
 
   try {
-    const docSnap = await db.collection('colleges').doc(normalizedId).get();
-    let data = docSnap.exists ? docSnap.data() : null;
+    const db = await getMongoDb();
+    if (!db) {
+      return res.status(503).json({ error: 'Database not configured' });
+    }
+
+    const projection = { _id: 0, id: 1, name: 1, shortName: 1, city: 1, naac: 1, placements: 1, image: 1 };
+    let data = await db.collection('colleges').findOne({ id: normalizedId }, { projection });
 
     if (!data) {
-      // Try by matching shortName or ID without hyphens
-      const querySnap = await db.collection('colleges')
-        .where('shortName', '==', id.toUpperCase())
-        .limit(1)
-        .get();
-      if (!querySnap.empty) {
-        data = querySnap.docs[0].data();
-      }
+      data = await db.collection('colleges').findOne({ shortName: id.trim().toUpperCase() }, { projection });
     }
 
     if (!data) {

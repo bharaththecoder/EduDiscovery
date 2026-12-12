@@ -154,7 +154,7 @@ export default function BottomNav() {
         // Pointer capture unsupported in some synthetic/test environments
       }
       updateScrubFromClientX(startClientX);
-    }, 140);
+    }, 100);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
@@ -170,7 +170,7 @@ export default function BottomNav() {
         state.active = false;
         return;
       }
-      if (Math.abs(dx) > 6) {
+      if (Math.abs(dx) > 4) {
         if (state.holdTimer) clearTimeout(state.holdTimer);
         state.isScrubbing = true;
         try {
@@ -230,8 +230,9 @@ export default function BottomNav() {
       ref={navRef}
       className="bottom-nav"
       aria-label="Mobile Navigation"
-      animate={deviceTier === 'high' ? { scale: scrubIndex !== null ? 1.02 : 1 } : undefined}
-      transition={{ type: 'spring', stiffness: 460, damping: 28 }}
+      animate={deviceTier === 'high' ? { scale: scrubIndex !== null ? 1.025 : 1 } : undefined}
+      transition={{ type: 'spring', stiffness: 500, damping: 28 }}
+      style={{ touchAction: scrubIndex !== null ? 'none' : 'pan-y' }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={() => finishScrub(true)}
@@ -246,9 +247,13 @@ export default function BottomNav() {
           <motion.div
             aria-hidden="true"
             className="bottom-nav-droplet-glass"
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: deviceTier === 'high' ? 1.24 : 1.08 }}
-            exit={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.94, y: 0 }}
+            animate={{
+              opacity: 1,
+              scale: deviceTier === 'high' ? 1.24 : 1.08,
+              y: deviceTier === 'high' ? -2 : 0,
+            }}
+            exit={{ opacity: 0, scale: 0.96, y: 0 }}
             transition={{ type: 'spring', stiffness: 480, damping: 28 }}
             style={{
               position: 'absolute',

@@ -7,7 +7,7 @@ import { useToast } from '@/contexts/ToastContext';
 import { useCounselingPreferences } from '@/hooks/useCounselingPreferences';
 import { useVerificationChecklist } from '@/hooks/useVerificationChecklist';
 import {
-  ChevronDown, ChevronUp, Bell, Shield, HelpCircle, Edit3, Camera, FileText, Heart,
+  ChevronDown, ChevronUp, HelpCircle, Edit3, Camera, FileText, Heart,
   CheckCircle2, ShieldCheck, Megaphone, GraduationCap, FolderHeart, Sun, Moon,
   LogOut, Smartphone, RefreshCw, SlidersHorizontal, Award, Sparkles, ArrowRight,
   ExternalLink, Layers, CheckSquare, Square

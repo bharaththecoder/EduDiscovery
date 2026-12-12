@@ -435,9 +435,12 @@ export default function UniversityDetail() {
     return () => { isCancelled = true; };
   }, [needsFullDetail, syncUniversity, normalizedId, getUniversityFromContext]);
 
-  const resolvedUniversity = asyncUniversity
-    ? (syncUniversity ? { ...syncUniversity, ...asyncUniversity } : asyncUniversity)
-    : syncUniversity;
+  const resolvedUniversity = React.useMemo(
+    () => (asyncUniversity
+      ? (syncUniversity ? { ...syncUniversity, ...asyncUniversity } : asyncUniversity)
+      : syncUniversity),
+    [asyncUniversity, syncUniversity]
+  );
 
   // Route-level scroll restoration: only scroll to top on genuine navigation to a new ID
   useEffect(() => {

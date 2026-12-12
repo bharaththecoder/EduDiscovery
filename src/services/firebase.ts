@@ -8,7 +8,6 @@ import {
   browserSessionPersistence,
   browserPopupRedirectResolver
 } from "firebase/auth";
-import { initializeFirestore, getFirestore, memoryLocalCache, type Firestore } from "firebase/firestore";
 import { getAnalytics } from "firebase/analytics";
 
 // Helper to determine optimal authDomain:
@@ -76,40 +75,6 @@ if (app) {
 
 export const auth = authInstance || ({} as any);
 export const googleProvider = new GoogleAuthProvider();
-
-// Initialize Firestore safely with memory cache, handling HMR rebuilds gracefully
-let firestoreDb: any = null;
-if (app) {
-  try {
-    firestoreDb = initializeFirestore(app, {
-      localCache: memoryLocalCache()
-    });
-  } catch {
-    try {
-      firestoreDb = getFirestore(app);
-    } catch (e) {
-      console.warn("[Firebase] Firestore initialization error:", e);
-    }
-  }
-}
-
-export const db: Firestore = firestoreDb || ({} as any);
-
-/**
- * Checks whether the Firestore database is valid and ready for read/write queries
- */
-export function isFirestoreReady(database: any = db): boolean {
-  if (!database || typeof database !== 'object' || Object.keys(database).length === 0) return false;
-  try {
-    return Boolean(
-      (database.type === 'firestore' || database.type === 'firestore-instance') &&
-      database.app &&
-      (database._databaseId || typeof database.toJSON === 'function')
-    );
-  } catch {
-    return false;
-  }
-}
 
 let storageInstance: any = null;
 

@@ -11,8 +11,13 @@ export async function getMongoDb() {
 
   if (!globalThis._mongoClientPromise) {
     const client = new MongoClient(uri, {
-      maxPoolSize: 10,
+      maxPoolSize: 5,
+      minPoolSize: 0,
+      maxIdleTimeMS: 60000,
+      connectTimeoutMS: 5000,
       serverSelectionTimeoutMS: 5000,
+      retryWrites: true,
+      retryReads: true,
     });
     globalThis._mongoClientPromise = client.connect().catch((err) => {
       globalThis._mongoClientPromise = null;
