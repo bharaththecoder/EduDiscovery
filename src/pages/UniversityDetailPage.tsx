@@ -862,7 +862,7 @@ function AcademicProgramsSection({ resolvedUniversity }: { resolvedUniversity: U
 
         <div className="hidden md:block">
           <HolographicBadge style={{ textTransform: 'none' }}>
-            {resolvedUniversity.programs.length} Courses
+            {programs.length} Courses
           </HolographicBadge>
         </div>
       </div>
@@ -939,7 +939,7 @@ function AcademicProgramsSection({ resolvedUniversity }: { resolvedUniversity: U
           )}
         </div>
       )}
-      {resolvedUniversity.programs.length > 3 && (
+      {programs.length > 3 && (
         <div style={{ padding: '12px 20px', borderTop: '1px solid var(--border)', textAlign: 'center', background: 'var(--bg)' }}>
           <button
             onClick={() => setCollapsed(!collapsed)}
@@ -957,7 +957,7 @@ function AcademicProgramsSection({ resolvedUniversity }: { resolvedUniversity: U
           >
             {collapsed ? (
               <>
-                <span>Show All {resolvedUniversity.programs.length} Programs</span>
+                <span>Show All {programs.length} Programs</span>
                 <ChevronDown size={14} />
               </>
             ) : (
