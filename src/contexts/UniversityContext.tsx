@@ -75,13 +75,13 @@ export function UniversityProvider({ children }: { children: React.ReactNode }) 
     if (!id) return undefined;
     const normalized = id.trim().toLowerCase();
 
-    // Check in-state memory first
+    // Check in-state memory first only if it already has full details
     const found = universities.find(u => u.id.toLowerCase() === normalized);
-    if (found) return found;
+    if (found && found.programs && found.facilities) return found;
 
-    // Delegate to Firestore query service and merge verified local fee/category data
+    // Fetch full record from /api/colleges?id=... and merge verified local fee/category data
     const remote = await fetchCollegeById(id);
-    return remote ? mergeVerifiedLocalFields(remote) : undefined;
+    return remote ? mergeVerifiedLocalFields(remote) : found;
   }, [universities]);
 
   const refreshColleges = React.useCallback(async () => {

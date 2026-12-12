@@ -580,7 +580,9 @@ export default function UniversityDetail() {
           {/* About the Institution (Mobile) */}
           <SpotlightCard style={{ background: 'var(--surface)', borderRadius: 'var(--radius-md)', padding: '20px', boxShadow: 'var(--shadow-sm)', border: '1.5px solid var(--border)' }}>
             <h2 style={{ fontSize: '17px', fontWeight: '800', marginBottom: '10px', color: 'var(--text-main)' }}>About {resolvedUniversity.shortName || resolvedUniversity.name}</h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '13px', lineHeight: 1.6, margin: 0 }}>{resolvedUniversity.about}</p>
+            <p style={{ color: 'var(--text-muted)', fontSize: '13px', lineHeight: 1.6, margin: 0 }}>
+              {resolvedUniversity.about || `${resolvedUniversity.name} is a ${resolvedUniversity.category || 'premier'} institution located in ${resolvedUniversity.city}, Andhra Pradesh${resolvedUniversity.naac ? ` with NAAC '${resolvedUniversity.naac}' accreditation` : ''}.`}
+            </p>
             {resolvedUniversity.website && (
               <a href={resolvedUniversity.website} target="_blank" rel="noopener noreferrer" style={{
                 display: 'inline-flex', alignItems: 'center', gap: '6px',
@@ -642,7 +644,9 @@ export default function UniversityDetail() {
               <div className="hidden md:block">
                 <SpotlightCard style={{ background: 'var(--surface)', borderRadius: 'var(--radius-md)', padding: '22px', boxShadow: 'var(--shadow-sm)', border: '1.5px solid var(--border)' }}>
                   <h2 style={{ fontSize: '18px', fontWeight: '800', marginBottom: '12px', color: 'var(--text-main)' }}>About {resolvedUniversity.shortName || resolvedUniversity.name}</h2>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '13.5px', lineHeight: 1.7, margin: 0 }}>{resolvedUniversity.about}</p>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '13.5px', lineHeight: 1.7, margin: 0 }}>
+                    {resolvedUniversity.about || `${resolvedUniversity.name} is a ${resolvedUniversity.category || 'premier'} institution located in ${resolvedUniversity.city}, Andhra Pradesh${resolvedUniversity.naac ? ` with NAAC '${resolvedUniversity.naac}' accreditation` : ''}.`}
+                  </p>
                   {resolvedUniversity.website && (
                     <a href={resolvedUniversity.website} target="_blank" rel="noopener noreferrer" style={{
                       display: 'inline-flex', alignItems: 'center', gap: '6px',

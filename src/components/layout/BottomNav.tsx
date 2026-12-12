@@ -87,7 +87,7 @@ export default function BottomNav() {
     state.navWidth = rect.width;
     state.itemW = rect.width > 0 ? rect.width / items.length : 68;
     state.isScrollable = nav.scrollWidth > nav.clientWidth;
-    const targetW = Math.max(64, state.itemW + (deviceTier === 'high' ? 6 : 2));
+    const targetW = Math.max(60, state.itemW + (deviceTier === 'high' ? 4 : 2));
     setLensWidth(targetW);
   };
 
@@ -99,7 +99,7 @@ export default function BottomNav() {
     const idx = Math.min(items.length - 1, Math.max(0, Math.floor(clampedRelX / state.itemW)));
 
     if (deviceTier !== 'low') {
-      const targetW = Math.max(64, state.itemW + (deviceTier === 'high' ? 6 : 2));
+      const targetW = Math.max(60, state.itemW + (deviceTier === 'high' ? 4 : 2));
       const minX = 2;
       const maxX = state.navWidth - targetW - 2;
       const rawX = clientX - state.navLeft - targetW / 2;
@@ -241,7 +241,7 @@ export default function BottomNav() {
       {/* Inner Clipped Glass Shell (keeps backdrop blur, sheen, and directional bezel clipped while droplet pops freely) */}
       <div className="bottom-nav-glass-shell" aria-hidden="true" />
 
-      {/* Tier-Aware Liquid Glass Scrubbing Droplet (skipped on low-end for instant 60fps snap) */}
+      {/* Tier-Aware Liquid Glass Scrubbing Droplet */}
       <AnimatePresence>
         {scrubIndex !== null && deviceTier !== 'low' && (
           <motion.div
@@ -250,15 +250,15 @@ export default function BottomNav() {
             initial={{ opacity: 0, scale: 0.94, y: 0 }}
             animate={{
               opacity: 1,
-              scale: deviceTier === 'high' ? 1.24 : 1.08,
-              y: deviceTier === 'high' ? -2 : 0,
+              scale: deviceTier === 'high' ? 1.14 : 1.06,
+              y: deviceTier === 'high' ? -1.5 : 0,
             }}
             exit={{ opacity: 0, scale: 0.96, y: 0 }}
             transition={{ type: 'spring', stiffness: 480, damping: 28 }}
             style={{
               position: 'absolute',
-              top: deviceTier === 'high' ? '-4px' : '2px',
-              bottom: deviceTier === 'high' ? '-4px' : '2px',
+              top: deviceTier === 'high' ? '-2px' : '0px',
+              bottom: deviceTier === 'high' ? '-2px' : '0px',
               left: 0,
               width: `${lensWidth}px`,
               x: smoothScrubX,
@@ -270,6 +270,22 @@ export default function BottomNav() {
           />
         )}
       </AnimatePresence>
+      {scrubIndex !== null && deviceTier === 'low' && (
+        <div
+          aria-hidden="true"
+          className="bottom-nav-droplet-glass"
+          style={{
+            position: 'absolute',
+            top: '2px',
+            bottom: '2px',
+            left: `${Math.max(2, scrubIndex * dragStateRef.current.itemW + 2)}px`,
+            width: `${Math.max(56, dragStateRef.current.itemW - 4)}px`,
+            borderRadius: '26px',
+            pointerEvents: 'none',
+            zIndex: 0,
+          }}
+        />
+      )}
 
       {items.map(({ label, icon: Icon, path, badge }, idx) => {
         const active = (pendingPath ?? pathname) === path;
