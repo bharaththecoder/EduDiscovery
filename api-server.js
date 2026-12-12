@@ -6,6 +6,8 @@ import collegesHandler from './api/colleges.js';
 import healthHandler from './api/health.js';
 import sitemapHandler from './api/sitemap.js';
 import alertsHandler from './api/alerts.js';
+import userHandler from './api/user.js';
+import reviewsHandler from './api/reviews.js';
 
 const app = express();
 const PORT = 3001;
@@ -40,6 +42,14 @@ app.post('/api/alerts', async (req, res) => {
   await alertsHandler(req, res);
 });
 
+app.all('/api/user', async (req, res) => {
+  await userHandler(req, res);
+});
+
+app.all('/api/reviews', async (req, res) => {
+  await reviewsHandler(req, res);
+});
+
 // Authorized college database seeder
 app.post('/api/seed', async (req, res) => {
   console.log(`[POST /api/seed]`);
@@ -61,5 +71,5 @@ app.post('/api/recommend', deprecatedAiHandler);
 
 app.listen(PORT, () => {
   console.log(`✅ API Development Server running on http://localhost:${PORT}`);
-  console.log(`👉 Serving: /api/colleges, /api/health, /api/news, /api/seed, /api/sitemap, /api/alerts`);
+  console.log(`👉 Serving: /api/colleges, /api/health, /api/news, /api/seed, /api/sitemap, /api/alerts, /api/user, /api/reviews`);
 });

@@ -1,9 +1,7 @@
 // ============================================================
-// EduDiscovery V3 — Activity Tracker Service
-// Writes user behavior events to Firestore user_activity docs
+// EduDiscovery — Activity Tracker Service (MongoDB via /api/user)
 // ============================================================
-import { doc, setDoc, getDoc } from 'firebase/firestore';
-import { db, isFirestoreReady } from './firebase';
+import { auth } from './firebase';
 
 interface ActivityEvent {
   collegeId: string;
@@ -47,7 +45,6 @@ function setCachedRecentViews(userId: string, views: ActivityEvent[]): void {
   }
 }
 
-// Helper: merge new event into front of array, deduplicate, cap at MAX_RECENT
 function mergeEvent<T extends { timestamp: number }>(
   arr: T[],
   newEvent: T,
@@ -57,87 +54,86 @@ function mergeEvent<T extends { timestamp: number }>(
   return [newEvent, ...filtered].slice(0, MAX_RECENT);
 }
 
-// ─── Track a college view ─────────────────────────────────────
+async function getAuthHeaders(): Promise<Record<string, string> | null> {
+  if (!auth.currentUser) return null;
+  try {
+    const token = await auth.currentUser.getIdToken();
+    return {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function trackView(
   userId: string,
   college: { id: string; name: string; image?: string; city?: string }
 ): Promise<void> {
-  if (!userId || !college?.id || !isFirestoreReady(db)) return;
+  if (!userId || !college?.id) return;
+  const newEvent: ActivityEvent = {
+    collegeId: college.id,
+    name: college.name,
+    image: college.image,
+    city: college.city,
+    timestamp: Date.now(),
+  };
+  const updatedViews = mergeEvent(getCachedRecentViews(userId), newEvent, 'collegeId');
+  setCachedRecentViews(userId, updatedViews);
+
   try {
-    const ref = doc(db, 'user_activity', userId);
-    const snap = await getDoc(ref);
-    const existing: UserActivity = snap.exists()
-      ? (snap.data() as UserActivity)
-      : { recentViews: [], recentSearches: [] };
-
-    const newEvent: ActivityEvent = {
-      collegeId: college.id,
-      name: college.name,
-      image: college.image,
-      city: college.city,
-      timestamp: Date.now(),
-    };
-
-    const updated: UserActivity = {
-      ...existing,
-      recentViews: mergeEvent(existing.recentViews || [], newEvent, 'collegeId'),
-    };
-
-    setCachedRecentViews(userId, updated.recentViews);
-    await setDoc(ref, updated, { merge: true });
+    const headers = await getAuthHeaders();
+    if (!headers) return;
+    await fetch('/api/user?action=activity', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ recentViews: updatedViews }),
+    });
   } catch (err) {
-    // Non-critical — fail silently
     console.warn('[activityTracker] trackView failed:', err);
   }
 }
 
-// ─── Track a search query ─────────────────────────────────────
 export async function trackSearch(
   userId: string,
   query: string
 ): Promise<void> {
-  if (!userId || !query?.trim() || !isFirestoreReady(db)) return;
+  if (!userId || !query?.trim()) return;
   try {
-    const ref = doc(db, 'user_activity', userId);
-    const snap = await getDoc(ref);
-    const existing: UserActivity = snap.exists()
-      ? (snap.data() as UserActivity)
-      : { recentViews: [], recentSearches: [] };
-
+    const headers = await getAuthHeaders();
+    if (!headers) return;
+    const current = await getActivity(userId);
     const newSearch: SearchEvent = {
       query: query.trim(),
       timestamp: Date.now(),
     };
-
-    const updated: UserActivity = {
-      ...existing,
-      recentSearches: mergeEvent(
-        existing.recentSearches || [],
-        newSearch,
-        'query'
-      ),
-    };
-
-    await setDoc(ref, updated, { merge: true });
+    const updatedSearches = mergeEvent(current.recentSearches || [], newSearch, 'query');
+    await fetch('/api/user?action=activity', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ recentSearches: updatedSearches }),
+    });
   } catch (err) {
     console.warn('[activityTracker] trackSearch failed:', err);
   }
 }
 
-// ─── Get user activity ────────────────────────────────────────
 export async function getActivity(userId: string): Promise<UserActivity> {
-  if (!userId || !isFirestoreReady(db)) {
-    return { recentViews: getCachedRecentViews(userId), recentSearches: [] };
-  }
+  if (!userId) return { recentViews: [], recentSearches: [] };
   try {
-    const ref = doc(db, 'user_activity', userId);
-    const snap = await getDoc(ref);
-    if (snap.exists()) {
-      const data = snap.data() as UserActivity;
-      if (Array.isArray(data.recentViews)) {
-        setCachedRecentViews(userId, data.recentViews);
+    const headers = await getAuthHeaders();
+    if (!headers) {
+      return { recentViews: getCachedRecentViews(userId), recentSearches: [] };
+    }
+    const resp = await fetch('/api/user', { headers });
+    if (resp.ok) {
+      const data = await resp.json();
+      const activity = (data?.activity || { recentViews: [], recentSearches: [] }) as UserActivity;
+      if (Array.isArray(activity.recentViews)) {
+        setCachedRecentViews(userId, activity.recentViews);
       }
-      return data;
+      return activity;
     }
   } catch (err) {
     console.warn('[activityTracker] getActivity failed:', err);

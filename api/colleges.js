@@ -27,6 +27,8 @@ const SLIM_PROJECTION = {
   cutoffs: 1,
   feeIntelligence: 1,
   feeAttribution: 1,
+  about: 1,
+  website: 1,
   updatedAt: 1,
 };
 
