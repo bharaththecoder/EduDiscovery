@@ -12,6 +12,7 @@ import {
   updateProfile
 } from 'firebase/auth';
 import { auth, googleProvider } from '@/services/firebase';
+import { apiFetch } from '@/services/apiClient';
 
 // ─── Types ────────────────────────────────────────────────────
 export interface AppUser {
@@ -109,7 +110,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         // Load user profile from MongoDB via /api/user
         try {
           const idToken = await user.getIdToken();
-          const resp = await fetch('/api/user', {
+          const resp = await apiFetch('/api/user', {
             headers: { Authorization: `Bearer ${idToken}` },
           });
           if (resp.ok) {
@@ -133,7 +134,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
               }
             } else {
               setCurrentUser(baseUser);
-              fetch('/api/user', {
+              apiFetch('/api/user', {
                 method: 'PATCH',
                 headers: {
                   'Content-Type': 'application/json',
@@ -291,7 +292,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     if (!auth.currentUser) return;
     try {
       const idToken = await auth.currentUser.getIdToken();
-      await fetch('/api/user', {
+      await apiFetch('/api/user', {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

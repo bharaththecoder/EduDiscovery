@@ -4,6 +4,7 @@
 // Zero stale localStorage collisions, zero synthetic multipliers.
 
 import type { University, BranchCutoff, CategoryCutoffs } from '@/types';
+import { apiFetch } from '@/services/apiClient';
 
 const SLIM_CACHE_KEY = 'edudiscovery_colleges_slim_v1';
 let inMemoryColleges: University[] | null = null;
@@ -79,7 +80,7 @@ export async function getAllColleges(forceRefresh = false): Promise<University[]
     if (typeof fetch !== 'undefined' && typeof window !== 'undefined' && window.location.protocol !== 'file:') {
       try {
         const url = forceRefresh ? `/api/colleges?t=${Date.now()}` : '/api/colleges';
-        const res = await fetch(url, {
+        const res = await apiFetch(url, {
           headers: { Accept: 'application/json' },
           cache: forceRefresh ? 'no-store' : 'default',
         });
@@ -134,7 +135,7 @@ export async function getCollegeById(id: string): Promise<University | undefined
   // 1. Try API detail endpoint for full record (programs, facilities, reviews)
   if (typeof fetch !== 'undefined' && typeof window !== 'undefined' && window.location.protocol !== 'file:') {
     try {
-      const res = await fetch(`/api/colleges?id=${encodeURIComponent(normalizedId)}`, {
+      const res = await apiFetch(`/api/colleges?id=${encodeURIComponent(normalizedId)}`, {
         headers: { Accept: 'application/json' },
       });
       if (res.ok) {

@@ -8,6 +8,7 @@ import { useToast } from '@/contexts/ToastContext';
 import { useWishlist } from '@/contexts/WishlistContext';
 import { useUniversities } from '@/contexts/UniversityContext';
 import { auth } from '@/services/firebase';
+import { apiFetch } from '@/services/apiClient';
 import { Review, University, UserProfile } from '@/types';
 import { trackView, trackActivityField } from '@/services/activityTracker';
 import { CheckCircle2, MessageSquare, Star, Trash2 } from 'lucide-react';
@@ -35,7 +36,7 @@ function ReviewsSection({ universityId }: { universityId: string }) {
   React.useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    fetch(`/api/reviews?collegeId=${encodeURIComponent(universityId)}`)
+    apiFetch(`/api/reviews?collegeId=${encodeURIComponent(universityId)}`)
       .then((res) => (res.ok ? res.json() : { reviews: [] }))
       .then((data) => {
         if (!cancelled) {
@@ -63,14 +64,16 @@ function ReviewsSection({ universityId }: { universityId: string }) {
         showToast('Please sign in again to post a review', 'error');
         return;
       }
-      const res = await fetch('/api/reviews', {
+      const res = await apiFetch('/api/reviews', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
+          collegeId: universityId,
           universityId,
+          authorName: currentUser.name || 'Anonymous Student',
           userName: currentUser.name || 'Anonymous Student',
           userPhoto: currentUser.photoURL || null,
           text,
@@ -103,7 +106,7 @@ function ReviewsSection({ universityId }: { universityId: string }) {
         showToast('Please sign in again to delete your review', 'error');
         return;
       }
-      const res = await fetch(`/api/reviews?id=${encodeURIComponent(reviewId)}`, {
+      const res = await apiFetch(`/api/reviews?id=${encodeURIComponent(reviewId)}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${token}`,

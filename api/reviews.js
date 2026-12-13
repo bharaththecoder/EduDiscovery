@@ -1,4 +1,4 @@
-Rimport crypto from 'crypto';
+import crypto from 'crypto';
 import admin from './firebaseAdmin.js';
 import { getMongoDb } from './mongo.js';
 import { applyRateLimit } from './rateLimiter.js';
@@ -49,9 +49,19 @@ export default async function reviewsHandler(req, res) {
   }
 
   if (req.method === 'POST') {
-    const { collegeId, rating, text, authorName } = req.body || {};
+    const {
+      collegeId: rawCollegeId,
+      universityId,
+      rating,
+      text,
+      authorName,
+      userName,
+      userPhoto,
+    } = req.body || {};
+    const collegeId = rawCollegeId || universityId;
+    const resolvedAuthor = authorName || userName || user.name || 'Student';
     const numRating = Number(rating);
-    if (!collegeId || !text || typeof text !== 'string' || numRating < 1 || numRating > 5) {
+    if (!collegeId || !text || typeof text !== 'string' || !text.trim() || !Number.isFinite(numRating) || numRating < 1 || numRating > 5) {
       return res.status(400).json({ error: 'Valid collegeId, rating (1-5), and text are required' });
     }
     const id = crypto.randomUUID();
@@ -60,7 +70,9 @@ export default async function reviewsHandler(req, res) {
       id,
       collegeId: String(collegeId).trim().toLowerCase(),
       userId: user.uid,
-      authorName: authorName || user.name || 'Student',
+      authorName: String(resolvedAuthor).trim().slice(0, 80) || 'Student',
+      userName: String(resolvedAuthor).trim().slice(0, 80) || 'Student',
+      userPhoto: typeof userPhoto === 'string' ? userPhoto : null,
       rating: numRating,
       text: text.trim().slice(0, 1000),
       createdAt: new Date().toISOString(),

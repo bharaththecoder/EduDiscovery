@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
@@ -56,6 +56,11 @@ const NotFoundPage = lazyWithRetry(() => import('@/pages/NotFoundPage'));
 const WishlistPage = lazyWithRetry(() => import('@/pages/WishlistPage'));
 const WebOptionsPage = lazyWithRetry(() => import('@/pages/WebOptionsPage'));
 
+const LegacyCollegeRedirect = () => {
+  const { id } = useParams<{ id: string }>();
+  return <Navigate to={id ? `/university/${encodeURIComponent(id)}` : '/search'} replace />;
+};
+
 const RequireAuth = () => {
   const { currentUser, loading } = useAuth();
 
@@ -97,15 +102,21 @@ function App() {
     applyDeviceTierAttribute();
     applyFpsTargetAttribute();
     detectDisplayRefreshRate();
-    // Preload core navigation chunks in the background so tab switches are instant on all tiers
-    const timer = setTimeout(() => {
+    // Preload core navigation chunks during browser idle time so initial data fetches aren't starved
+    const preloadChunks = () => {
       import('@/pages/HomePage');
       import('@/pages/SearchPage');
       import('@/pages/WebOptionsPage');
       import('@/pages/ComparePage');
       import('@/pages/WishlistPage');
       import('@/pages/ProfilePage');
-    }, 250);
+    };
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void });
+    if (typeof ric.requestIdleCallback === 'function') {
+      const idleId = ric.requestIdleCallback(preloadChunks, { timeout: 3000 });
+      return () => ric.cancelIdleCallback?.(idleId);
+    }
+    const timer = setTimeout(preloadChunks, 2000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -148,7 +159,7 @@ function App() {
                 {/* Public Guest Discovery: Search, University Details, and College Comparison are accessible without login */}
                 <Route path="/search" element={<SearchPage />} />
                 <Route path="/university/:id" element={<UniversityDetailPage />} />
-                <Route path="/college/:id" element={<Navigate to="/university/:id" replace />} />
+                <Route path="/college/:id" element={<LegacyCollegeRedirect />} />
                 <Route path="/compare" element={<ComparePage />} />
                 <Route path="/privacy" element={<PrivacyPolicyPage />} />
                 <Route path="/terms" element={<TermsOfServicePage />} />

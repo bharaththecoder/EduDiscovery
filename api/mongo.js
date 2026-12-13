@@ -26,5 +26,17 @@ export async function getMongoDb() {
   }
 
   const client = await globalThis._mongoClientPromise;
-  return client.db(DB_NAME);
+  const db = client.db(DB_NAME);
+
+  if (!globalThis._mongoIndexesEnsured) {
+    globalThis._mongoIndexesEnsured = true;
+    Promise.all([
+      db.collection('colleges').createIndex({ id: 1 }, { unique: true, background: true }),
+      db.collection('reviews').createIndex({ collegeId: 1, createdAt: -1 }, { background: true }),
+    ]).catch(() => {
+      // Non-fatal if index creation is restricted or already exists with different options
+    });
+  }
+
+  return db;
 }

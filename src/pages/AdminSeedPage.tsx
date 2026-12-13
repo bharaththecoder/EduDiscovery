@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useUniversities } from '@/contexts/UniversityContext';
 import { useToast } from '@/contexts/ToastContext';
 import { auth } from '@/services/firebase';
+import { apiFetch } from '@/services/apiClient';
 import { clearCollegesCache } from '@/services/collegeQueries';
 import { COLLEGE_CATEGORIES } from '@/utils/collegeCategory';
 import ModalSheet from '@/components/ui/ModalSheet';
@@ -33,7 +34,7 @@ export default function AdminSeed() {
       }
       try {
         const idToken = await auth.currentUser.getIdToken();
-        const resp = await fetch('/api/colleges?adminCheck=1', {
+        const resp = await apiFetch('/api/colleges?adminCheck=1', {
           headers: { Authorization: `Bearer ${idToken}` },
         });
         if (!cancelled) setIsAdmin(resp.ok);
@@ -70,29 +71,7 @@ export default function AdminSeed() {
   const filteredColleges = liveUniversities.filter((c) => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return true;
-    if (checkingAdmin) {
     return (
-      <div className="page" style={{ minHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <p style={{ color: 'var(--text-muted)', fontWeight: '700' }}>Verifying administrator privileges...</p>
-      </div>
-    );
-  }
-
-  if (!isAdmin) {
-    return (
-      <div className="page" style={{ minHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ maxWidth: '440px', width: '100%', background: 'var(--surface)', border: '1.5px solid var(--border)', borderRadius: '20px', padding: '32px', textAlign: 'center', boxShadow: 'var(--shadow-sm)' }}>
-          <ShieldAlert size={36} color="#ef4444" style={{ margin: '0 auto 12px' }} />
-          <h2 style={{ margin: '0 0 8px', fontSize: '20px', fontWeight: '900', color: 'var(--text-main)' }}>Admin Access Restricted</h2>
-          <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-muted)', lineHeight: 1.55 }}>
-            This console is restricted to authorized EduDiscovery administrators. Please sign in with an account listed in <code>ADMIN_EMAILS</code>.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  return (
       c.name.toLowerCase().includes(q) ||
       (c.shortName || '').toLowerCase().includes(q) ||
       (c.code || '').toLowerCase().includes(q) ||
@@ -110,7 +89,7 @@ export default function AdminSeed() {
     try {
       const idToken = await auth.currentUser.getIdToken(true);
       const method = editingCollege.isNew ? 'POST' : 'PATCH';
-      const resp = await fetch('/api/colleges', {
+      const resp = await apiFetch('/api/colleges', {
         method,
         headers: {
           'Content-Type': 'application/json',
@@ -152,7 +131,7 @@ export default function AdminSeed() {
     if (!auth.currentUser) return;
     try {
       const idToken = await auth.currentUser.getIdToken(true);
-      const resp = await fetch(`/api/colleges?id=${encodeURIComponent(id)}`, {
+      const resp = await apiFetch(`/api/colleges?id=${encodeURIComponent(id)}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${idToken}` },
       });
@@ -210,7 +189,7 @@ export default function AdminSeed() {
 
     try {
       const idToken = await auth.currentUser.getIdToken(true);
-      const response = await fetch('/api/seed', {
+      const response = await apiFetch('/api/seed', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -291,7 +270,7 @@ export default function AdminSeed() {
             Admin College &amp; API Console
           </h1>
           <p style={{ color: 'var(--text-muted)', maxWidth: '580px', margin: '0 auto', fontSize: '14px', lineHeight: 1.6 }}>
-            Manage your live Cloud Firestore catalog, update verified fees &amp; citations via <strong>/api/colleges</strong>, or bulk-sync the statutory dataset.
+            Manage your live MongoDB catalog, update verified fees &amp; citations via <strong>/api/colleges</strong>, or bulk-sync the statutory dataset.
           </p>
         </motion.div>
 

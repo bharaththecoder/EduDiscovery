@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import type { University } from '@/types';
 import { auth } from '@/services/firebase';
+import { apiFetch } from '@/services/apiClient';
 import { trackActivityField } from '@/services/activityTracker';
 import { useAuth } from './AuthContext';
 import { useUniversities } from './UniversityContext';
@@ -100,7 +101,7 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
     (async () => {
       try {
         const idToken = await auth.currentUser!.getIdToken();
-        const resp = await fetch('/api/user', {
+        const resp = await apiFetch('/api/user', {
           headers: { Authorization: `Bearer ${idToken}` },
         });
         if (!resp.ok || cancelled) return;
@@ -113,7 +114,7 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
         if (guestIds.length > 0) {
           const merged = Array.from(new Set([...remoteIds, ...guestIds]));
           setWishlistIds(merged);
-          await fetch('/api/user', {
+          await apiFetch('/api/user', {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
             body: JSON.stringify({ wishlist: merged }),
@@ -180,7 +181,7 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
 
     try {
       const idToken = await auth.currentUser.getIdToken();
-      await fetch('/api/user', {
+      await apiFetch('/api/user', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
         body: JSON.stringify({ wishlist: nextIds }),
@@ -197,7 +198,7 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
 
     try {
       const idToken = await auth.currentUser.getIdToken();
-      await fetch('/api/user', {
+      await apiFetch('/api/user', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
         body: JSON.stringify({ wishlist: [] }),

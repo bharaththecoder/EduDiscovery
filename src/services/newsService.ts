@@ -4,6 +4,7 @@
 
 import { newsArticles as staticNewsArticles } from '@/data/news';
 import type { NewsArticle } from '@/types';
+import { apiFetch } from '@/services/apiClient';
 
 export interface LiveNewsArticle extends NewsArticle {
   url?: string;
@@ -19,7 +20,7 @@ export async function fetchLiveEamcetNews(): Promise<LiveNewsArticle[]> {
 
   // 1. Try local dev API server or production server endpoint
   try {
-    const res = await fetch('/api/news');
+    const res = await apiFetch('/api/news');
     if (res.ok) {
       const data = await res.json();
       if (data.articles && data.articles.length > 0) {

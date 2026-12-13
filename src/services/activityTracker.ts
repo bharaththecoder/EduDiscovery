@@ -2,6 +2,7 @@
 // EduDiscovery — Activity Tracker Service (MongoDB via /api/user)
 // ============================================================
 import { auth } from './firebase';
+import { apiFetch } from './apiClient';
 
 interface ActivityEvent {
   collegeId: string;
@@ -27,6 +28,9 @@ interface UserActivity {
 
 const MAX_RECENT = 15;
 const RECENT_VIEWS_CACHE_PREFIX = 'edudiscovery_recent_views_';
+const VIEW_SYNC_DEBOUNCE_MS = 2500;
+let pendingViewsSyncTimer: ReturnType<typeof setTimeout> | null = null;
+let pendingViewsPayload: ActivityEvent[] | null = null;
 
 export function getCachedRecentViews(userId?: string): ActivityEvent[] {
   if (!userId || typeof window === 'undefined') return [];
@@ -86,17 +90,27 @@ export async function trackView(
   const updatedViews = mergeEvent(getCachedRecentViews(userId), newEvent, 'collegeId');
   setCachedRecentViews(userId, updatedViews);
 
-  try {
-    const headers = await getAuthHeaders();
-    if (!headers) return;
-    await fetch('/api/user?action=activity', {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({ recentViews: updatedViews }),
-    });
-  } catch (err) {
-    console.warn('[activityTracker] trackView failed:', err);
+  pendingViewsPayload = updatedViews;
+  if (pendingViewsSyncTimer) {
+    clearTimeout(pendingViewsSyncTimer);
   }
+  pendingViewsSyncTimer = setTimeout(async () => {
+    const payload = pendingViewsPayload;
+    pendingViewsPayload = null;
+    pendingViewsSyncTimer = null;
+    if (!payload) return;
+    try {
+      const headers = await getAuthHeaders();
+      if (!headers) return;
+      await apiFetch('/api/user?action=activity', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ recentViews: payload }),
+      });
+    } catch (err) {
+      console.warn('[activityTracker] trackView failed:', err);
+    }
+  }, VIEW_SYNC_DEBOUNCE_MS);
 }
 
 export async function trackSearch(
@@ -113,7 +127,7 @@ export async function trackSearch(
       timestamp: Date.now(),
     };
     const updatedSearches = mergeEvent(current.recentSearches || [], newSearch, 'query');
-    await fetch('/api/user?action=activity', {
+    await apiFetch('/api/user?action=activity', {
       method: 'POST',
       headers,
       body: JSON.stringify({ recentSearches: updatedSearches }),
@@ -130,7 +144,7 @@ export async function getActivity(userId: string): Promise<UserActivity> {
     if (!headers) {
       return { recentViews: getCachedRecentViews(userId), recentSearches: [] };
     }
-    const resp = await fetch('/api/user', { headers });
+    const resp = await apiFetch('/api/user', { headers });
     if (resp.ok) {
       const data = await resp.json();
       const activity = (data?.activity || { recentViews: [], recentSearches: [] }) as UserActivity;
@@ -158,7 +172,7 @@ export async function trackActivityField(
     const current = await getActivity(userId);
     const existing = Array.isArray(current[field]) ? (current[field] as Record<string, unknown>[]) : [];
     const updated = [{ ...entry, timestamp: Date.now() }, ...existing].slice(0, maxItems);
-    await fetch('/api/user?action=activity', {
+    await apiFetch('/api/user?action=activity', {
       method: 'POST',
       headers,
       body: JSON.stringify({ [field]: updated }),

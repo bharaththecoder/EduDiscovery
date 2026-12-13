@@ -42,7 +42,9 @@ export default async function newsHandler(req, res) {
       if (titleMatch) {
         const rawTitle = titleMatch[1].replace(/<!\[CDATA\[(.*?)\]\]>/g, '$1').trim();
         const sourceName = sourceMatch ? sourceMatch[1].trim() : 'AP Education';
-        const cleanTitle = rawTitle.replace(new RegExp(`\\s*-\\s*${sourceName}$`), '').trim();
+        const escapedSource = sourceName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const cleanTitle = rawTitle.replace(new RegExp(`\\s*-\\s*${escapedSource}$`), '').trim();
+        const titleLower = cleanTitle.toLowerCase();
 
         // Strict EAPCET relevance verification
         const isEapcetRelevant = titleLower.includes('eamcet') || 

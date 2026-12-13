@@ -1,7 +1,9 @@
 import { getMongoDb } from "./mongo.js";
 
-// In-memory cache for fast metadata resolution
+// Bounded in-memory cache (max 300 entries, 1h TTL) for fast metadata resolution
 const metaCache = new Map();
+const META_CACHE_MAX = 300;
+const META_CACHE_TTL_MS = 60 * 60 * 1000;
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -17,8 +19,11 @@ export default async function handler(req, res) {
 
   // Check cache first
   if (metaCache.has(normalizedId)) {
-    const cached = metaCache.get(normalizedId);
-    return res.status(200).json(cached);
+    const entry = metaCache.get(normalizedId);
+    if (Date.now() - entry.ts < META_CACHE_TTL_MS) {
+      return res.status(200).json(entry.data);
+    }
+    metaCache.delete(normalizedId);
   }
 
   try {
@@ -48,7 +53,11 @@ export default async function handler(req, res) {
       naac: data.naac
     };
 
-    metaCache.set(normalizedId, metadata);
+    if (metaCache.size >= META_CACHE_MAX) {
+      const oldestKey = metaCache.keys().next().value;
+      if (oldestKey !== undefined) metaCache.delete(oldestKey);
+    }
+    metaCache.set(normalizedId, { ts: Date.now(), data: metadata });
     return res.status(200).json(metadata);
   } catch (error) {
     console.error('[MetaAPI] Failed to fetch university metadata:', error);
