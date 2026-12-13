@@ -1,8 +1,16 @@
-import admin from './firebaseAdmin.js';
 import { getMongoDb } from './mongo.js';
 import { applyRateLimit } from './rateLimiter.js';
+import { applyCors, verifyAdminRequest, pickAllowedFields } from './security.js';
 
 const COLLEGE_ID_REGEX = /^[a-z0-9-]{2,80}$/;
+
+const COLLEGE_ALLOWED_FIELDS = [
+  'name', 'shortName', 'code', 'city', 'district', 'state', 'region',
+  'category', 'convenerFee', 'mgmtFee', 'mgmtFeeBasis', 'branchFees',
+  'tags', 'image', 'nirf', 'naac', 'avgPackage', 'placementRate',
+  'placements', 'cutoffs', 'feeIntelligence', 'feeAttribution',
+  'about', 'website', 'programs', 'facilities', 'sourceUrl',
+];
 
 const SLIM_PROJECTION = {
   _id: 0,
@@ -32,35 +40,8 @@ const SLIM_PROJECTION = {
   updatedAt: 1,
 };
 
-async function verifyAdminRequest(req) {
-  const authHeader = req.headers?.authorization;
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    const idToken = authHeader.split('Bearer ')[1];
-    try {
-      const decoded = await admin.auth().verifyIdToken(idToken);
-      const adminEmails = (process.env.ADMIN_EMAILS || '')
-        .split(',')
-        .map((e) => e.trim().toLowerCase())
-        .filter(Boolean);
-
-      if (decoded.admin === true || (decoded.email && adminEmails.includes(decoded.email.toLowerCase()))) {
-        return true;
-      }
-    } catch {
-      return false;
-    }
-  }
-
-  const serverSecret = process.env.SEED_SECRET;
-  const providedSecret = req.headers?.['x-seed-secret'];
-  if (serverSecret && providedSecret && providedSecret === serverSecret) {
-    return true;
-  }
-
-  return false;
-}
-
 export default async function collegesHandler(req, res) {
+  applyCors(req, res);
   if (req.method === 'OPTIONS') {
     return res.status(204).end();
   }
@@ -172,8 +153,9 @@ export default async function collegesHandler(req, res) {
     }
 
     try {
+      const safeFields = pickAllowedFields(payload, COLLEGE_ALLOWED_FIELDS);
       const docData = {
-        ...payload,
+        ...safeFields,
         id: cleanId,
         updatedAt: new Date().toISOString(),
       };

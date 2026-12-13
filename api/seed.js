@@ -1,44 +1,22 @@
-import admin from "./firebaseAdmin.js";
 import { getMongoDb } from "./mongo.js";
+import { applyRateLimit } from "./rateLimiter.js";
+import { applyCors, verifyAdminRequest } from "./security.js";
 import dotenv from "dotenv";
 
 dotenv.config();
 
 export default async function seedHandler(req, res) {
+  applyCors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  // ── Strict Server-Side Security Guard: Admin Authorization Required ─────────
-  // Rejects unauthorized requests BEFORE any database write, embedding, or paid API call.
-  let isAuthorizedAdmin = false;
+  const allowed = await applyRateLimit(req, res, { prefix: 'seed', limit: 10, windowSeconds: 60 });
+  if (!allowed) return;
 
-  // 1. Verify Firebase ID Token if provided in Authorization header
-  const authHeader = req.headers.authorization;
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    const idToken = authHeader.split('Bearer ')[1];
-    try {
-      const decoded = await admin.auth().verifyIdToken(idToken);
-      const adminEmails = (process.env.ADMIN_EMAILS || '')
-        .split(',')
-        .map(e => e.trim().toLowerCase())
-        .filter(Boolean);
-
-      // Explicit role check: trusted custom claim OR server-controlled admin email list
-      if (decoded.admin === true || (decoded.email && adminEmails.includes(decoded.email.toLowerCase()))) {
-        isAuthorizedAdmin = true;
-      } else {
-        console.warn(`[Seeder] User ${decoded.email || decoded.uid} attempted seed without admin privileges.`);
-      }
-    } catch (tokenErr) {
-      console.warn('[Seeder] Token verification failed:', tokenErr.message);
-    }
-  }
-
-  // 2. Safe local CLI fallback: allow server-side pre-shared secret ONLY IF explicitly configured
-  const serverSecret = process.env.SEED_SECRET;
-  const providedSecret = req.headers['x-seed-secret'];
-  if (!isAuthorizedAdmin && serverSecret && providedSecret && providedSecret === serverSecret) {
-    isAuthorizedAdmin = true;
-  }
+  const isAuthorizedAdmin = await verifyAdminRequest(req, {
+    secretEnvKeys: ['SEED_SECRET'],
+    secretHeader: 'x-seed-secret',
+  });
 
   // 3. Fail-Closed: reject all unauthorized requests immediately
   if (!isAuthorizedAdmin) {

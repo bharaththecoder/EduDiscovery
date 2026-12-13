@@ -1,4 +1,5 @@
 import { getMongoDb } from './mongo.js';
+import { applyRateLimit } from './rateLimiter.js';
 
 const BASE_URL = 'https://edu-discovery.vercel.app';
 
@@ -15,6 +16,9 @@ export default async function sitemapHandler(req, res) {
   if (req.method !== 'GET') {
     return res.status(405).end('Method not allowed');
   }
+
+  const allowed = await applyRateLimit(req, res, { prefix: 'sitemap', limit: 30, windowSeconds: 60 });
+  if (!allowed) return;
 
   let colleges = [];
   try {

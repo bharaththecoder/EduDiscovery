@@ -1,25 +1,29 @@
-import admin from './firebaseAdmin.js';
 import { getMongoDb } from './mongo.js';
 import { applyRateLimit } from './rateLimiter.js';
+import { applyCors, verifyFirebaseUser, pickAllowedFields, isSafeHttpsUrl } from './security.js';
 
-async function getAuthenticatedUid(req) {
-  const authHeader = req.headers?.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
-  try {
-    const decoded = await admin.auth().verifyIdToken(authHeader.split('Bearer ')[1]);
-    return decoded.uid || null;
-  } catch {
-    return null;
-  }
-}
+const USER_PROFILE_ALLOWLIST = [
+  'name',
+  'email',
+  'bio',
+  'city',
+  'tags',
+  'wishlist',
+  'quizResults',
+  'preferences',
+  'isNewUser',
+  'photoURL',
+];
 
 export default async function userHandler(req, res) {
+  applyCors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
 
   const allowed = await applyRateLimit(req, res, { prefix: 'user', limit: 60, windowSeconds: 60 });
   if (!allowed) return;
 
-  const uid = await getAuthenticatedUid(req);
+  const user = await verifyFirebaseUser(req);
+  const uid = user?.uid || null;
   if (!uid) {
     return res.status(401).json({ error: 'Unauthorized: valid Firebase ID token required' });
   }
@@ -74,9 +78,25 @@ export default async function userHandler(req, res) {
         return res.status(200).json({ success: true });
       }
 
-      // Profile / wishlist / quizResults update
-      const safeUpdate = { ...body, id: uid, updatedAt: new Date().toISOString() };
-      delete safeUpdate._id;
+      // Profile / wishlist / quizResults update (strict field allowlist)
+      const safeUpdate = pickAllowedFields(body, USER_PROFILE_ALLOWLIST);
+      if (typeof safeUpdate.name === 'string') safeUpdate.name = safeUpdate.name.trim().slice(0, 80);
+      if (typeof safeUpdate.bio === 'string') safeUpdate.bio = safeUpdate.bio.trim().slice(0, 300);
+      if (typeof safeUpdate.city === 'string') safeUpdate.city = safeUpdate.city.trim().slice(0, 80);
+      if (Array.isArray(safeUpdate.tags)) {
+        safeUpdate.tags = safeUpdate.tags.filter((t) => typeof t === 'string').slice(0, 20);
+      }
+      if (Array.isArray(safeUpdate.wishlist)) {
+        safeUpdate.wishlist = safeUpdate.wishlist
+          .filter((id) => typeof id === 'string' && /^[a-z0-9-]{2,80}$/i.test(id))
+          .slice(0, 200);
+      }
+      if (safeUpdate.photoURL !== undefined && !isSafeHttpsUrl(safeUpdate.photoURL)) {
+        delete safeUpdate.photoURL;
+      }
+      safeUpdate.id = uid;
+      safeUpdate.updatedAt = new Date().toISOString();
+
       await db.collection('users').updateOne(
         { _id: uid },
         { $set: safeUpdate },

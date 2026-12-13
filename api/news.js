@@ -3,12 +3,20 @@
 // No API key required, zero limits, returns parsed JSON with title, date, source & link
 
 import { getMongoDb } from './mongo.js';
+import { applyRateLimit } from './rateLimiter.js';
+import { applyCors } from './security.js';
 
 let cachedNews = null;
 let cacheTimestamp = 0;
 const CACHE_TTL_MS = 1000 * 60 * 15; // 15 minutes cache
 
 export default async function newsHandler(req, res) {
+  applyCors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+
+  const allowed = await applyRateLimit(req, res, { prefix: 'news', limit: 60, windowSeconds: 60 });
+  if (!allowed) return;
+
   try {
     const now = Date.now();
     if (cachedNews && (now - cacheTimestamp < CACHE_TTL_MS)) {

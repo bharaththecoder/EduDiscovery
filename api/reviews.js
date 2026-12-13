@@ -1,19 +1,10 @@
 import crypto from 'crypto';
-import admin from './firebaseAdmin.js';
 import { getMongoDb } from './mongo.js';
 import { applyRateLimit } from './rateLimiter.js';
-
-async function getAuthenticatedUser(req) {
-  const authHeader = req.headers?.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
-  try {
-    return await admin.auth().verifyIdToken(authHeader.split('Bearer ')[1]);
-  } catch {
-    return null;
-  }
-}
+import { applyCors, verifyFirebaseUser, isSafeHttpsUrl } from './security.js';
 
 export default async function reviewsHandler(req, res) {
+  applyCors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
 
   const allowed = await applyRateLimit(req, res, { prefix: 'reviews', limit: 60, windowSeconds: 60 });
@@ -43,7 +34,7 @@ export default async function reviewsHandler(req, res) {
     }
   }
 
-  const user = await getAuthenticatedUser(req);
+  const user = await verifyFirebaseUser(req);
   if (!user) {
     return res.status(401).json({ error: 'Unauthorized: sign in to post or delete reviews' });
   }
@@ -72,7 +63,7 @@ export default async function reviewsHandler(req, res) {
       userId: user.uid,
       authorName: String(resolvedAuthor).trim().slice(0, 80) || 'Student',
       userName: String(resolvedAuthor).trim().slice(0, 80) || 'Student',
-      userPhoto: typeof userPhoto === 'string' ? userPhoto : null,
+      userPhoto: isSafeHttpsUrl(userPhoto) ? userPhoto.trim() : null,
       rating: numRating,
       text: text.trim().slice(0, 1000),
       createdAt: new Date().toISOString(),

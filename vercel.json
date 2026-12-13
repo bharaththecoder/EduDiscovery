@@ -26,6 +26,10 @@
         {
           "key": "Strict-Transport-Security",
           "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.hf.space https://api.github.com https://api.allorigins.win https://edu-discovery.vercel.app; frame-src 'self' https://edudiscovery-9cff0.firebaseapp.com https://accounts.google.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
         }
       ]
     },
@@ -59,8 +63,8 @@
       "source": "/api/(.*)",
       "headers": [
         {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
+          "key": "Vary",
+          "value": "Origin"
         },
         {
           "key": "Access-Control-Allow-Methods",
@@ -68,7 +72,7 @@
         },
         {
           "key": "Access-Control-Allow-Headers",
-          "value": "Content-Type, Authorization, X-Seed-Secret"
+          "value": "Content-Type, Authorization, X-Seed-Secret, X-Alert-Secret"
         }
       ]
     }
@@ -92,6 +96,17 @@
     {
       "source": "/__/:path*",
       "destination": "https://edudiscovery-9cff0.firebaseapp.com/__/:path*"
+    },
+    {
+      "source": "/university/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|Twitterbot|LinkedInBot|facebookexternalhit|Slackbot|Discordbot|TelegramBot).*"
+        }
+      ],
+      "destination": "/api/og?id=:id"
     },
     {
       "source": "/((?!api/|version\\.json).*)",

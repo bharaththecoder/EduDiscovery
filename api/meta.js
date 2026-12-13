@@ -1,4 +1,6 @@
 import { getMongoDb } from "./mongo.js";
+import { applyRateLimit } from "./rateLimiter.js";
+import { applyCors } from "./security.js";
 
 // Bounded in-memory cache (max 300 entries, 1h TTL) for fast metadata resolution
 const metaCache = new Map();
@@ -6,9 +8,14 @@ const META_CACHE_MAX = 300;
 const META_CACHE_TTL_MS = 60 * 60 * 1000;
 
 export default async function handler(req, res) {
+  applyCors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  const allowed = await applyRateLimit(req, res, { prefix: 'meta', limit: 60, windowSeconds: 60 });
+  if (!allowed) return;
 
   const { id } = req.query;
   if (!id || typeof id !== 'string') {

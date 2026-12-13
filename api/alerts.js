@@ -1,7 +1,11 @@
-import admin from './firebaseAdmin.js';
 import { applyRateLimit } from './rateLimiter.js';
+import { applyCors, verifyAdminRequest, escapeHtml, isSafeHttpsUrl } from './security.js';
 
 function buildBrandedHtml({ title, message, ctaLabel = 'Open EduDiscovery', ctaUrl = 'https://edu-discovery.vercel.app' }) {
+  const safeTitle = escapeHtml(title);
+  const safeMessage = escapeHtml(message).replace(/\n/g, '<br/>');
+  const safeCtaLabel = escapeHtml(ctaLabel);
+  const safeCtaUrl = escapeHtml(isSafeHttpsUrl(ctaUrl) ? ctaUrl : 'https://edu-discovery.vercel.app');
   return `<!DOCTYPE html>
 <html>
 <body style="margin:0;padding:0;background:#f4f8f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
@@ -12,14 +16,14 @@ function buildBrandedHtml({ title, message, ctaLabel = 'Open EduDiscovery', ctaU
           <tr>
             <td style="background:linear-gradient(135deg,#00875a,#059669);padding:24px 28px;color:#ffffff;">
               <div style="font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;opacity:0.9;">EduDiscovery AP</div>
-              <h1 style="margin:6px 0 0;font-size:20px;font-weight:800;">${title}</h1>
+              <h1 style="margin:6px 0 0;font-size:20px;font-weight:800;">${safeTitle}</h1>
             </td>
           </tr>
           <tr>
             <td style="padding:24px 28px;color:#1e293b;font-size:14.5px;line-height:1.6;">
-              ${message}
+              ${safeMessage}
               <div style="margin-top:24px;">
-                <a href="${ctaUrl}" style="display:inline-block;background:#00875a;color:#ffffff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:10px;font-size:13.5px;">${ctaLabel}</a>
+                <a href="${safeCtaUrl}" style="display:inline-block;background:#00875a;color:#ffffff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:10px;font-size:13.5px;">${safeCtaLabel}</a>
               </div>
             </td>
           </tr>
@@ -36,24 +40,9 @@ function buildBrandedHtml({ title, message, ctaLabel = 'Open EduDiscovery', ctaU
 </html>`;
 }
 
-async function isAuthorized(req) {
-  const authHeader = req.headers?.authorization;
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    try {
-      const decoded = await admin.auth().verifyIdToken(authHeader.split('Bearer ')[1]);
-      const adminEmails = (process.env.ADMIN_EMAILS || '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
-      if (decoded.admin === true || (decoded.email && adminEmails.includes(decoded.email.toLowerCase()))) {
-        return true;
-      }
-    } catch {
-      return false;
-    }
-  }
-  const secret = process.env.ALERT_SECRET || process.env.SEED_SECRET;
-  return Boolean(secret && req.headers?.['x-alert-secret'] === secret);
-}
-
 export default async function alertsHandler(req, res) {
+  applyCors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
@@ -61,7 +50,7 @@ export default async function alertsHandler(req, res) {
   const allowed = await applyRateLimit(req, res, { prefix: 'alerts', limit: 20, windowSeconds: 60 });
   if (!allowed) return;
 
-  if (!(await isAuthorized(req))) {
+  if (!(await verifyAdminRequest(req, { secretEnvKeys: ['ALERT_SECRET', 'SEED_SECRET'], secretHeader: 'x-alert-secret' }))) {
     return res.status(403).json({ error: 'Forbidden: admin credentials required' });
   }
 
