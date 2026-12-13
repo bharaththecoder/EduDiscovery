@@ -106,7 +106,7 @@
           "value": ".*(WhatsApp|Twitterbot|LinkedInBot|facebookexternalhit|Slackbot|Discordbot|TelegramBot).*"
         }
       ],
-      "destination": "/api/og?id=:id"
+      "destination": "/api/meta?id=:id&format=html"
     },
     {
       "source": "/((?!api/|version\\.json).*)",

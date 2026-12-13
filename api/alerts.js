@@ -1,5 +1,5 @@
 import { applyRateLimit } from './rateLimiter.js';
-import { applyCors, verifyAdminRequest, escapeHtml, isSafeHttpsUrl } from './security.js';
+import { applyCors, verifyAdminRequest, escapeHtml, isSafeHttpsUrl } from '../lib/apiSecurity.js';
 
 function buildBrandedHtml({ title, message, ctaLabel = 'Open EduDiscovery', ctaUrl = 'https://edu-discovery.vercel.app' }) {
   const safeTitle = escapeHtml(title);

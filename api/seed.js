@@ -1,6 +1,6 @@
 import { getMongoDb } from "./mongo.js";
 import { applyRateLimit } from "./rateLimiter.js";
-import { applyCors, verifyAdminRequest } from "./security.js";
+import { applyCors, verifyAdminRequest } from "../lib/apiSecurity.js";
 import dotenv from "dotenv";
 
 dotenv.config();

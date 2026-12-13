@@ -1,6 +1,6 @@
 import { getMongoDb } from './mongo.js';
 import { applyRateLimit } from './rateLimiter.js';
-import { applyCors, verifyFirebaseUser, pickAllowedFields, isSafeHttpsUrl } from './security.js';
+import { applyCors, verifyFirebaseUser, pickAllowedFields, isSafeHttpsUrl } from '../lib/apiSecurity.js';
 
 const USER_PROFILE_ALLOWLIST = [
   'name',

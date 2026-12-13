@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import { getMongoDb } from './mongo.js';
 import { applyRateLimit } from './rateLimiter.js';
-import { applyCors, verifyFirebaseUser, isSafeHttpsUrl } from './security.js';
+import { applyCors, verifyFirebaseUser, isSafeHttpsUrl } from '../lib/apiSecurity.js';
 
 export default async function reviewsHandler(req, res) {
   applyCors(req, res);

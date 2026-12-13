@@ -1,6 +1,6 @@
 import { getMongoDb } from './mongo.js';
 import { applyRateLimit } from './rateLimiter.js';
-import { applyCors, verifyAdminRequest, pickAllowedFields } from './security.js';
+import { applyCors, verifyAdminRequest, pickAllowedFields } from '../lib/apiSecurity.js';
 
 const COLLEGE_ID_REGEX = /^[a-z0-9-]{2,80}$/;
 

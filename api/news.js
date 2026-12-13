@@ -4,7 +4,7 @@
 
 import { getMongoDb } from './mongo.js';
 import { applyRateLimit } from './rateLimiter.js';
-import { applyCors } from './security.js';
+import { applyCors } from '../lib/apiSecurity.js';
 
 let cachedNews = null;
 let cacheTimestamp = 0;
